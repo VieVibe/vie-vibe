@@ -77,6 +77,17 @@ jobs:
           name: site
           path: site-dist
 
+      - name: 生成 IndexNow 验证文件
+        working-directory: site-dist
+        shell: bash
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [[ -n "$INDEXNOW_KEY" ]]; then
+            [[ "$INDEXNOW_KEY" =~ ^[A-Za-z0-9-]{8,128}$ ]]
+            printf '%s' "$INDEXNOW_KEY" > "$INDEXNOW_KEY.txt"
+          fi
+
       - name: 上传服务端产物
         uses: appleboy/scp-action@v0.1.7
         with:
