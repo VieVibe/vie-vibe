@@ -77,7 +77,7 @@ curl -s -o /dev/null -w "%{http_code}" -X POST http://localhost/api/track \
 echo ""
 echo ""
 echo "测试 /api/stats/summary（需要 STATS_KEY）:"
-echo "  curl 'http://localhost/api/stats/summary?key=你的STATS_KEY'"
+echo "  curl --user vie 'https://$(grep DOMAIN .env | cut -d= -f2)/api/stats/summary'"
 
 echo ""
 echo "=== 部署完成 ==="

@@ -33,9 +33,13 @@ class PageViewRepositoryTest {
     }
 
     @Test
-    void findByCreatedAtAfterFiltersOldRows() {
+    void dailyCountsFilterOldRows() {
         repo.save(view("/a", "h1", LocalDateTime.now().minusDays(40)));
         repo.save(view("/a", "h2", LocalDateTime.now()));
-        assertThat(repo.findByCreatedAtAfter(LocalDateTime.now().minusDays(30))).hasSize(1);
+        assertThat(repo.dailyCounts(LocalDateTime.now().minusDays(30)))
+                .singleElement().satisfies(day -> {
+                    assertThat(day.getViewDay()).isEqualTo(LocalDateTime.now().toLocalDate());
+                    assertThat(day.getPv()).isEqualTo(1);
+                });
     }
 }

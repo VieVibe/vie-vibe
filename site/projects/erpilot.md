@@ -17,6 +17,7 @@ jsonLd:
 ---
 
 <script setup>
+import ProjectDetail from '../.vitepress/theme/components/ProjectDetail.vue'
 import ErpilotProduct from '../.vitepress/theme/components/products/ErpilotProduct.vue'
 
 const sections = [

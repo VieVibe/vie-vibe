@@ -22,6 +22,7 @@ jsonLd:
 ---
 
 <script setup>
+import ProjectDetail from '../.vitepress/theme/components/ProjectDetail.vue'
 import GalleryProduct from '../.vitepress/theme/components/products/GalleryProduct.vue'
 
 const sections = [

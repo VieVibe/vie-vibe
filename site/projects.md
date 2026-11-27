@@ -6,4 +6,8 @@ aside: false
 lastUpdated: false
 ---
 
+<script setup>
+import Projects from './.vitepress/theme/components/Projects.vue'
+</script>
+
 <Projects />

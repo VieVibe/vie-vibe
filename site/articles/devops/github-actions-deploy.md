@@ -3,22 +3,22 @@ title: GitHub Actions 自动发布到 VPS
 date: 2026-08-15
 tags: [github-actions, deploy, docker]
 series: 个人网站开发实录
-description: site 与 server 分成两个 job，静态目录先写新再切，失败时旧 dist 仍可服务。
+description: 前后端并行校验，全部通过后再发布。静态站先上传新目录，Caddy 启动失败时回退。
 ---
 
-## 为什么拆成两个 job
+## 为什么并行校验
 
-`.github/workflows/deploy.yml` 在 `main` 上并行：
+`.github/workflows/deploy.yml` 在提交到 `main` 或向 `main` 发起 PR 时，并行校验前后端。
 
-- `server`：`server/` 下 `mvn -B verify`，把 `server.jar` scp 到 `/opt/vie/app/deploy`，再 `docker compose up -d --build app`。
-- `site`：`site/` 下 `npm ci`，先 `npm run check:content` 拦住空壳文章，再 `npm run build`，把 `site/.vitepress/dist/*` 传到 `site-dist-new`。
+- `server` 运行 `mvn -B verify`，生成 `server.jar`。
+- `site` 用 `npm ci` 安装锁定的依赖，检查内容并运行数据与工具测试，构建后核对规范链接和站点地图。
 
-前端改文不该等 Java 测试；后端改限流不该重传整站静态资源。密钥用 `SERVER_HOST` / `SERVER_USER` / `SERVER_SSH_KEY`，仓库里没有口令。
+只有推送到 `main` 且两项校验都通过才会发布。发布任务用 `SERVER_HOST`、`SERVER_USER`、`SERVER_SSH_KEY` 连接 VPS，先更新统计服务，再切换静态站。两次生产发布依次执行，避免同时修改服务器目录。
 
 ## 静态站怎么做到可回退
 
-SSH 脚本把现有 `site-dist` 改名为 `site-dist-old`，再把 `site-dist-new` 改成 `site-dist`。Caddy 的 `./site-dist:/srv/site` 是 bind mount，目录 inode 变了进程仍握着旧挂载，所以必须 `docker compose up -d --force-recreate caddy`。若构建失败，job 在上传前红掉，服务器上的 `site-dist` 不会被半套文件替换。
+每次发布上传到带运行编号的临时目录。SSH 脚本先核对首页、404 页、站点地图和 RSS，再把现有 `site-dist` 改名为 `site-dist-old`，把新目录移到 `site-dist`。Caddy 的 bind mount 仍引用旧目录的 inode，所以要重建容器。Caddy 启动失败时，脚本将旧目录移回并重新启动 Caddy，发布任务仍以失败结束。
 
 ## 边界
 
-没有自动回滚 jar 的第二套槽位：`app` 是 `--build` 后直接 up。静态站有 `site-dist-old` 可人工切回。这是有意的不对称——页面更新更频繁，也更需要原子切换。
+静态站保留上一次成功发布的目录。统计服务用新 JAR 重建容器，旧版本需要从对应的构建产物恢复。目录切换后重建 Caddy 时可能短暂中断请求。

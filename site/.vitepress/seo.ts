@@ -3,7 +3,6 @@ import path from 'node:path'
 import matter from 'gray-matter'
 import { Feed } from 'feed'
 import type { HeadConfig } from 'vitepress'
-import { SITE_URL } from './config.mts'
 
 interface HeadPageData {
   relativePath: string
@@ -13,12 +12,14 @@ interface HeadPageData {
 }
 
 export function pageUrl(relativePath: string, siteUrl: string): string {
-  const path = relativePath
+  const route = relativePath
     .replace(/\\/g, '/')
     .replace(/(^|\/)index\.md$/, '$1')
     .replace(/\.md$/, '')
-    .replace(/\/$/, '')
-  return path ? `${siteUrl}/${path}` : siteUrl
+    .split('/')
+    .map(encodeURIComponent)
+    .join('/')
+  return `${siteUrl}/${route}`
 }
 
 export function headTagsForPage(pageData: HeadPageData, siteUrl: string): HeadConfig[] {
@@ -66,23 +67,9 @@ export function headTagsForPage(pageData: HeadPageData, siteUrl: string): HeadCo
 interface SiteConfig {
   outDir: string
   srcDir: string
-  pages: string[]
 }
 
-export async function generateSitemap(siteConfig: SiteConfig) {
-  const urls = siteConfig.pages
-    .filter((p) => !p.includes('[') && p !== '404.md')
-    .map((p) => p.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, ''))
-    .map((p) => `${SITE_URL}/${p}`)
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}
-</urlset>
-`
-  await fs.promises.writeFile(path.join(siteConfig.outDir, 'sitemap.xml'), xml)
-}
-
-export async function generateFeed(siteConfig: SiteConfig) {
+export async function generateFeed(siteConfig: SiteConfig, siteUrl: string) {
   const articlesDir = path.join(siteConfig.srcDir, 'articles')
   const files = (
     await fs.promises.readdir(articlesDir, { recursive: true })
@@ -91,10 +78,10 @@ export async function generateFeed(siteConfig: SiteConfig) {
   const feed = new Feed({
     title: 'Vie',
     description: '技术实现细节与思路',
-    id: SITE_URL,
-    link: SITE_URL,
+    id: `${siteUrl}/`,
+    link: `${siteUrl}/`,
     language: 'zh-CN',
-    feedLinks: { rss2: `${SITE_URL}/feed.xml` },
+    feedLinks: { rss2: `${siteUrl}/feed.xml` },
     copyright: '',
   })
 
@@ -103,10 +90,9 @@ export async function generateFeed(siteConfig: SiteConfig) {
     const raw = await fs.promises.readFile(path.join(articlesDir, file), 'utf8')
     const { data: fm } = matter(raw)
     if (!fm.title || !fm.date || fm.draft) continue
-    const slug = file.replace(/\\/g, '/').replace(/\.md$/, '')
     items.push({
       title: fm.title,
-      url: `${SITE_URL}/articles/${slug}`,
+      url: pageUrl(`articles/${file}`, siteUrl),
       description: fm.description ?? '',
       date: new Date(fm.date),
     })

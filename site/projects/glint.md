@@ -19,6 +19,7 @@ jsonLd:
 ---
 
 <script setup>
+import ProjectDetail from '../.vitepress/theme/components/ProjectDetail.vue'
 import GlintProduct from '../.vitepress/theme/components/products/GlintProduct.vue'
 
 const sections = [

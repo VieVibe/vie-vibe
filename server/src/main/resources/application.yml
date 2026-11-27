@@ -11,5 +11,5 @@ spring:
       ddl-auto: update
 
 app:
-  stats-key: ${STATS_KEY:change-me}
+  stats-key: ${STATS_KEY:}
   ip-secret: ${IP_SECRET:change-me-too}

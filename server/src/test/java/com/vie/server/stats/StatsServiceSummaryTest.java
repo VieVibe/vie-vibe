@@ -5,6 +5,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 
+import java.time.LocalDate;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
@@ -40,5 +42,32 @@ class StatsServiceSummaryTest {
         Summary first = service.summary();
         Summary second = service.summary();
         assertThat(second).isSameAs(first);
+
+        service.track("/y", null, "9.9.9.9");
+        assertThat(service.summary().totalPv()).isEqualTo(2);
+    }
+
+    @Test
+    void includesLegacyRowsInTotalsButKeepsTrendOnCalendarDays() {
+        LocalDate today = LocalDate.now();
+        PageView old = new PageView();
+        old.setPath("/older");
+        old.setIpHash("historical-hash");
+        old.setCreatedAt(today.minusDays(30).atStartOfDay());
+        repo.save(old);
+
+        PageView firstDay = new PageView();
+        firstDay.setPath("/first-day");
+        firstDay.setIpHash("historical-hash");
+        firstDay.setSource("direct");
+        firstDay.setCreatedAt(today.minusDays(29).atStartOfDay());
+        repo.save(firstDay);
+
+        Summary s = service.summary();
+        assertThat(s.totalPv()).isEqualTo(2);
+        assertThat(s.totalUv()).isEqualTo(1);
+        assertThat(s.todayPv()).isZero();
+        assertThat(s.trend().get(0)).isEqualTo(new Summary.DayPoint(today.minusDays(29).toString(), 1, 1));
+        assertThat(s.sources()).containsExactly(new Summary.SourceCount("direct", 2));
     }
 }

@@ -1,13 +1,15 @@
 package com.vie.server.stats;
 
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
+import java.util.concurrent.atomic.AtomicReference;
 
 @Service
 public class StatsService {
@@ -15,9 +17,9 @@ public class StatsService {
     private final PageViewRepository repo;
     private final IpHasher ipHasher;
     private final RateLimiter trackLimiter = new RateLimiter(60);
+    private final AtomicReference<CachedSummary> cache = new AtomicReference<>(new CachedSummary(null, null, 0));
 
-    private volatile Summary cached;
-    private volatile long cachedAt;
+    private record CachedSummary(Summary summary, LocalDate date, long savedAt) {}
 
     public StatsService(PageViewRepository repo, IpHasher ipHasher) {
         this.repo = repo;
@@ -39,58 +41,34 @@ public class StatsService {
         v.setIpHash(ipHash);
         v.setCreatedAt(LocalDateTime.now());
         repo.save(v);
-        cached = null;
+        cache.set(new CachedSummary(null, null, 0));
         return true;
     }
 
     public Summary summary() {
-        if (cached != null && System.currentTimeMillis() - cachedAt < 60_000) {
-            return cached;
-        }
-        LocalDateTime since = LocalDateTime.now().minusDays(30);
-        List<PageView> recent = repo.findByCreatedAtAfter(since);
-
-        long totalPv = repo.count();
-        long totalUv = repo.findAll().stream().map(PageView::getIpHash).distinct().count();
-
-        String today = LocalDate.now().toString();
-        List<PageView> todayViews = recent.stream()
-                .filter(v -> v.getCreatedAt().toLocalDate().toString().equals(today))
-                .toList();
-
-        Map<String, List<PageView>> byDay = recent.stream()
-                .collect(Collectors.groupingBy(
-                        v -> v.getCreatedAt().toLocalDate().toString()));
-        List<Summary.DayPoint> trend = new ArrayList<>();
-        for (int i = 29; i >= 0; i--) {
-            String day = LocalDate.now().minusDays(i).toString();
-            List<PageView> views = byDay.getOrDefault(day, List.of());
-            trend.add(new Summary.DayPoint(day, views.size(),
-                    views.stream().map(PageView::getIpHash).distinct().count()));
+        LocalDate today = LocalDate.now();
+        CachedSummary previous = cache.get();
+        if (today.equals(previous.date()) && System.currentTimeMillis() - previous.savedAt() < 60_000) {
+            return previous.summary();
         }
 
-        List<Summary.PathCount> topPages = repo.findAll().stream()
-                .collect(Collectors.groupingBy(
-                        PageView::getPath, Collectors.counting()))
-                .entrySet().stream()
-                .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
-                .limit(10)
-                .map(e -> new Summary.PathCount(e.getKey(), e.getValue()))
-                .toList();
+        LocalDate firstDay = today.minusDays(29);
+        Map<LocalDate, PageViewRepository.DailyCounts> byDay = new HashMap<>();
+        for (var counts : repo.dailyCounts(firstDay.atStartOfDay())) {
+            byDay.put(counts.getViewDay(), counts);
+        }
+        List<Summary.DayPoint> trend = new ArrayList<>(30);
+        for (LocalDate day = firstDay; !day.isAfter(today); day = day.plusDays(1)) {
+            var counts = byDay.get(day);
+            trend.add(counts == null ? new Summary.DayPoint(day.toString(), 0, 0)
+                    : new Summary.DayPoint(day.toString(), counts.getPv(), counts.getUv()));
+        }
 
-        List<Summary.SourceCount> sources = repo.findAll().stream()
-                .collect(Collectors.groupingBy(
-                        PageView::getSource, Collectors.counting()))
-                .entrySet().stream()
-                .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
-                .map(e -> new Summary.SourceCount(e.getKey(), e.getValue()))
-                .toList();
-
-        cached = new Summary(totalPv, totalUv,
-                todayViews.size(),
-                todayViews.stream().map(PageView::getIpHash).distinct().count(),
-                trend, topPages, sources);
-        cachedAt = System.currentTimeMillis();
-        return cached;
+        var totals = repo.totals();
+        var todayCounts = trend.get(trend.size() - 1);
+        Summary summary = new Summary(totals.getPv(), totals.getUv(), todayCounts.pv(), todayCounts.uv(),
+                List.copyOf(trend), repo.topPages(PageRequest.of(0, 10)), repo.sourceCounts());
+        cache.compareAndSet(previous, new CachedSummary(summary, today, System.currentTimeMillis()));
+        return summary;
     }
 }

@@ -3,6 +3,15 @@ name: deploy
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   server:
@@ -20,17 +29,64 @@ jobs:
         working-directory: server
         run: mvn -B verify
 
-      - name: 上传 jar 到临时文件
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: server
+          path: server/target/server.jar
+          if-no-files-found: error
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: 构建静态站
+        working-directory: site
+        run: |
+          npm ci
+          npm run check:content
+          npm test
+          npm run build
+          npm run check:build
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: site
+          path: site/.vitepress/dist/
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push'
+    needs: [server, site]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: server
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site-dist
+
+      - name: 上传服务端产物
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
-          source: "server/target/server.jar"
+          source: server.jar
           target: /opt/vie/app/deploy
-          strip_components: 2
 
-      - name: 重建并滚动更新 app
+      - name: 更新 app
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.SERVER_HOST }}
@@ -41,46 +97,39 @@ jobs:
             cd /opt/vie/app/deploy
             docker compose up -d --build app
 
-  site:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: site/package-lock.json
-
-      - name: 构建静态站
-        working-directory: site
-        run: |
-          npm ci
-          npm run check:content
-          npm run test:data
-          npm run build
-
       - name: 上传产物到临时目录
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
-          source: "site/.vitepress/dist/*"
-          target: /opt/vie/app/deploy/site-dist-new
-          strip_components: 3
+          source: "site-dist/*"
+          target: /opt/vie/app/deploy/site-dist-new-${{ github.run_id }}-${{ github.run_attempt }}
+          strip_components: 1
 
-      - name: 原子切换站点目录
+      - name: 切换静态站并在启动失败时回退
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
-            set -e
+            set -eu
             cd /opt/vie/app/deploy
+            next=site-dist-new-${{ github.run_id }}-${{ github.run_attempt }}
+            test -s "$next/index.html"
+            test -s "$next/404.html"
+            test -s "$next/sitemap.xml"
+            test -s "$next/feed.xml"
             rm -rf site-dist-old
-            [ -d site-dist ] && mv site-dist site-dist-old || true
-            mv site-dist-new site-dist
-            # bind mount 钉在旧 inode，必须 recreate 才能看到新目录
-            docker compose up -d --force-recreate caddy
+            if [ -d site-dist ]; then mv site-dist site-dist-old; fi
+            # Caddy 需要重建容器才能挂载新目录。
+            if mv "$next" site-dist && docker compose up -d --force-recreate --wait --wait-timeout 30 caddy; then
+              exit 0
+            fi
+            if [ -d site-dist ]; then mv site-dist "$next"; fi
+            if [ -d site-dist-old ]; then
+              mv site-dist-old site-dist
+              docker compose up -d --force-recreate --wait --wait-timeout 30 caddy
+            fi
+            exit 1

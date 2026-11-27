@@ -16,12 +16,21 @@ const error = ref('')
 const loading = ref(false)
 
 async function load() {
+  if (loading.value || !key.value) return
   loading.value = true
   error.value = ''
   try {
-    const res = await fetch(`/api/stats/summary?key=${encodeURIComponent(key.value)}`)
-    if (!res.ok) throw new Error(res.status === 401 ? '口令错误' : `请求失败（${res.status}）`)
+    const credentials = new TextEncoder().encode(`vie:${key.value}`)
+    const res = await fetch('/api/stats/summary', {
+      headers: { Authorization: `Basic ${btoa(String.fromCharCode(...credentials))}` },
+      cache: 'no-store',
+    })
+    if (res.status === 401) throw new Error('口令错误')
+    if (res.status === 429) throw new Error('尝试次数过多，请稍后重试。')
+    if (res.status === 503) throw new Error('统计服务暂不可用，请稍后重试。')
+    if (!res.ok) throw new Error(`请求失败（${res.status}）`)
     data.value = await res.json()
+    key.value = ''
   } catch (e) {
     error.value = e instanceof Error ? e.message : '请求失败'
   } finally {
@@ -38,19 +47,20 @@ const maxPv = computed(() =>
     <section v-if="!data" class="vie-panel vie-panel--gate">
       <h2 class="vie-feed-label">访问统计</h2>
       <p class="vie-code-comment">输入口令查看后台汇总数据。</p>
-      <div class="vie-gate-form">
+      <form class="vie-gate-form" @submit.prevent="load">
         <input
           v-model="key"
           type="password"
           class="vie-gate-input"
-          placeholder="key"
-          @keyup.enter="load"
+          aria-label="访问统计口令"
+          placeholder="访问口令"
+          required
         />
-        <button type="button" class="vie-run-btn" :disabled="loading" @click="load">
-          {{ loading ? 'loading…' : 'unlock' }}
+        <button type="submit" class="vie-run-btn" :disabled="loading">
+          {{ loading ? '正在查询…' : '查看统计' }}
         </button>
-      </div>
-      <p v-if="error" class="vie-gate-error">{{ error }}</p>
+      </form>
+      <p v-if="error" class="vie-gate-error" role="alert">{{ error }}</p>
     </section>
 
     <template v-else>

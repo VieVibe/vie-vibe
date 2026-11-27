@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "vitepress dev",
     "check:content": "node scripts/check-content.mjs",
+    "check:build": "node scripts/check-build.mjs",
+    "test": "vitest run --dir .vitepress/theme",
     "test:tools": "vitest run --dir .vitepress/theme/tools",
     "test:data": "vitest run --dir .vitepress/theme/data",
     "build": "vitepress build",
@@ -19,7 +21,6 @@
     "mermaid": "^11.16.1",
     "minisearch": "7.2.0",
     "vitepress": "^1.6.4",
-    "vitepress-plugin-mermaid": "^2.0.17",
     "vitest": "^4.1.11",
     "vue": "^3.5.41"
   },

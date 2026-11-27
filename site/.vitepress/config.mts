@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitepress'
+import { generateFeed, headTagsForPage, pageUrl } from './seo'
 
 export const SITE_URL = 'https://vie-vibe.cn'
+const excludedFromSitemap = new Set<string>()
 
 export default defineConfig({
   title: 'Vie',
@@ -9,6 +11,12 @@ export default defineConfig({
   lang: 'zh-CN',
   cleanUrls: true,
   lastUpdated: true,
+  sitemap: {
+    hostname: SITE_URL,
+    transformItems(items) {
+      return items.filter(({ url }) => !excludedFromSitemap.has(new URL(url, SITE_URL).href))
+    },
+  },
   head: [
     ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
@@ -93,8 +101,13 @@ export default defineConfig({
     lastUpdated: { text: '最后更新' },
     docFooter: { prev: '上一篇', next: '下一篇' },
   },
-  async transformHead({ pageData }) {
-    const { headTagsForPage } = await import('./seo')
+  transformHead({ pageData, head }) {
+    const url = pageUrl(pageData.relativePath, SITE_URL)
+    if (head.some(([tag, attrs]) => tag === 'meta' && attrs?.name === 'robots' && /\bnoindex\b/i.test(attrs.content))) {
+      excludedFromSitemap.add(url)
+    } else {
+      excludedFromSitemap.delete(url)
+    }
     return headTagsForPage(pageData, SITE_URL)
   },
   transformHtml(code, id) {
@@ -106,8 +119,6 @@ export default defineConfig({
     }
   },
   async buildEnd(siteConfig) {
-    const { generateSitemap, generateFeed } = await import('./seo')
-    await generateSitemap(siteConfig)
-    await generateFeed(siteConfig)
+    await generateFeed(siteConfig, SITE_URL)
   },
 })
