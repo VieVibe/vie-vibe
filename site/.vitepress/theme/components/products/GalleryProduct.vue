@@ -22,8 +22,8 @@ function stepPhoto(step: number) {
   <header id="overview" class="gallery-hero" tabindex="-1">
     <img class="gallery-hero__photo" src="/images/projects/gallery-coast.webp" alt="浪花拍打草坡下的海岸悬崖" width="1280" height="720" fetchpriority="high" />
     <div class="product-wrap gallery-hero__content">
-      <h1>把照片，<br />办成一场展览</h1>
-      <p>整理原片、布置展厅，再邀请别人走进你的在线相册。</p>
+      <h1>把照片，<br />整理成一本相册</h1>
+      <p>选好封面和照片顺序，再分享给朋友。访客打开链接就能从封面开始浏览，也可以进入空间漫游。</p>
       <div class="product-actions">
         <a class="product-button" :href="project.demo" target="_blank" rel="noopener noreferrer">进入阳光明媚</a>
         <a class="product-text-link vp-raw" href="#experience">先看一组作品 <ArrowDown :size="16" aria-hidden="true" /></a>
@@ -35,9 +35,9 @@ function stepPhoto(step: number) {
   <section id="experience" class="gallery-exhibit product-section" tabindex="-1">
     <div class="product-wrap gallery-exhibit__grid">
       <div class="product-section-intro gallery-exhibit__intro">
-        <h2>在照片之间漫游</h2>
-        <p>翻看《山海之间》的三幅示例作品。展厅有 10&nbsp;种观看编排，包括环幕、螺旋和翻页画册。</p>
-        <a class="product-text-link" :href="viewerImage" target="_blank" rel="noopener noreferrer">查看展厅截图</a>
+        <h2>从封面读到最后一张</h2>
+        <p>沿相册顺序浏览，点击照片即可放大并继续翻看。访客也可进入空间漫游，欣赏创作者选用的潮汐、折廊、照片龙等编排。</p>
+        <a class="product-text-link" :href="viewerImage" target="_blank" rel="noopener noreferrer">查看早期展厅截图</a>
       </div>
       <figure
         class="gallery-exhibit__frame"
@@ -74,14 +74,14 @@ function stepPhoto(step: number) {
   <section id="architecture" class="gallery-workspace product-section" tabindex="-1">
     <div class="product-wrap">
       <div class="product-section-intro">
-        <h2>在工作区布置你的展厅</h2>
-        <p>选封面、排顺序、设定观看方式。满意后再发布，用密码、有效期和下载权限决定作品如何分享。</p>
+        <h2>整理相册，预览后再发布</h2>
+        <p>在工作区批量上传原片、选择封面和调整顺序，需要时再布置空间展览。发布后可分享受控链接，或制作带访问二维码的海报。</p>
       </div>
       <figure>
         <a class="product-image-link" href="/images/projects/vie-gallery-20261017-workspace.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看创作工作区">
           <img src="/images/projects/vie-gallery-20261017-workspace.webp" alt="创作工作区中的照片整理、展厅预览和发布分享入口" width="1270" height="714" loading="lazy" decoding="async" />
         </a>
-        <figcaption>创作工作区 / 山海之间</figcaption>
+        <figcaption>早期创作工作区 / 山海之间</figcaption>
       </figure>
     </div>
   </section>

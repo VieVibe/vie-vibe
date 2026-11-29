@@ -2,7 +2,7 @@
 title: Erpilot
 layout: page
 standaloneProject: true
-description: 会请示的 ERP 智能体，支持版本化订单草稿、LangGraph 持久化审批、幂等对账、政策证据与只读补货建议，附真实模型验收结果。
+description: 面向企业业务系统的可插拔 Agent 框架，统一处理查询、人工审批和执行恢复。提供 ERP 订单、HTTP 报销与 Roundup 工单示例。
 image: /images/projects/erpilot-approval.webp
 aside: false
 lastUpdated: false
@@ -13,7 +13,7 @@ jsonLd:
   applicationCategory: DeveloperApplication
   operatingSystem: Web
   url: https://vie-vibe.cn/projects/erpilot
-  description: 会请示的 ERP 智能体，支持版本化订单草稿、LangGraph 持久化审批、幂等对账、政策证据与只读补货建议，附真实模型验收结果。
+  description: 面向企业业务系统的可插拔 Agent 框架，统一处理查询、人工审批和执行恢复。提供 ERP 订单、HTTP 报销与 Roundup 工单示例。
 ---
 
 <script setup>

@@ -11,7 +11,7 @@ const others = computed(() => projects.filter((project) => project !== featured.
   <div class="vie-projects vie-project-index">
     <header class="vie-project-index__heading">
       <h1>项目作品</h1>
-      <p>在线相册、Windows 启动器和 ERP 智能体。</p>
+      <p>在线相册、Windows 应用启动与文件预览工具，以及可插拔的业务 Agent 框架。</p>
     </header>
 
     <div v-if="featured" class="vie-project-index__grid">

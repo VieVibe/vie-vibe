@@ -2,7 +2,7 @@
 title: 阳光明媚
 layout: page
 standaloneProject: true
-description: 阳光明媚是一款面向个人与创作者的在线相册。保留原始照片，用 16 种画面风格与 10 种观看编排设计展览，支持版本管理、访问保护与工作区协作。
+description: 阳光明媚是面向个人和摄影创作者的在线相册，支持原图整理、封面与连续阅读、空间漫游，以及受控分享链接和二维码海报。
 image: /images/projects/gallery-coast.webp
 aside: false
 lastUpdated: false
@@ -18,7 +18,7 @@ jsonLd:
   operatingSystem: Web
   url: https://vie-vibe.cn/projects/vie-gallery
   image: https://vie-vibe.cn/images/projects/gallery-coast.webp
-  description: 阳光明媚是一款面向个人与创作者的在线相册。保留原始照片，用 16 种画面风格与 10 种观看编排设计展览，支持版本管理、访问保护与工作区协作。
+  description: 阳光明媚是面向个人和摄影创作者的在线相册，支持原图整理、封面与连续阅读、空间漫游，以及受控分享链接和二维码海报。
 ---
 
 <script setup>
@@ -26,7 +26,7 @@ import ProjectDetail from '../.vitepress/theme/components/ProjectDetail.vue'
 import GalleryProduct from '../.vitepress/theme/components/products/GalleryProduct.vue'
 
 const sections = [
-  { href: '#experience', label: '观看展览' },
+  { href: '#experience', label: '阅读相册' },
   { href: '#architecture', label: '创作与发布' },
 ]
 </script>

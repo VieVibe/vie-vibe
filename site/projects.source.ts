@@ -87,15 +87,15 @@ export const projectsSource: Project[] = [
     slug: 'glint',
     status: 'building',
     description:
-      '轻启 Glint 是一款 Windows 应用启动器与文件预览工具。按 Alt+Space 搜索中文、拼音或别名，在资源管理器按 Space 快速预览文件。提供 Windows x64 便携版。',
+      'Windows 应用启动器与文件预览工具。按 Alt+Space 用中文、拼音或别名找应用，按 Space 预览文件。v0.3.3 支持 Excel 只读表格预览和工作表切换。',
     proposition: '用键盘打开应用，按空格预览文件。',
-    updatedAt: '2026-11-13',
+    updatedAt: '2026-11-24',
     tags: ['C#', '.NET 10', 'WPF', 'TinyPinyin', 'Windows'],
     featured: false,
     cover: {
       src: '/images/projects/glint-launcher.webp',
       alt: 'Glint 原生启动器中输入 jsb，搜索结果显示记事本',
-      caption: 'Windows 应用启动器',
+      caption: 'Windows 应用启动器与文件预览',
       width: 1152,
       height: 612,
     },
@@ -132,10 +132,12 @@ export const projectsSource: Project[] = [
       { title: '键盘启动与常用排序', description: '方向键、回车与数字快捷键完成启动，固定应用在相关性相同时优先，使用频率参与排序。支持全局快捷键唤出、托盘常驻与重复运行唤出已有实例。' },
       { title: '自动更新应用索引', description: '从开始菜单和 Windows 应用列表建立索引，支持手动补充便携应用。开始菜单变化后合并刷新请求，每十分钟补充刷新；刷新保留搜索词与仍在结果中的选中项。' },
       { title: '本地设置与系统集成', description: '设置、使用次数、固定应用和别名保存在本机，兼容旧版设置。提供两种唤出快捷键和开机启动开关，快捷键注册失败时明确提示，窗口按屏幕缩放和可用区域限制大小。' },
+      { title: 'Space 快速预览', description: '在资源管理器或桌面选中文件后按空格。支持 Markdown 排版与源码切换、Excel 只读单元格与工作表切换，以及图片、视频、PDF 和源码预览。直接滚动浏览，按住 Shift 滚动缩放。' },
     ],
     architecture:
       'C# / .NET 10 / WPF 构建 Windows x64 桌面应用。Glint.Core 承载应用目录、匹配与排序，避免依赖界面框架；Glint.App 负责窗口、全局快捷键、托盘与系统集成。TinyPinyin 提供拼音转换，输入时只匹配内存索引；目录变化延迟 1.5 秒合并刷新，图标提取共享任务并限制为最多两路并发。PowerShell 脚本与 GitHub Actions 完成检查、自带运行时的便携包构建和发布。',
     validation: [
+      'v0.3.3 发布记录确认滚轮操作和 Excel 预览检查通过。连续 100 次预览的句柄增长检查在记录所用的 Windows 环境中超出阈值，修改前亦可复现。',
       '项目开发状态记录包含 43 项自动检查，覆盖搜索匹配、排序、别名、设置迁移、真实 Windows 快捷方式解析与去重、文件变化刷新和窗口边界计算。',
       '已记录的运行验证包括中文及拼音首字母搜索、回车启动、全局快捷键唤出与聚焦、Esc 收起、单实例唤出、正常退出，以及固定操作和别名编辑窗口聚焦。',
       'v0.1.1 发布记录确认 43 项自动检查通过，发布包完成启动及压缩包完整性检查；当前版本尚未进行代码签名。',
@@ -143,6 +145,12 @@ export const projectsSource: Project[] = [
       '仍待验证：别名编辑完整保存与取消流程、不同中文输入法、多屏混合 DPI 真实设备、商店应用与特殊快捷方式、开机登录、快捷键冲突和长期常驻资源占用。',
     ],
     log: [
+      {
+        date: '2026-11-24', title: '发布 v0.3.3，加入 Excel 表格预览',
+        detail: 'Excel 工作簿可只读查看单元格并切换工作表，样式、图表和嵌入图片可用默认应用查看。预览时直接滚动浏览，按住 Shift 滚动缩放。',
+        type: 'milestone', tech: ['WPF', 'Excel'],
+        link: 'https://github.com/VieVibe/Glint/releases/tag/v0.3.3',
+      },
       {
         date: '2026-11-13', title: '发布 v0.3.2，完善 Markdown 预览',
         detail: 'Markdown 预览支持在排版与源码之间切换。v0.3.2 补充常见 HTML 容器的排版支持；同日项目切换到 MIT 许可证。',
@@ -180,13 +188,13 @@ export const projectsSource: Project[] = [
     slug: 'vie-gallery',
     status: 'validated-iterating',
     description:
-      '阳光明媚是一款面向个人与创作者的在线相册。保留原始照片，搭配 16 种画面风格与 10 种观看编排，将作品整理成展览，支持版本管理、访问保护与工作区协作。',
-    proposition: '从一组照片，到一场属于你的展览：整理作品、选择风格，再邀请访客进入。',
-    updatedAt: '2026-10-20',
+      '面向个人和摄影创作者的在线相册。整理原片、选择封面并发布，访客可顺着相册连续浏览、放大作品，也可进入空间漫游。相册可通过链接或二维码海报分享。',
+    proposition: '把照片整理成相册，从封面翻到最后一张，也可以走进空间漫游。',
+    updatedAt: '2026-11-29',
     image: '/images/projects/vie-gallery-20261017-viewer.webp',
     tags: ['Vue 3', 'Three.js', 'GLSL', 'Spring Boot', 'MyBatis-Plus', 'Docker'],
     featured: true,
-    cover: { ...galleryWorkspace, caption: '在线相册与摄影展览' },
+    cover: { ...galleryWorkspace, caption: '在线相册与空间漫游' },
     coverPhoto: {
       src: '/images/projects/gallery-coast.webp',
       alt: '阳光明媚的示例展览中，海浪拍打草坡下的悬崖',
@@ -199,7 +207,7 @@ export const projectsSource: Project[] = [
     capabilities: [
       {
         title: '原图保存与作品整理',
-        description: '原始照片独立保存，画面效果不改动原图。在工作区上传照片、拖拽排序、选择封面和编辑标题，逐步整理出完整的作品集。',
+        description: '在创作工作区批量上传原图、调整顺序和标题、选择封面。失败的上传可以在任务列表中查看并重试，同一张照片的重试会复用原任务。',
         image: '/images/projects/vie-gallery-20261017-workspace.webp',
       },
       {
@@ -208,13 +216,13 @@ export const projectsSource: Project[] = [
         image: '/images/projects/vie-gallery-20261016-photo-effects.webp',
       },
       {
-        title: '空间编排与逐张欣赏',
-        description: '在螺旋、环幕、波浪、翻页画册与空间穿行等 10 种编排中欣赏作品。切换视图时保留浏览进度，支持高清大图、平面展览和手机浏览。',
+        title: '连续阅读与空间漫游',
+        description: '从封面进入，按作品顺序浏览，点击照片放大并继续翻看。也可进入空间漫游，欣赏创作者选用的潮汐、折廊、照片龙等编排。',
         image: '/images/projects/vie-gallery-20261017-viewer.webp',
       },
       {
         title: '发布、分享与工作区协作',
-        description: '先预览草稿，再发布给访客；历史版本可恢复后重新编辑。分享时可设置访问密码、链接有效期与下载权限，也可加入受邀工作区协作管理作品。',
+        description: '预览草稿后发布，空间配置可从历史版本恢复。分享时可设置访问密码、链接有效期和下载权限，相册所有者也可制作带访问二维码的海报。',
         image: '/images/projects/vie-gallery-20261017-overview.webp',
       },
     ],
@@ -238,7 +246,7 @@ export const projectsSource: Project[] = [
     overview: [
       {
         term: '出发点',
-        text: '让保存下来的照片成为可以欣赏与分享的作品。将照片整理、画面风格和展览编排放在同一个创作流程中。',
+        text: '把一组照片整理成能直接发给别人的相册，用封面和照片顺序讲述主题，也可以布置空间展览。',
       },
       {
         term: '适合谁',
@@ -246,7 +254,7 @@ export const projectsSource: Project[] = [
       },
       {
         term: '体验',
-        text: '从上传原图、整理作品到选择风格与编排，预览满意后再发布。访客可以逐张欣赏、切换观看方式，并按分享设置查看或下载作品。',
+        text: '从上传原图、选择封面到预览发布。访客打开链接即可看封面和正文，按分享设置查看或下载作品，也可切换到空间漫游。',
       },
     ],
     flows: [
@@ -254,30 +262,71 @@ export const projectsSource: Project[] = [
         title: '创作与发布',
         steps: [
           '选择工作区，上传原图，调整作品顺序、标题与封面',
-          '选择照片风格、空间编排与展览氛围，实时预览效果',
-          '保存草稿，确认展览内容后发布给访客',
-          '设置分享密码、有效期与下载权限；需要修改时可恢复历史版本',
+          '预览相册，需要时展开空间设置，调整照片风格和编排',
+          '确认相册内容后发布，设置分享密码、有效期和下载权限',
+          '复制相册链接，或制作可扫码访问的 PNG 分享海报',
         ],
       },
       {
-        title: '进入展览',
+        title: '阅读相册',
         steps: [
-          '打开分享链接，按展览设置输入访问密码',
-          '通过拖拽、滚轮、方向键或导航按钮逐张欣赏',
-          '切换空间编排、翻页画册或平面展览，点击作品查看高清大图',
-          '使用系统分享或复制链接，也可减少动态效果，手动控制浏览节奏',
+          '打开分享链接，按相册设置输入访问密码',
+          '从封面开始，向下浏览按顺序排布的作品',
+          '点击照片放大，用方向键或触屏手势连续翻看',
+          '想换一种观看方式时，进入空间漫游',
         ],
       },
     ],
     architecture:
-      'Vue 3 + TypeScript 构建创作者工作区与访客端，Three.js 实现空间编排，GLSL 在保留原图的基础上渲染照片风格。两端共享预设与配置规则，让编辑预览与发布效果保持一致。Spring Boot + MyBatis-Plus 负责照片上传、版本管理、分享访问与成员权限，Docker 管理运行环境。',
+      'Vue 3 + TypeScript 构建工作区与访客相册。访客端分别读取照片和空间配置，默认可先展示封面与照片，进入漫游时才加载 Three.js 场景。GLSL 渲染照片风格，两端共享预设与配置规则。Spring Boot + MyBatis-Plus 负责照片、配置版本、分享访问和工作区权限。',
     validation: [
+      '11 月新增浏览器回归，覆盖相册封面与连续浏览、移动端创作工作区，以及空间配置加载缓慢或失败时继续阅读。',
       '2026-09-12：双端达到 V1 Ready，验收通过。',
       '2026-10-16：照片风格与配置更新通过 167 项单元测试、34 项创作者端与 19 项访客端浏览器用例，以及 5 项 Java 配置校验测试；类型检查与双端构建通过。',
       '2026-10-17：170 项单元测试、23 项创作者端与 20 项访客端浏览器用例通过，覆盖多尺寸布局、长标题、移动预览折叠与发布失败恢复。',
       '16 种照片风格使用同一作品进行画面对照与像素差异检查，确认强度归零还原原片；纹理管理、加载重试、低画质回退与减少动态效果均有专项回归。',
     ],
     log: [
+      {
+        date: '2026-11-29',
+        title: '相册先打开，空间漫游按需加载',
+        detail: '封面与照片可先于空间配置显示。空间配置加载失败时，相册仍可阅读，访客可以单独重试漫游。',
+        type: 'feature',
+        tech: ['Vue 3', 'Three.js'],
+        link: 'https://github.com/VieVibe/vie-gallery/commit/1530743c135dece0d78aa4c775c1afce89d29621',
+      },
+      {
+        date: '2026-11-26',
+        title: '更新相册阅读与创作工作区',
+        detail: '访客从封面开始连续阅读，可放大照片并顺序翻看。创作工作区以相册和照片为主，归拢预览、发布与分享入口。',
+        type: 'feature',
+        tech: ['Vue 3', 'TypeScript'],
+        link: 'https://github.com/VieVibe/vie-gallery/commit/d30453dddad97116c55e337554d8da4b952cd3b2',
+      },
+      {
+        date: '2026-11-25',
+        title: '扩充空间漫游编排',
+        detail: '在潮汐、折廊和空间之外，新增破阵重组、连锁翻面、双扇开合与照片龙，并让折廊可以连续循环观看。',
+        type: 'feature',
+        tech: ['Three.js', 'TypeScript'],
+        link: 'https://github.com/VieVibe/vie-gallery/commit/c010a10b86b722b15b1767a39f1f724c96da70a9',
+      },
+      {
+        date: '2026-11-25',
+        title: '上传重试可找回原任务',
+        detail: '上传响应丢失或重试时，通过请求标识核对原任务和处理状态，减少重复创建照片。',
+        type: 'fix',
+        tech: ['Vue 3', 'TypeScript'],
+        link: 'https://github.com/VieVibe/vie-gallery/commit/7709ed6b072574aecaa8211b358950eba032327f',
+      },
+      {
+        date: '2026-10-20',
+        title: '新增可扫码访问的分享海报',
+        detail: '相册所有者可选择版式和尺寸、自定义文案与封面取景，下载带访问二维码的 PNG 海报。扫码沿用相册访问规则。',
+        type: 'feature',
+        tech: ['Vue 3', 'Spring Boot'],
+        link: 'https://github.com/VieVibe/vie-gallery/blob/main/docs/share-poster-studio.md',
+      },
       {
         date: '2026-10-17',
         title: '优化观展导航与手机编辑，让作品成为焦点',
@@ -459,21 +508,25 @@ export const projectsSource: Project[] = [
     slug: 'erpilot',
     status: 'building',
     description:
-      '运行在 mini-ERP 上的业务智能体：FastMCP 查询与写工具、LangGraph 持久化审批、版本化订单草稿、政策证据与只读补货建议，配套可复核的真实模型评测和本地演示。',
+      '面向企业业务系统的可插拔 Agent 框架。通过业务模块接入目标系统，由工作台统一处理查询、人工审批和执行恢复。仓库提供 ERP 订单与库存、HTTP 报销和 Roundup 工单示例。',
     proposition:
-      '查询交给工具，订单与库存变更先固定草稿和业务预览，再请人确认；执行后以业务记录核对结果。',
-    updatedAt: '2026-10-20',
+      '用业务模块接入目标系统，在同一套工作台查询、确认并核对执行结果。',
+    updatedAt: '2026-11-16',
     tags: ['Python 3.12', 'FastAPI', 'FastMCP', 'LangGraph', 'SQLite', 'PostgreSQL', 'React'],
     featured: false,
     cover: {
       src: '/images/projects/erpilot-approval.webp',
       alt: 'Erpilot 工作台的待审批订单，右侧显示商品数量、总金额和批准及拒绝入口',
-      caption: 'ERP 订单审批智能体',
+      caption: '可插拔业务 Agent 框架',
       width: 1193,
       height: 825,
     },
     github: 'https://github.com/VieVibe/Erpilot',
     capabilities: [
+      {
+        title: '可插拔业务模块',
+        description: '每个实例启动时选择一个模块。模块定义工具、目标系统接口和结果核对方式；框架校验工具契约与操作者身份，负责会话、人工确认和执行恢复。',
+      },
       {
         title: '固定版本的订单审批',
         description:
@@ -487,12 +540,12 @@ export const projectsSource: Project[] = [
       {
         title: '政策证据与明确缺口',
         description:
-          '检索核对政策范围、版本与原文哈希；模型逐问选证，程序渲染原文和缺口。最新两模型均为 11/13，严格质量门槛仍未达成。',
+          '订单示例可检索政策，逐问渲染原文和缺口。10 月专项验收中，两种模型均有 11/13 例严格通过，未达到质量门槛。',
       },
       {
-        title: '多轮任务与可选上下文视图',
+        title: '多轮草稿与语义修改预览',
         description:
-          '从持久化草稿恢复任务，按版本与行号修改并校验 SKU；候选视图保留用户原话与任务摘要，超估算预算时停止，尚未切换为默认策略。',
+          '从持久化草稿恢复任务，按版本、行号和 SKU 校验修改。语义预览可先展示创建或修改候选，保存前检查来源和字段范围。',
       },
       {
         title: '只读补货建议',
@@ -508,18 +561,26 @@ export const projectsSource: Project[] = [
     overview: [
       {
         term: '问题',
-        text: '大模型 API 只会“发消息、收消息”，业务系统要的是可控执行：工具调用、人工审批、可评测、可回放。',
+        text: '把自然语言接入业务系统时，需要先校验权限和参数，对写入请求取得人工确认，并在结果不明时核对实际业务记录。',
       },
       {
         term: '对象',
-        text: 'Agent 应用与后端工程求职作品；演示场景是 mini-ERP 的订单、库存、政策查询与补货分析。',
+        text: '面向 Agent 应用与 Python 后端开发的项目。仓库有 ERP 订单与库存、连接独立 HTTP 服务的报销示例，以及 Roundup 工单插件与只读工单脚手架。',
       },
       {
         term: '范围',
-        text: '本机可信单用户、单 API 进程。已提供无密钥演示、源码交付和七篇开发实录；尚未部署，身份认证、租户隔离与多 worker 执行权需要独立设计。',
+        text: '无模型密钥的本地演示用脚本模型和临时库跑订单流程。容器演示提供账号登录、会话与审批归属隔离及 PostgreSQL 恢复，覆盖共享业务门店和单 API 进程。',
       },
     ],
     flows: [
+      {
+        title: '接入业务系统',
+        steps: [
+          '从只读插件脚手架开始，定义工具参数并绑定目标系统接口',
+          '按操作者身份绑定查询权限，为写工具提供审批详情和结果核对能力',
+          '检查并安装插件，通过 ERPILOT_MODULE 选择启用的业务模块',
+        ],
+      },
       {
         title: '草稿到建单',
         steps: [
@@ -547,8 +608,10 @@ export const projectsSource: Project[] = [
       },
     ],
     architecture:
-      'Python 3.12 + LangGraph 承载模型、工具和审批节点，FastMCP 对接 ERP 领域层；ERP 业务数据与 API RunStore 使用 SQLite，PostgreSQL 仅保存 API graph checkpoint。FastAPI SSE 连接 React + TypeScript 工作台，CLI 与评测显式使用内存 saver。政策检索与原文渲染独立适配，本地 JSONL 保留 trace，Langfuse 双写可选；结构化上下文视图仍需显式启用。',
+      'FastAPI 通过 SSE 连接 React 工作台，LangGraph 管理工具调用、人工审批和恢复。运行时通过业务模块对接目标系统，订单示例经 FastMCP 使用 SQLite 保存业务数据，正式运行用 PostgreSQL 保存执行状态。业务模块按会话和操作者身份绑定工具和结果核对。',
     validation: [
+      '当前离线验收入口覆盖 11 个业务场景，可选浏览器验收和隔离 PostgreSQL 恢复测试；离线演示使用脚本模型。',
+      'Roundup 插件附独立验收脚本，覆盖两种账号权限、工单查询与审批、响应丢失后的结果核对和避免重复创建。',
       '2026-10-19：B4 指代最终专项，两模型各 3/3 场景、7/7 轮；B6 补货专项，两模型各 7/7，gate 与 strict 分别通过。固定批次结果不合成为通用成功率。',
       '政策结构化答复专项：GLM 与 DeepSeek 均完整执行 13 例、严格通过 11 例；结束协议和背景条件拆分仍有失败，可比性通过不等于质量门槛通过。',
       '冻结检索集 36 问，dev 12 / test 24；当前向量策略 test Recall@3 为 96.9%，语料外空返回 87.5%。RRF 未全面超过现有策略，未替换默认检索。该结果不代表模型回答成功率。',
@@ -557,6 +620,30 @@ export const projectsSource: Project[] = [
       '历史恢复证据：2026-10-08 硬退出进程测试 19 项通过；R01–R06 为进程测试，R07–R10 为当时组件覆盖，未扩写成后续全部业务路径已重验。ADR-0010 仍待评审。',
     ],
     log: [
+      {
+        date: '2026-11-16',
+        title: '接入 Roundup 工单，验证外部系统的审批与恢复',
+        detail: '用独立运行的 Roundup 验证按操作者身份查询与创建工单，覆盖人工审批、上游权限拒绝和提交响应丢失后的结果核对。同日完善只读工单插件脚手架与契约检查。',
+        type: 'feature',
+        tech: ['Python', 'Roundup', 'HTTP'],
+        link: 'https://github.com/VieVibe/Erpilot/tree/main/examples/roundup-plugin',
+      },
+      {
+        date: '2026-11-15',
+        title: '将 Erpilot 扩展为可插拔的业务 Agent 框架',
+        detail: '将会话、工具调用、审批和恢复从 ERP 示例中抽离。每个实例可选择一个业务模块，订单和 HTTP 报销作为接入示例。',
+        type: 'milestone',
+        tech: ['Python', 'FastAPI', 'LangGraph'],
+        link: 'https://github.com/VieVibe/Erpilot/commit/0aff1be8023311667f73e383f8cc13d71ae13560',
+      },
+      {
+        date: '2026-11-05',
+        title: '补齐一键演示与可复现验收',
+        detail: '提供无需模型密钥的本地订单演示、离线验证入口，以及带账号和持久恢复的容器演示。',
+        type: 'milestone',
+        tech: ['Python', 'Docker', 'PostgreSQL'],
+        link: 'https://github.com/VieVibe/Erpilot/commit/aee1b35575b956c705624c745224cc1aff200946',
+      },
       {
         date: '2026-10-20',
         title: '开发实录第 7 篇：多轮状态与上下文实验',

@@ -20,8 +20,8 @@ const orderTotal = '¥3,355.00'
   <header id="overview" class="erp-hero" tabindex="-1">
     <div class="product-wrap erp-hero__grid">
       <div class="erp-hero__copy">
-        <h1>订单提交前，<br />让人先确认</h1>
-        <p>Erpilot 将下单需求整理成订单草稿。审批人核对商品、报价和库存影响，批准后才提交。</p>
+        <h1>接入业务系统，<br />写入前先确认</h1>
+        <p>Erpilot 是面向企业业务系统的可插拔 Agent 框架。接入业务模块后，用户可以在同一套工作台查询、审批并核对提交结果。</p>
         <div class="product-actions">
           <a class="product-button vp-raw" href="#experience">走一遍审批流程</a>
           <a class="product-text-link" :href="project.github + '/blob/main/docs/demo-guide.md'" target="_blank" rel="noopener noreferrer">本地演示指南</a>
@@ -45,8 +45,8 @@ const orderTotal = '¥3,355.00'
   <section id="experience" class="erp-flow product-section" tabindex="-1">
     <div class="product-wrap">
       <div class="product-section-intro">
-        <h2>同一份草稿，四种状态</h2>
-        <p>切换示例订单的状态，看看哪一步需要确认，什么时候会扣减库存。</p>
+        <h2>以 ERP 订单为例</h2>
+        <p>切换同一份草稿的四种状态，看看审批人要核对什么，以及何时才会扣减库存。</p>
       </div>
       <div class="erp-flow__steps" role="group" aria-label="订单审批状态">
         <button v-for="(item, index) in steps" :key="item.state" type="button" :aria-pressed="index === current" aria-controls="erp-flow-preview" @click="current = index">
@@ -73,8 +73,8 @@ const orderTotal = '¥3,355.00'
   <section id="capabilities" class="product-section erp-evidence" tabindex="-1">
     <div class="product-wrap">
       <div class="product-section-intro">
-        <h2>每个答案都能核对</h2>
-        <p>查政策时回到原文。看补货建议时保留计算依据。</p>
+        <h2>政策与库存如何核对</h2>
+        <p>在订单示例中，政策答复附原文，补货建议附计算依据。</p>
       </div>
       <div class="erp-evidence__grid">
         <figure>
@@ -96,11 +96,12 @@ const orderTotal = '¥3,355.00'
   <section id="architecture" class="product-close">
     <div id="validation" class="product-wrap product-close__inner">
       <div class="product-section-intro">
-        <h2>在本机跑一遍</h2>
-        <p>用脚本模型和临时 ERP 数据走一遍真实的 API、LangGraph、MCP 和业务事务。无需模型密钥。</p>
+        <h2>运行示例，或接入自己的系统</h2>
+        <p>订单演示可在本机用脚本模型和临时数据运行，无需模型密钥。仓库还提供连接独立 HTTP 服务的报销示例和 Roundup 工单插件。</p>
       </div>
       <div class="product-actions">
         <a class="product-button" :href="project.github + '/blob/main/docs/demo-guide.md'" target="_blank" rel="noopener noreferrer">打开本地演示指南</a>
+        <a class="product-text-link" :href="project.github + '/blob/main/docs/business-modules.md'" target="_blank" rel="noopener noreferrer">查看业务模块接入</a>
       </div>
     </div>
   </section>

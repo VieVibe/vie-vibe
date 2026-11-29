@@ -61,7 +61,7 @@ function handleSearchKey(event: KeyboardEvent) {
     <div class="product-wrap glint-hero__stage">
       <div class="glint-hero__copy">
         <h1>应用随键而来</h1>
-        <p>轻启是 Windows 上的应用启动器。输入中文、拼音或首字母，按回车打开应用。</p>
+        <p>按 Alt+Space，用中文、拼音或别名找应用。在资源管理器选中文件，按空格快速预览。</p>
         <div class="product-actions">
           <a class="product-button" :href="project.download">下载 Windows x64 版</a>
           <a class="product-text-link vp-raw" href="#experience">试一次搜索 <ArrowDown :size="16" aria-hidden="true" /></a>
@@ -125,8 +125,8 @@ function handleSearchKey(event: KeyboardEvent) {
     <div class="product-wrap glint-preview__grid">
       <div class="product-section-intro">
         <h2>选中文件，<br />按空格就能看</h2>
-        <p>在资源管理器或桌面预览图片、视频、PDF、Markdown 和源码。Office 文件也可以查看文字内容。</p>
-        <p>再按 <kbd>Space</kbd> 收起，按 <kbd>Enter</kbd> 用默认应用打开。</p>
+        <p>支持图片、视频、PDF、Markdown 和源码预览。v0.3.3 可只读查看 Excel 单元格并切换工作表，Word 和 PowerPoint 可预览文字。</p>
+        <p>直接滚动浏览，按住 <kbd>Shift</kbd> 滚动缩放。再按 <kbd>Space</kbd> 收起，按 <kbd>Enter</kbd> 用默认应用查看完整文件。</p>
       </div>
       <figure class="glint-preview__window" data-ui>
         <figcaption class="glint-preview__bar">
@@ -163,7 +163,7 @@ function handleSearchKey(event: KeyboardEvent) {
       </div>
       <div class="product-actions">
         <a class="product-button" :href="project.download">下载便携版</a>
-        <a class="product-text-link" :href="project.github + '/releases'" target="_blank" rel="noopener noreferrer">查看版本记录 <ArrowUpRight :size="15" aria-hidden="true" /></a>
+        <a class="product-text-link" :href="project.github + '/releases/tag/v0.3.3'" target="_blank" rel="noopener noreferrer">查看 v0.3.3 发布说明 <ArrowUpRight :size="15" aria-hidden="true" /></a>
       </div>
     </div>
   </section>
