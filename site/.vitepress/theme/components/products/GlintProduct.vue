@@ -63,7 +63,7 @@ function handleSearchKey(event: KeyboardEvent) {
         <h1>应用随键而来</h1>
         <p>按 Alt+Space，用中文、拼音或别名找应用。在资源管理器选中文件，按空格快速预览。</p>
         <div class="product-actions">
-          <a class="product-button" :href="project.download">下载 Windows x64 版</a>
+          <a class="product-button" :href="project.download" download>官网下载 Windows x64 版</a>
           <a class="product-text-link vp-raw" href="#experience">试一次搜索 <ArrowDown :size="16" aria-hidden="true" /></a>
         </div>
       </div>
@@ -162,7 +162,7 @@ function handleSearchKey(event: KeyboardEvent) {
         <p>适用于 Windows 10 版本 2004 及以上。完整解压后运行 <code>Glint.exe</code>，便携包自带 .NET 运行时。</p>
       </div>
       <div class="product-actions">
-        <a class="product-button" :href="project.download">下载便携版</a>
+        <a class="product-button" :href="project.download" download>官网下载便携版</a>
         <a class="product-text-link" :href="project.github + '/releases/tag/v0.3.3'" target="_blank" rel="noopener noreferrer">查看 v0.3.3 发布说明 <ArrowUpRight :size="15" aria-hidden="true" /></a>
       </div>
     </div>

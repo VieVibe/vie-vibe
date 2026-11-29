@@ -14,7 +14,7 @@ jsonLd:
   operatingSystem: Windows
   url: https://vie-vibe.cn/projects/glint
   image: https://vie-vibe.cn/images/projects/glint-launcher.webp
-  downloadUrl: https://github.com/VieVibe/Glint/releases/latest/download/Glint-win-x64.zip
+  downloadUrl: https://vie-vibe.cn/downloads/glint/Glint-win-x64.zip
   description: Windows 应用启动器与文件预览工具。按 Alt+Space 搜索应用，按 Space 预览文件。v0.3.3 支持 Excel 只读表格预览和工作表切换。
 ---
 

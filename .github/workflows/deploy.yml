@@ -77,6 +77,16 @@ jobs:
           name: site
           path: site-dist
 
+      - name: 准备 Glint 官网下载包
+        shell: bash
+        run: |
+          # 更新便携版时，同时更新 Release 标签和对应的 SHA-256。
+          file=site-dist/downloads/glint/Glint-win-x64.zip
+          mkdir -p "$(dirname "$file")"
+          curl --fail --silent --show-error --location --retry 3 --max-time 180 \
+            --output "$file" https://github.com/VieVibe/Glint/releases/download/v0.3.3/Glint-win-x64.zip
+          printf '%s  %s\n' 42ab7920c8f68a139a04611b086177ae3e586d1abb0d8b8599982e13e8259b0a "$file" | sha256sum --check
+
       - name: 生成 IndexNow 验证文件
         working-directory: site-dist
         shell: bash
@@ -132,6 +142,7 @@ jobs:
             test -s "$next/404.html"
             test -s "$next/sitemap.xml"
             test -s "$next/feed.xml"
+            test -s "$next/downloads/glint/Glint-win-x64.zip"
             rm -rf site-dist-old
             if [ -d site-dist ]; then mv site-dist site-dist-old; fi
             # Caddy 需要重建容器才能挂载新目录。

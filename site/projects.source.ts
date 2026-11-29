@@ -100,7 +100,7 @@ export const projectsSource: Project[] = [
       height: 612,
     },
     github: 'https://github.com/VieVibe/Glint',
-    download: 'https://github.com/VieVibe/Glint/releases/latest/download/Glint-win-x64.zip',
+    download: '/downloads/glint/Glint-win-x64.zip',
     overview: [
       { term: '出发点', text: '减少在开始菜单和桌面中寻找应用的操作，让中文、拼音和习惯用语都能成为启动入口。' },
       { term: '适合谁', text: '希望用键盘快速打开应用的 Windows x64 用户，也支持手动添加不在开始菜单中的便携应用。' },
