@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ArrowRight } from '@lucide/vue'
 import DefaultTheme from 'vitepress/theme'
 import { useData, useRoute } from 'vitepress'
 import { computed, onMounted, watch, nextTick } from 'vue'
@@ -29,12 +30,12 @@ const CATEGORY_LABELS: Record<string, string> = {
   notes: '笔记',
 }
 
-const postCategory = computed(() => {
+const postCategorySlug = computed(() => {
   // Posts live at articles/<category>/<slug>.md; root-level pages have none.
   const parts = page.value.relativePath.split('/')
-  if (parts[0] !== 'articles' || parts.length < 3) return ''
-  return CATEGORY_LABELS[parts[1]] ?? ''
+  return parts[0] === 'articles' && parts.length >= 3 ? parts[1] : ''
 })
+const postCategory = computed(() => CATEGORY_LABELS[postCategorySlug.value] ?? '')
 
 const postTags = computed(() => {
   const tags = frontmatter.value.tags
@@ -96,12 +97,14 @@ onMounted(() => {
           <span v-for="tag in postTags" :key="tag" class="post-tag vie-mono"># {{ tag }}</span>
         </p>
       </div>
-      <SeriesNav v-if="frontmatter.series" />
     </template>
     <template #doc-after>
-      <div v-if="frontmatter.date" class="post-end">
-        <span class="post-end__mark" aria-hidden="true">V</span>
-        <p class="post-end__text vie-mono">写清楚每一个技术决策</p>
+      <div v-if="isPost" class="post-end">
+        <SeriesNav v-if="frontmatter.series" />
+        <a class="post-end__link" :href="postCategory ? `/articles/#${postCategorySlug}` : '/articles/'">
+          {{ postCategory ? `更多「${postCategory}」文章` : '浏览全部文章' }}
+          <ArrowRight :size="17" aria-hidden="true" />
+        </a>
       </div>
     </template>
     <template #layout-bottom>

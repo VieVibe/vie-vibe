@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { data as posts } from '../../../articles.data'
 import VieShell from './VieShell.vue'
 
@@ -31,6 +31,7 @@ const groups = computed(() => {
 
 const active = ref('')
 const query = ref('')
+const resultsHeading = ref<HTMLHeadingElement>()
 
 const filtered = computed(() => {
   const terms = query.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
@@ -66,6 +67,12 @@ function select(slug: string) {
   active.value = active.value === slug ? '' : slug
   const hash = active.value ? `#${active.value}` : ''
   window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}${hash}`)
+}
+
+function resetFilters() {
+  query.value = ''
+  select('')
+  nextTick(() => resultsHeading.value?.focus())
 }
 
 function shortDate(date: string) {
@@ -122,13 +129,12 @@ onBeforeUnmount(() => {
       </nav>
       </div>
 
-      <!-- Keyed remount on filter change re-runs the cards' stagger rise. -->
-      <div id="article-results" :key="active || 'all'" class="hub-view">
+      <div id="article-results" class="hub-view">
         <header
           class="hub-cathead"
           :class="activeGroup ? 'tone-' + activeGroup.slug : ''"
         >
-          <h2 class="hub-cathead__label">{{ activeGroup?.label ?? '全部文章' }}</h2>
+          <h2 ref="resultsHeading" class="hub-cathead__label" tabindex="-1">{{ activeGroup?.label ?? '全部文章' }}</h2>
           <p class="hub-cathead__sub" role="status" aria-live="polite">{{ filtered.length }} 篇{{ query.trim() ? '匹配文章' : '文章' }} · 按最新发布排序</p>
         </header>
 
@@ -138,7 +144,6 @@ onBeforeUnmount(() => {
             :key="post.url"
             class="hub-card"
             :class="['tone-' + post.category, { 'hub-card--featured': isFeatured(i) }]"
-            :style="{ '--i': Math.min(i, 8) }"
           >
             <a class="hub-card__link" :href="post.url">
               <div class="hub-card__top">
@@ -158,7 +163,7 @@ onBeforeUnmount(() => {
         <div v-else class="hub-empty">
           <h3>没有找到匹配的文章</h3>
           <p>试试更短的关键词，或切换到其他分类。</p>
-          <button type="button" @click="query = ''; select('')">查看全部文章</button>
+          <button type="button" @click="resetFilters">查看全部文章</button>
         </div>
       </div>
     </div>

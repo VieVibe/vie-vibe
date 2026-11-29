@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ArrowRight, ArrowUpRight } from '@lucide/vue'
-import { computed, ref } from 'vue'
+import { ArrowRight } from '@lucide/vue'
+import { computed, nextTick, ref } from 'vue'
 import { data as posts } from '../../../articles.data'
 import { data as projects } from '../../../projects.data'
 import { tools } from '../../../tools.registry'
@@ -13,9 +13,37 @@ const latestPosts = computed(() => posts.slice(0, 3))
 const linkedProjects = projects.filter((project) => project.slug)
 const featured = linkedProjects.find((project) => project.featured)
 const orderedProjects = featured ? [featured, ...linkedProjects.filter((project) => project !== featured)] : linkedProjects
-const previews = orderedProjects.filter((project) => project.cover)
-const activeProject = ref(previews[0])
-const activeCover = computed(() => activeProject.value?.coverPhoto ?? activeProject.value?.cover)
+const previews = orderedProjects.flatMap((project) => {
+  const cover = project.coverPhoto ?? project.cover
+  return cover ? [{ project, cover }] : []
+})
+const activePreview = ref(0)
+
+function onPreviewKeydown(event: KeyboardEvent) {
+  if (event.altKey || event.ctrlKey || event.metaKey) return
+  const count = previews.length
+  let next: number
+  switch (event.key) {
+    case 'ArrowLeft':
+      next = (activePreview.value + count - 1) % count
+      break
+    case 'ArrowRight':
+      next = (activePreview.value + 1) % count
+      break
+    case 'Home':
+      next = 0
+      break
+    case 'End':
+      next = count - 1
+      break
+    default:
+      return
+  }
+  event.preventDefault()
+  activePreview.value = next
+  const tabList = event.currentTarget as HTMLElement
+  nextTick(() => tabList.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus())
+}
 </script>
 
 <template>
@@ -30,41 +58,48 @@ const activeCover = computed(() => activeProject.value?.coverPhoto ?? activeProj
             <a class="dn-text-link" href="/articles/">阅读文章 <ArrowRight :size="18" aria-hidden="true" /></a>
           </div>
         </div>
-        <div v-if="activeProject && activeCover" class="dn-hero-media">
-          <div class="dn-preview-switch" role="group" aria-label="切换项目预览">
+        <div v-if="previews.length" class="dn-hero-media">
+          <div class="dn-preview-switch" role="tablist" aria-label="项目预览" @keydown="onPreviewKeydown">
             <button
-              v-for="project in previews"
+              v-for="({ project }, index) in previews"
               :key="project.slug"
+              :id="'home-preview-tab-' + project.slug"
               type="button"
-              :aria-pressed="project.slug === activeProject.slug"
-              aria-controls="home-project-preview"
-              @click="activeProject = project"
+              role="tab"
+              :aria-selected="activePreview === index"
+              :aria-controls="'home-preview-panel-' + project.slug"
+              :tabindex="activePreview === index ? 0 : -1"
+              @click="activePreview = index"
             >{{ project.name }}</button>
           </div>
-          <div id="home-project-preview" aria-live="polite">
-            <a
-              class="dn-preview"
-              :data-project="activeProject.slug"
-              :href="'/projects/' + activeProject.slug"
-              target="_blank"
-              rel="noopener"
-              :aria-label="`在新标签页查看 ${activeProject.name} 项目介绍`"
+          <div class="dn-preview-stage">
+            <div
+              v-for="({ project, cover }, index) in previews"
+              :id="'home-preview-panel-' + project.slug"
+              :key="project.slug"
+              class="dn-preview-panel"
+              role="tabpanel"
+              :aria-labelledby="'home-preview-tab-' + project.slug"
+              :inert="activePreview !== index"
+              :aria-hidden="activePreview !== index"
             >
-              <span class="dn-preview__visual">
-                <img
-                  :key="activeCover.src"
-                  :src="activeCover.src"
-                  :alt="activeCover.alt"
-                  :width="activeCover.width"
-                  :height="activeCover.height"
-                  :fetchpriority="activeProject.slug === previews[0]?.slug ? 'high' : undefined"
-                />
-              </span>
-              <span class="dn-preview__caption">
-                <span>{{ activeCover.caption }}</span>
-                <span>项目介绍 <ArrowUpRight :size="17" aria-hidden="true" /></span>
-              </span>
-            </a>
+              <a class="dn-preview" :data-project="project.slug" :href="'/projects/' + project.slug" :aria-label="`项目介绍 ${project.name}`">
+                <span class="dn-preview__visual">
+                  <img
+                    :src="cover.src"
+                    :alt="cover.alt"
+                    :width="cover.width"
+                    :height="cover.height"
+                    :loading="index === 0 ? undefined : 'lazy'"
+                    :fetchpriority="index === 0 ? 'high' : undefined"
+                  />
+                </span>
+                <span class="dn-preview__caption">
+                  <span>{{ cover.caption }}</span>
+                  <span>项目介绍 <ArrowRight :size="17" aria-hidden="true" /></span>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -74,16 +109,13 @@ const activeCover = computed(() => activeProject.value?.coverPhoto ?? activeProj
           v-for="project in orderedProjects"
           :key="project.slug"
           :href="'/projects/' + project.slug"
-          target="_blank"
-          rel="noopener"
-          :aria-label="`在新标签页查看 ${project.name} 项目介绍`"
           :data-project="project.slug"
         >
           <span v-if="project.cover" class="dn-work-links__visual">
             <img :src="project.cover.src" alt="" :width="project.cover.width" :height="project.cover.height" loading="lazy" decoding="async" />
           </span>
           <span>{{ project.name }}<small>{{ project.cover?.caption }}</small></span>
-          <ArrowUpRight :size="19" aria-hidden="true" />
+          <ArrowRight :size="19" aria-hidden="true" />
         </a>
       </nav>
 
@@ -96,7 +128,7 @@ const activeCover = computed(() => activeProject.value?.coverPhoto ?? activeProj
           <a v-for="item in latestPosts" :key="item.url" :href="item.url" class="dn-post">
             <div class="dn-post-meta"><time :datetime="item.date.slice(0, 10)">{{ item.date.slice(0, 10) }}</time><span>{{ categoryLabels[item.category] ?? item.category }} · {{ item.readingTime }} 分钟</span></div>
             <div class="dn-post-copy"><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
-            <ArrowUpRight :size="23" aria-hidden="true" />
+            <ArrowRight :size="23" aria-hidden="true" />
           </a>
         </div>
         <p v-else class="vie-empty">暂无已发布文章。</p>

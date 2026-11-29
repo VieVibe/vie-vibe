@@ -11,6 +11,7 @@ const menuButton = ref<HTMLButtonElement>()
 const header = ref<HTMLElement>()
 const searchOpen = ref(false)
 const navSearch = ref<InstanceType<typeof VieNavSearch>>()
+let mobileLayout: MediaQueryList | undefined
 
 const navItems = [
   { label: '首页', href: '/' },
@@ -57,22 +58,30 @@ function onEscape(event: KeyboardEvent) {
   menuButton.value?.focus()
 }
 
-function onOutsideClick(event: PointerEvent) {
-  if (menuOpen.value && event.target instanceof Node && !header.value?.contains(event.target)) closeMenu()
+function onOutsideInteraction(event: PointerEvent | FocusEvent) {
+  const target = event instanceof FocusEvent ? event.relatedTarget : event.target
+  if (menuOpen.value && target instanceof Node && !header.value?.contains(target)) closeMenu()
+}
+
+function onViewportChange(event: MediaQueryListEvent) {
+  if (!event.matches) closeMenu()
 }
 
 onMounted(() => {
   document.addEventListener('keydown', onEscape)
-  document.addEventListener('pointerdown', onOutsideClick)
+  document.addEventListener('pointerdown', onOutsideInteraction)
+  mobileLayout = window.matchMedia('(max-width: 760px)')
+  mobileLayout.addEventListener('change', onViewportChange)
 })
 onUnmounted(() => {
   document.removeEventListener('keydown', onEscape)
-  document.removeEventListener('pointerdown', onOutsideClick)
+  document.removeEventListener('pointerdown', onOutsideInteraction)
+  mobileLayout?.removeEventListener('change', onViewportChange)
 })
 </script>
 
 <template>
-  <header ref="header" class="vie-global-nav" :class="{ 'is-searching': searchOpen }">
+  <header ref="header" class="vie-global-nav" :class="{ 'is-searching': searchOpen }" @focusout="onOutsideInteraction">
     <div class="vie-global-nav__inner">
       <VieWordmark to="/" size="nav" />
 
@@ -106,7 +115,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <nav v-if="menuOpen" id="vie-mobile-nav" class="vie-global-nav__mobile" aria-label="移动端主导航">
+    <nav id="vie-mobile-nav" class="vie-global-nav__mobile" aria-label="移动端主导航" :inert="!menuOpen" :aria-hidden="!menuOpen">
       <a
         v-for="item in navItems"
         :key="item.label"
@@ -115,7 +124,7 @@ onUnmounted(() => {
         :aria-current="isActive(item.label) ? 'page' : undefined"
         @click="closeMenu"
       >{{ item.label }}</a>
-      <button type="button" @click="openSearch(); closeMenu()"><Search :size="16" aria-hidden="true" /> 搜索文章</button>
+      <button type="button" @click="openSearch"><Search :size="16" aria-hidden="true" /> 搜索文章</button>
     </nav>
   </header>
 </template>

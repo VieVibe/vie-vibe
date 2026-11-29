@@ -59,6 +59,13 @@ export default defineConfig({
   },
   themeConfig: {
     siteTitle: false,
+    skipToContentLabel: '跳到主要内容',
+    notFound: {
+      title: '页面未找到',
+      quote: '链接可能有误或已失效。可返回首页，或使用顶部搜索查找文章。',
+      linkLabel: '返回首页',
+      linkText: '返回首页',
+    },
     search: {
       provider: 'local',
       options: {

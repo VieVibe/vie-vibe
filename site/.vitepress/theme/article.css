@@ -123,7 +123,7 @@
 .vie-vibe.vie-page-post .vie-series-nav {
   display: grid;
   gap: 14px;
-  margin: 0 0 30px;
+  margin: 0;
   padding: 18px;
   background: var(--vie-green-soft);
   border: 1px solid var(--vie-line);
@@ -452,29 +452,25 @@
 }
 
 .post-end {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 36px 0 4px;
-}
-
-.post-end__mark {
   display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  background: var(--vie-green);
-  color: var(--vie-panel);
-  font: 700 0.72rem var(--vie-font-body);
+  gap: 10px;
+  margin-top: 24px;
 }
 
-.post-end__text {
-  margin: 0;
-  color: var(--vie-ink-soft);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
+.post-end__link {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--vie-green-action);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.post-end__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 /* ------------------------------------------------------------------ */
@@ -537,6 +533,8 @@
 
   .vie-vibe.vie-page-post .vie-series-nav__link--next {
     grid-column: 1;
+    align-items: flex-start;
+    text-align: left;
   }
 
   .vie-vibe.vie-page-post .vp-doc h2 {
@@ -559,9 +557,5 @@
 
   .vie-vibe.vie-page-post .vp-doc table {
     font-size: 0.86rem;
-  }
-
-  .post-end {
-    margin-top: 26px;
   }
 }

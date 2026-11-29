@@ -86,8 +86,9 @@ are `none`. Floating mobile navigation keeps an overlay shadow.
 
 ## Motion and accessibility
 
-Motion uses small transforms and control feedback. Homepage text stays visible
-throughout entrance animations, including when frame delivery is throttled.
+Homepage project tabs crossfade in a fixed preview area and support arrow keys,
+Home, and End. The mobile menu fades and shifts a few pixels as it opens or
+closes. Article results update as visitors type.
 `prefers-reduced-motion` removes animation, transitions, and smooth scrolling.
 Interactive controls retain visible keyboard focus. Meaningful screenshots have
 alt text; decorative icons are hidden from assistive technology.

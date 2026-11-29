@@ -38,6 +38,7 @@ onUnmounted(() => window.removeEventListener('hashchange', followLegacyLink))
         <div class="product-nav__links">
           <a v-for="section in sections" :key="section.href" class="product-nav__section vp-raw" :href="section.href">{{ section.label }}</a>
           <a :href="projectLogPath(slug)">开发日志</a>
+          <a href="/projects">全部项目</a>
         </div>
       </div>
     </nav>

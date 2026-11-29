@@ -84,8 +84,27 @@ body { background: var(--vie-paper); text-rendering: optimizeLegibility; }
   .vie-global-nav__inner { width: calc(100% - 40px); grid-template-columns: 1fr auto; min-height: 64px; gap: 16px; }
   .vie-global-nav__links { display: none; }
   .vie-global-nav__github { display: none; }
-  .vie-global-nav__menu { display: inline-flex; width: 44px; height: 44px; justify-content: center; align-items: center; }
-  .vie-global-nav__mobile { position: absolute; top: 100%; left: 0; width: 100%; display: grid; gap: 4px; padding: 12px 20px 20px; margin: 0; background: var(--vie-panel); box-shadow: 0 16px 24px rgb(21 43 30 / 10%); border: 0; } /* taste-skill-ignore: real floating navigation overlay */
+  .vie-global-nav__menu { display: inline-flex; width: 44px; height: 44px; justify-content: center; align-items: center; border-radius: 8px; cursor: pointer; }
+  .vie-global-nav__menu[aria-expanded='true'] { background: var(--vie-green-soft); color: var(--vie-green-action); }
+  .vie-global-nav__mobile {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: grid;
+    gap: 4px;
+    width: 100%;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    pointer-events: none;
+    padding: 12px 20px 20px;
+    margin: 0;
+    background: var(--vie-panel);
+    box-shadow: 0 16px 24px rgb(21 43 30 / 10%); /* taste-skill-ignore: real floating navigation overlay */
+    border: 0;
+  }
+  .vie-global-nav__mobile[aria-hidden='false'] { visibility: visible; pointer-events: auto; }
   .vie-global-nav__mobile a, .vie-global-nav__mobile button { display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 10px 14px; border: 0; border-radius: 4px; background: #fff; color: var(--vie-ink); text-align: left; font: 500 16px/1.5 var(--vie-font-body); text-decoration: none; }
   .vie-global-nav__mobile a.is-active, .vie-global-nav__mobile a:hover { background: var(--vie-green-soft); color: var(--vie-green-action); }
   .vie-page-header { margin-bottom: 22px; }
@@ -96,4 +115,12 @@ body { background: var(--vie-paper); text-rendering: optimizeLegibility; }
   .vie-fresh-footer__bottom { display: block; }
   .vie-fresh-footer__bottom > div { margin-top: 12px; gap: 6px 20px; }
   html { scroll-padding-top: 84px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .vie-global-nav__mobile {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 160ms ease, transform 180ms cubic-bezier(.2, .75, .25, 1), visibility 0s linear 180ms;
+  }
+  .vie-global-nav__mobile[aria-hidden='false'] { opacity: 1; transform: none; transition-delay: 0s; }
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight } from '@lucide/vue'
+import { ArrowRight } from '@lucide/vue'
 import type { Project } from '../../../projects.source'
 import ProjectStatus from './ProjectStatus.vue'
 
@@ -33,10 +33,8 @@ defineProps<{ project: Project; featured?: boolean }>()
         v-if="project.slug"
         class="vie-cta vie-cta--primary"
         :href="'/projects/' + project.slug"
-        target="_blank"
-        rel="noopener"
-        :aria-label="`在新标签页查看 ${project.name} 项目介绍`"
-      >查看项目介绍 <ArrowUpRight :size="17" aria-hidden="true" /></a>
+        :aria-label="`查看项目介绍 ${project.name}`"
+      >查看项目介绍 <ArrowRight :size="17" aria-hidden="true" /></a>
     </div>
   </article>
 </template>
