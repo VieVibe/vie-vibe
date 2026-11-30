@@ -11,7 +11,7 @@ const query = ref('jsb')
 const selected = ref(0)
 const launched = ref('')
 const showSource = ref(false)
-const previewImage = '/images/projects/glint-preview.webp'
+const previewImage = '/images/projects/generated/glint-preview.webp'
 const readme = {
   title: '轻启 Glint',
   intro: 'Windows 应用启动器与文件快速预览。',
@@ -68,8 +68,8 @@ function handleSearchKey(event: KeyboardEvent) {
         </div>
       </div>
       <figure class="glint-hero__window">
-        <img src="/images/projects/glint-launcher.webp" alt="轻启原生应用窗口中，输入 jsb 查到记事本" width="1152" height="612" fetchpriority="high" />
-        <figcaption><span>Windows 原生窗口</span><span class="glint-hero__keys"><kbd>Alt</kbd> + <kbd>Space</kbd></span></figcaption>
+        <img src="/images/projects/generated/glint-launcher.webp" alt="Glint 搜索启动器的 AI 生成示意图，输入 jsb 后显示记事本" width="1672" height="941" fetchpriority="high" />
+        <figcaption><span>启动器 · AI 生成示意</span><span class="glint-hero__keys"><kbd>Alt</kbd> + <kbd>Space</kbd></span></figcaption>
       </figure>
     </div>
   </header>
@@ -139,16 +139,10 @@ function handleSearchKey(event: KeyboardEvent) {
         <div id="glint-preview-body" class="glint-preview__paper" aria-live="polite">
           <pre v-if="showSource"><code>{{ readmeSource }}</code></pre>
           <template v-else>
-            <a class="product-image-link" :href="previewImage" target="_blank" rel="noopener noreferrer" aria-label="放大查看 Glint 原生 Markdown 预览">
-              <img :src="previewImage" alt="" width="1152" height="741" loading="lazy" decoding="async" />
+            <a class="product-image-link" :href="previewImage" target="_blank" rel="noopener noreferrer" aria-label="放大查看 Markdown 预览示意图">
+              <img :src="previewImage" alt="Markdown 文件预览的 AI 生成示意图" width="1672" height="941" loading="lazy" decoding="async" />
             </a>
-            <div class="visually-hidden">
-              <p><strong>{{ readme.title }}</strong></p>
-              <p>{{ readme.intro }}</p>
-              <p><strong>键盘操作</strong></p>
-              <ul><li v-for="shortcut in readme.shortcuts" :key="shortcut">{{ shortcut }}</li></ul>
-              <p>{{ readme.note }}</p>
-            </div>
+            <p class="product-illustration-caption">Markdown 预览 · AI 生成示意</p>
           </template>
         </div>
       </figure>

@@ -3,7 +3,7 @@ title: 阳光明媚
 layout: page
 standaloneProject: true
 description: 阳光明媚是面向个人和摄影创作者的在线相册，支持原图整理、封面与连续阅读、空间漫游，以及受控分享链接和二维码海报。
-image: /images/projects/gallery-coast.webp
+image: /images/projects/generated/gallery-workspace.webp
 aside: false
 lastUpdated: false
 head:
@@ -17,7 +17,7 @@ jsonLd:
   applicationCategory: MultimediaApplication
   operatingSystem: Web
   url: https://vie-vibe.cn/projects/vie-gallery
-  image: https://vie-vibe.cn/images/projects/gallery-coast.webp
+  image: https://vie-vibe.cn/images/projects/generated/gallery-workspace.webp
   description: 阳光明媚是面向个人和摄影创作者的在线相册，支持原图整理、封面与连续阅读、空间漫游，以及受控分享链接和二维码海报。
 ---
 

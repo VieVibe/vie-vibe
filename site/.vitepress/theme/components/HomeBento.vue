@@ -14,7 +14,7 @@ const linkedProjects = projects.filter((project) => project.slug)
 const featured = linkedProjects.find((project) => project.featured)
 const orderedProjects = featured ? [featured, ...linkedProjects.filter((project) => project !== featured)] : linkedProjects
 const previews = orderedProjects.flatMap((project) => {
-  const cover = project.coverPhoto ?? project.cover
+  const cover = project.cover ?? project.coverPhoto
   return cover ? [{ project, cover }] : []
 })
 const activePreview = ref(0)

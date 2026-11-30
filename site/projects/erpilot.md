@@ -3,7 +3,7 @@ title: Erpilot
 layout: page
 standaloneProject: true
 description: 面向企业业务系统的可插拔 Agent 框架，统一处理查询、人工审批和执行恢复。提供 ERP 订单、HTTP 报销与 Roundup 工单示例。
-image: /images/projects/erpilot-approval.webp
+image: /images/projects/generated/erpilot-approval.webp
 aside: false
 lastUpdated: false
 jsonLd:

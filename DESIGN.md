@@ -5,15 +5,18 @@
 ## Direction
 
 A fresh, light engineering portfolio: warm white, pale mint surfaces, and calm
-green type pair technical writing with actual project interfaces. Articles
+green type pair technical writing with product illustrations grounded in the
+actual interfaces. Articles
 explain the decisions behind the work. Older dark terminal and illustrated
 desktop directions have been superseded.
 
 The homepage uses a **split stage**, seed `1062927142`, adapted to Vie's real
 portfolio: “写清楚每一个技术决策” and the working product gallery share the
-first screen. Project evidence, recent writing and browser tools follow, with
+first screen. Project previews use AI-generated illustrations of the product
+interface and show the complete image inside a framed, pale-mint stage. Project details,
+recent writing and browser tools follow, with
 one shared pale-mint footer across every page. The gallery is interactive and
-keeps each full screenshot visible. The existing global navigation is retained.
+keeps each full illustration visible. The existing global navigation is retained.
 
 ## Tokens
 
@@ -63,8 +66,8 @@ are `none`. Floating mobile navigation keeps an overlay shadow.
   the viewport. IME composition and stale asynchronous results are handled.
 - Main home and navigation align on a 1240px canvas with 32px outer gutters,
   reduced to 20px on phones. Homepage sections have distinct compositions:
-  split statement and gallery / project with sticky interface evidence /
-  article rows / mint tools panel / shared mint footer.
+  split statement and gallery / project previews /
+  divided article rows / mint tools panel / shared mint footer.
 - Site content counts come from the actual articles, projects, and tool
   registry. Reading times and word counts share the build-time article source;
   both article and series loaders include Markdown source.
@@ -74,7 +77,7 @@ are `none`. Floating mobile navigation keeps an overlay shadow.
   document flow. Article bodies keep their white reading panel and dark code.
 - Series: whole-card entries, reading-order directory, one H1, and accessible
   previous/next article controls.
-- Projects: actual images with captions, thumbnails, previous/next controls,
+- Projects: generated illustrations with captions, thumbnails, previous/next controls,
   image count, and original-image links. Every gallery instance has unique IDs.
   Project details retain sticky desktop TOC, collapsible phone TOC, filtered
   milestones, and per-entry deep links. Filtered-out entries are restored before
@@ -90,15 +93,15 @@ Homepage project tabs crossfade in a fixed preview area and support arrow keys,
 Home, and End. The mobile menu fades and shifts a few pixels as it opens or
 closes. Article results update as visitors type.
 `prefers-reduced-motion` removes animation, transitions, and smooth scrolling.
-Interactive controls retain visible keyboard focus. Meaningful screenshots have
+Interactive controls retain visible keyboard focus. Meaningful illustrations have
 alt text; decorative icons are hidden from assistive technology.
 
 ## Imagery provenance
 
-All homepage imagery is existing project evidence under `site/public/images/projects/`:
-the 2026-10-17 visitor, creator workspace and space overview, and the
-2026-10-16 photo-effects comparison. They remain captioned as local examples. No stock imagery, fabricated
-customer proof, generated product screenshots, or sample project data was added.
+Product cover and detail illustrations were generated from the existing project
+interfaces and are stored under `site/public/images/projects/generated/`. They
+are labeled as AI-generated visualizations rather than evidence of real output.
+The album's sample photographs remain as examples in its interactive gallery.
 
 ## History
 
@@ -110,3 +113,7 @@ customer proof, generated product screenshots, or sample project data was added.
   display pass; reading-time data consistency and mobile interaction fixes.
 - 2026-10-20: fresh mint theme; real gallery moved into the opening split;
   unified footer and content surfaces; complete-image display and wrapping filters.
+- 2026-11-30: homepage previews prioritize product interfaces; framing,
+  article dividers, project cards, navigation and footer were refined.
+- 2026-11-30: replaced product screenshots with labeled AI-generated illustrations
+  informed by the actual interfaces and capabilities.

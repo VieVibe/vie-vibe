@@ -12,7 +12,7 @@ const steps = [
 ]
 const current = ref(0)
 const step = computed(() => steps[current.value])
-const approvalImage = '/images/projects/erpilot-approval.webp'
+const approvalImage = '/images/projects/generated/erpilot-approval.webp'
 const orderTotal = '¥3,355.00'
 </script>
 
@@ -28,15 +28,15 @@ const orderTotal = '¥3,355.00'
         </div>
       </div>
       <figure class="erp-hero__figure">
-        <a class="product-image-link" :href="approvalImage" target="_blank" rel="noopener noreferrer" aria-label="放大查看 Erpilot 审批工作台">
-          <img :src="approvalImage" width="1193" height="825" alt="Erpilot 会话停在待审批状态，业务面板显示草稿版本 2、商品、金额和审批入口" fetchpriority="high" />
+        <a class="product-image-link" :href="approvalImage" target="_blank" rel="noopener noreferrer" aria-label="放大查看 Erpilot 审批工作台示意图">
+          <img :src="approvalImage" width="1672" height="941" alt="Erpilot 待审批订单工作台的 AI 生成示意图" fetchpriority="high" />
         </a>
         <figcaption>
           <span class="erp-hero__receipt">
             <strong>{{ orderTotal }}</strong>
             <span>草稿 v2 · 等待人工批准</span>
           </span>
-          <span>Erpilot 工作台 / 本地演示</span>
+          <span>审批工作台 · AI 生成示意</span>
         </figcaption>
       </figure>
     </div>
@@ -78,16 +78,16 @@ const orderTotal = '¥3,355.00'
       </div>
       <div class="erp-evidence__grid">
         <figure>
-          <a class="product-image-link" href="/images/projects/erpilot-evidence.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看政策证据截图">
-            <img src="/images/projects/erpilot-evidence.webp" width="702" height="509" alt="政策证据卡展示适用条款、来源、版本和原文" loading="lazy" decoding="async" />
+          <a class="product-image-link" href="/images/projects/generated/erpilot-evidence.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看政策证据示意图">
+            <img src="/images/projects/generated/erpilot-evidence.webp" width="1672" height="941" alt="政策证据卡的 AI 生成示意图，展示来源和高亮原文" loading="lazy" decoding="async" />
           </a>
-          <figcaption><h3>政策原文</h3><p>查看适用条款、来源和版本。证据不足时，页面会指出缺口。</p></figcaption>
+          <figcaption><h3>政策原文</h3><p>查看适用条款、来源和版本。证据不足时，页面会指出缺口。</p><small>AI 生成示意</small></figcaption>
         </figure>
         <figure>
-          <a class="product-image-link" href="/images/projects/erpilot-replenishment.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看补货建议截图">
-            <img src="/images/projects/erpilot-replenishment.webp" width="702" height="595" alt="补货建议展示库存、销量、覆盖天数和建议补货量" loading="lazy" decoding="async" />
+          <a class="product-image-link" href="/images/projects/generated/erpilot-inventory.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看补货建议示意图">
+            <img src="/images/projects/generated/erpilot-inventory.webp" width="1568" height="1003" alt="库存与补货建议的 AI 生成示意图" loading="lazy" decoding="async" />
           </a>
-          <figcaption><h3>补货建议</h3><p>结合销量、库存和采购周期给出只读建议，由人决定后续采购。</p></figcaption>
+          <figcaption><h3>补货建议</h3><p>结合销量、库存和采购周期给出只读建议，由人决定后续采购。</p><small>AI 生成示意</small></figcaption>
         </figure>
       </div>
     </div>

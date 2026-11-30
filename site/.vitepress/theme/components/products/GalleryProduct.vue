@@ -12,7 +12,6 @@ const photos = [
 ]
 const active = ref(1)
 const photo = computed(() => photos[active.value])
-const viewerImage = '/images/projects/vie-gallery-20261017-viewer.webp'
 function stepPhoto(step: number) {
   active.value = (active.value + step + photos.length) % photos.length
 }
@@ -37,7 +36,6 @@ function stepPhoto(step: number) {
       <div class="product-section-intro gallery-exhibit__intro">
         <h2>从封面读到最后一张</h2>
         <p>沿相册顺序浏览，点击照片即可放大并继续翻看。访客也可进入空间漫游，欣赏创作者选用的潮汐、折廊、照片龙等编排。</p>
-        <a class="product-text-link" :href="viewerImage" target="_blank" rel="noopener noreferrer">查看早期展厅截图</a>
       </div>
       <figure
         class="gallery-exhibit__frame"
@@ -64,9 +62,10 @@ function stepPhoto(step: number) {
         <p>从琥珀胶片到月光银盐，16 种画面风格都可以调节强度。原片独立保存，随时可以换一种表达。</p>
       </div>
       <figure>
-        <a class="product-image-link" href="/images/projects/vie-gallery-20261016-photo-effects.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看 16 种画面风格对照图">
-          <img src="/images/projects/vie-gallery-20261016-photo-effects.webp" alt="同一张海岸照片的 16 种实机渲染对照" width="1400" height="1152" loading="lazy" decoding="async" />
+        <a class="product-image-link" href="/images/projects/generated/gallery-styles.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看照片风格示意图">
+          <img src="/images/projects/generated/gallery-styles.webp" alt="四种海岸照片风格的 AI 生成示意图" width="1536" height="1024" loading="lazy" decoding="async" />
         </a>
+        <figcaption>画面风格 · AI 生成示意</figcaption>
       </figure>
     </div>
   </section>
@@ -78,10 +77,10 @@ function stepPhoto(step: number) {
         <p>在工作区批量上传原片、选择封面和调整顺序，需要时再布置空间展览。发布后可分享受控链接，或制作带访问二维码的海报。</p>
       </div>
       <figure>
-        <a class="product-image-link" href="/images/projects/vie-gallery-20261017-workspace.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看创作工作区">
-          <img src="/images/projects/vie-gallery-20261017-workspace.webp" alt="创作工作区中的照片整理、展厅预览和发布分享入口" width="1270" height="714" loading="lazy" decoding="async" />
+        <a class="product-image-link" href="/images/projects/generated/gallery-workspace.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看创作工作区示意图">
+          <img src="/images/projects/generated/gallery-workspace.webp" alt="相册创作工作区的 AI 生成示意图，展示照片整理与分享面板" width="1672" height="940" loading="lazy" decoding="async" />
         </a>
-        <figcaption>早期创作工作区 / 山海之间</figcaption>
+        <figcaption>创作工作区 · AI 生成示意</figcaption>
       </figure>
     </div>
   </section>

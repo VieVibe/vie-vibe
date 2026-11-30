@@ -74,11 +74,11 @@ export const projectStatusLabel = {
 } as const satisfies Record<ProjectStatus, string>
 
 const galleryWorkspace: ProjectMedia = {
-  src: '/images/projects/vie-gallery-20261017-workspace.webp',
-  alt: '阳光明媚创作者工作区，显示山海之间示例相册、照片整理与发布分享面板',
-  caption: '创作者工作区 · 整理作品、设计展览、发布分享',
-  width: 1270,
-  height: 714,
+  src: '/images/projects/generated/gallery-workspace.webp',
+  alt: '相册创作工作区的 AI 生成示意图，展示照片整理与分享面板',
+  caption: '创作者工作区 · AI 生成示意',
+  width: 1672,
+  height: 940,
 }
 
 export const projectsSource: Project[] = [
@@ -93,11 +93,11 @@ export const projectsSource: Project[] = [
     tags: ['C#', '.NET 10', 'WPF', 'TinyPinyin', 'Windows'],
     featured: false,
     cover: {
-      src: '/images/projects/glint-launcher.webp',
-      alt: 'Glint 原生启动器中输入 jsb，搜索结果显示记事本',
-      caption: 'Windows 应用启动器与文件预览',
-      width: 1152,
-      height: 612,
+      src: '/images/projects/generated/glint-launcher.webp',
+      alt: 'Glint 搜索启动器的 AI 生成示意图，输入 jsb 后显示记事本',
+      caption: 'Windows 应用启动器与文件预览 · AI 生成示意',
+      width: 1672,
+      height: 941,
     },
     github: 'https://github.com/VieVibe/Glint',
     download: '/downloads/glint/Glint-win-x64.zip',
@@ -191,10 +191,10 @@ export const projectsSource: Project[] = [
       '面向个人和摄影创作者的在线相册。整理原片、选择封面并发布，访客可顺着相册连续浏览、放大作品，也可进入空间漫游。相册可通过链接或二维码海报分享。',
     proposition: '把照片整理成相册，从封面翻到最后一张，也可以走进空间漫游。',
     updatedAt: '2026-11-29',
-    image: '/images/projects/vie-gallery-20261017-viewer.webp',
+    image: '/images/projects/generated/gallery-workspace.webp',
     tags: ['Vue 3', 'Three.js', 'GLSL', 'Spring Boot', 'MyBatis-Plus', 'Docker'],
     featured: true,
-    cover: { ...galleryWorkspace, caption: '在线相册与空间漫游' },
+    cover: { ...galleryWorkspace, caption: '在线相册与空间漫游 · AI 生成示意' },
     coverPhoto: {
       src: '/images/projects/gallery-coast.webp',
       alt: '阳光明媚的示例展览中，海浪拍打草坡下的悬崖',
@@ -208,39 +208,31 @@ export const projectsSource: Project[] = [
       {
         title: '原图保存与作品整理',
         description: '在创作工作区批量上传原图、调整顺序和标题、选择封面。失败的上传可以在任务列表中查看并重试，同一张照片的重试会复用原任务。',
-        image: '/images/projects/vie-gallery-20261017-workspace.webp',
+        image: '/images/projects/generated/gallery-workspace.webp',
       },
       {
         title: '16 种照片风格',
         description: '为照片选择胶片、银盐、水纹、丝绸、全息等风格，自由调整效果强度。强度归零即可还原原片，也可减少动态效果，保留静态色彩。',
-        image: '/images/projects/vie-gallery-20261016-photo-effects.webp',
+        image: '/images/projects/generated/gallery-styles.webp',
       },
       {
         title: '连续阅读与空间漫游',
         description: '从封面进入，按作品顺序浏览，点击照片放大并继续翻看。也可进入空间漫游，欣赏创作者选用的潮汐、折廊、照片龙等编排。',
-        image: '/images/projects/vie-gallery-20261017-viewer.webp',
       },
       {
         title: '发布、分享与工作区协作',
         description: '预览草稿后发布，空间配置可从历史版本恢复。分享时可设置访问密码、链接有效期和下载权限，相册所有者也可制作带访问二维码的海报。',
-        image: '/images/projects/vie-gallery-20261017-overview.webp',
+        image: '/images/projects/generated/gallery-workspace.webp',
       },
     ],
     media: [
-      {
-        src: '/images/projects/vie-gallery-20261017-viewer.webp',
-        alt: '阳光明媚访客端以完整海岸照片为中心，底部提供逐张导航及螺旋、环幕、波浪、翻页、穿行入口',
-        caption: '访客端 · 逐张欣赏与空间编排',
-        width: 1101,
-        height: 892,
-      },
       galleryWorkspace,
       {
-        src: '/images/projects/vie-gallery-20261016-photo-effects.webp',
-        alt: '同一张海岸照片在固定构图下的十六种实际渲染结果，包括胶片、水波、银盐、美术纸和冰晶处理',
-        caption: '16 种照片风格 · 同一作品的画面效果对照',
-        width: 1400,
-        height: 1152,
+        src: '/images/projects/generated/gallery-styles.webp',
+        alt: '四种海岸照片风格的 AI 生成示意图',
+        caption: '照片风格 · AI 生成示意',
+        width: 1536,
+        height: 1024,
       },
     ],
     overview: [
@@ -515,11 +507,11 @@ export const projectsSource: Project[] = [
     tags: ['Python 3.12', 'FastAPI', 'FastMCP', 'LangGraph', 'SQLite', 'PostgreSQL', 'React'],
     featured: false,
     cover: {
-      src: '/images/projects/erpilot-approval.webp',
-      alt: 'Erpilot 工作台的待审批订单，右侧显示商品数量、总金额和批准及拒绝入口',
-      caption: '可插拔业务 Agent 框架',
-      width: 1193,
-      height: 825,
+      src: '/images/projects/generated/erpilot-approval.webp',
+      alt: 'Erpilot 待审批订单工作台的 AI 生成示意图',
+      caption: '可插拔业务 Agent 框架 · AI 生成示意',
+      width: 1672,
+      height: 941,
     },
     github: 'https://github.com/VieVibe/Erpilot',
     capabilities: [

@@ -30,7 +30,7 @@ function selectMedia(index: number, event?: KeyboardEvent) {
 </script>
 
 <template>
-  <div v-if="media.length" class="vie-media-strip" :class="'is-' + variant" aria-label="产品截图">
+  <div v-if="media.length" class="vie-media-strip" :class="'is-' + variant" aria-label="产品示意图">
     <div class="vie-media-stage">
       <figure
         v-for="(m, i) in media"
@@ -63,13 +63,13 @@ function selectMedia(index: number, event?: KeyboardEvent) {
       </figure>
     </div>
     <div v-if="media.length > 1" class="vie-media-navigation">
-      <p role="status" aria-live="polite">{{ active + 1 }} <span>/ {{ media.length }} 张产品截图</span></p>
+      <p role="status" aria-live="polite">{{ active + 1 }} <span>/ {{ media.length }} 张产品示意图</span></p>
       <div class="vie-media-navigation__arrows">
-        <button type="button" aria-label="上一张产品截图" @click="selectMedia(active - 1)"><ChevronLeft :size="18" aria-hidden="true" /></button>
-        <button type="button" aria-label="下一张产品截图" @click="selectMedia(active + 1)"><ChevronRight :size="18" aria-hidden="true" /></button>
+        <button type="button" aria-label="上一张产品示意图" @click="selectMedia(active - 1)"><ChevronLeft :size="18" aria-hidden="true" /></button>
+        <button type="button" aria-label="下一张产品示意图" @click="selectMedia(active + 1)"><ChevronRight :size="18" aria-hidden="true" /></button>
       </div>
     </div>
-    <div v-if="media.length > 1" class="vie-media-select" role="group" aria-label="选择产品截图">
+    <div v-if="media.length > 1" class="vie-media-select" role="group" aria-label="选择产品示意图">
       <button
         v-for="(m, i) in media"
         :key="m.src"
