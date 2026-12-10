@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Send } from '@lucide/vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { LogEntryType, ProjectLogEntry } from '../../../projects.source'
 import { logAnchorId } from './logAnchor'
@@ -9,6 +10,7 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ 'select-log': [] }>()
 const mobileMenu = ref<HTMLDetailsElement>()
+const desktopTrack = ref<HTMLDivElement>()
 
 async function navigate(event: MouseEvent, id: string) {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -32,6 +34,22 @@ const items = computed(() => props.entries.map((entry, index) => ({
 const activeId = ref(items.value[0]?.id ?? '')
 
 let rafId = 0
+let trackResize: ResizeObserver | undefined
+
+function positionMarker() {
+  const track = desktopTrack.value
+  const link = track?.querySelector<HTMLElement>('[aria-current="location"]')
+  const sidebar = track?.closest('nav')
+  if (!track || !link?.offsetHeight || !sidebar) return
+
+  const { top, bottom, height } = link.getBoundingClientRect()
+  const trackTop = track.getBoundingClientRect().top
+  const sidebarBounds = sidebar.getBoundingClientRect()
+  track.style.setProperty('--toc-marker-y', `${top - trackTop + height / 2}px`)
+
+  if (top < sidebarBounds.top) sidebar.scrollTop += top - sidebarBounds.top
+  else if (bottom > sidebarBounds.bottom) sidebar.scrollTop += bottom - sidebarBounds.bottom
+}
 
 const measure = () => {
   rafId = 0
@@ -59,14 +77,20 @@ const queueMeasure = () => {
 }
 
 watch(() => [props.filter, props.entries], () => nextTick(queueMeasure))
+watch([activeId, items], positionMarker, { flush: 'post' })
 
 onMounted(() => {
   measure()
+  if (desktopTrack.value) {
+    trackResize = new ResizeObserver(positionMarker)
+    trackResize.observe(desktopTrack.value)
+  }
   window.addEventListener('scroll', queueMeasure, { passive: true })
   window.addEventListener('resize', queueMeasure, { passive: true })
 })
 
 onBeforeUnmount(() => {
+  trackResize?.disconnect()
   window.removeEventListener('scroll', queueMeasure)
   window.removeEventListener('resize', queueMeasure)
   if (rafId) cancelAnimationFrame(rafId)
@@ -90,16 +114,19 @@ onBeforeUnmount(() => {
     </details>
     <div class="vie-toc-desktop">
       <p class="vie-detail-toc__label">日志索引</p>
-      <ul class="vie-toc-list" role="list">
-        <li v-for="item in items" :key="item.id">
-          <a
-            :href="'#' + item.id"
-            class="vie-toc-link"
-            :aria-current="activeId === item.id ? 'location' : undefined"
-            @click="navigate($event, item.id)"
-          >{{ item.label }}</a>
-        </li>
-      </ul>
+      <div ref="desktopTrack" class="vie-toc-track">
+        <span class="vie-toc-marker" aria-hidden="true"><Send :size="10" /></span>
+        <ul class="vie-toc-list" role="list">
+          <li v-for="item in items" :key="item.id">
+            <a
+              :href="'#' + item.id"
+              class="vie-toc-link"
+              :aria-current="activeId === item.id ? 'location' : undefined"
+              @click="navigate($event, item.id)"
+            >{{ item.label }}</a>
+          </li>
+        </ul>
+      </div>
     </div>
   </nav>
 </template>

@@ -282,6 +282,28 @@
 .vie-vibe:not(.vie-page-home) .vp-doc .vie-work__visual img { border: 0; border-radius: 3px; box-shadow: none; }
 .vie-work--featured .vie-work__visual { border-radius: 0; }
 .vie-work--featured:not(:has(.vie-work__visual)) { grid-template-columns: minmax(0, 1fr); }
+
+:is(.vie-work, .dn-work-links a) { position: relative; }
+:is(.vie-work, .dn-work-links a)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--vie-green-action);
+  border-radius: inherit;
+  mask: linear-gradient(#000 0 0) top left,
+    linear-gradient(#000 0 0) top right,
+    linear-gradient(#000 0 0) bottom left,
+    linear-gradient(#000 0 0) bottom right;
+  mask-repeat: no-repeat;
+  mask-size: 0 0;
+  opacity: 0;
+  pointer-events: none;
+}
+:is(.vie-work, .dn-work-links a):focus-within::after { mask-size: 32px 32px; opacity: 1; }
+@media (hover: hover) {
+  :is(.vie-work, .dn-work-links a):hover::after { mask-size: 32px 32px; opacity: 1; }
+}
+
 .vie-work__body {
   display: grid;
   grid-template-rows: auto auto 1fr auto auto;
@@ -335,6 +357,21 @@
   .dn-preview-switch button { padding-inline: 9px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .dn-page { overflow-x: clip; }
+  .dn-hero h1 > span {
+    animation: vie-hero-line-in 780ms 40ms cubic-bezier(.18, .72, .24, 1) backwards;
+  }
+  .dn-hero h1 > span + span { animation-delay: 155ms; }
+  .dn-hero-intro, .dn-hero-actions {
+    animation: vie-hero-body-in 620ms 265ms cubic-bezier(.18, .72, .24, 1) backwards;
+  }
+  .dn-hero-actions { animation-delay: 365ms; }
+  .dn-hero-media {
+    animation: vie-hero-panel-in 740ms 85ms cubic-bezier(.22, .72, .24, 1) backwards;
+  }
+  .dn-hero:focus-within :is(h1 > span, .dn-hero-intro, .dn-hero-actions, .dn-hero-media) { animation-delay: -1200ms; }
+
+  :is(.vie-work, .dn-work-links a)::after { transition: mask-size 220ms ease-out, opacity 160ms ease-out; }
   .vie-project-index__heading, .vie-work--featured {
     animation: vie-hub-enter 550ms cubic-bezier(.2, .75, .25, 1) both;
   }
@@ -354,6 +391,19 @@
   .dn-work-links svg, .dn-preview__caption svg { transition: transform 180ms ease; }
   .dn-work-links a:hover svg, .dn-preview:hover .dn-preview__caption svg { transform: translateX(2px); }
 }
+
+@keyframes vie-hero-line-in {
+  from { clip-path: inset(-8px 100% -8px -8px); transform: translateX(-116px); }
+  to { clip-path: inset(-8px); transform: none; }
+}
+@keyframes vie-hero-body-in {
+  from { clip-path: inset(100% -8px -8px); transform: translateY(52px); }
+  to { clip-path: inset(-8px); transform: none; }
+}
+@keyframes vie-hero-panel-in {
+  from { transform: perspective(1100px) translate3d(clamp(18px, 5vw, 60px), 44px, 0) rotateY(-58deg) rotateX(8deg) scale(.56); }
+  to { transform: perspective(1100px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1); }
+}
 @keyframes vie-hub-enter {
   from { transform: translateY(10px); }
   to { transform: translateY(0); }
@@ -361,4 +411,76 @@
 @keyframes vie-hub-media-settle {
   from { transform: scale(.965); }
   to { transform: scale(1); }
+}
+.dn-fly-source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  user-select: none;
+}
+.dn-fly-word, .dn-fly-glyph { display: inline-block; }
+.dn-fly-word { white-space: nowrap; }
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 340px) {
+  .dn-reveal-part {
+    transition: transform 620ms cubic-bezier(.18, .72, .23, 1), clip-path 540ms cubic-bezier(.25, .65, .25, 1);
+    transition-delay: var(--dn-reveal-delay, 0ms);
+  }
+  .dn-reveal-mask { clip-path: inset(0); }
+  .dn-reveal-part:nth-child(2) { --dn-reveal-delay: 90ms; }
+  .dn-reveal-part:nth-child(n + 3) { --dn-reveal-delay: 180ms; }
+  :is(.dn-work-links, .dn-tool-list) .dn-reveal-mask { --dn-reveal-distance: 32px; }
+
+  :is([data-home-reveal='pending'], [data-home-reveal='above'], [data-home-reveal='below']) { pointer-events: none; }
+  :is([data-home-reveal='pending'], [data-home-reveal='above'], [data-home-reveal='below']) .dn-reveal-part {
+    transform: translateY(calc(var(--dn-reveal-distance, 64px) * var(--dn-reveal-direction, 1)));
+    transition-delay: 0ms;
+    transition-duration: 240ms;
+  }
+  [data-home-reveal='above'] { --dn-reveal-direction: -.65; --dn-reveal-clip: inset(0 0 100%); }
+  :is([data-home-reveal='pending'], [data-home-reveal='above'], [data-home-reveal='below']) .dn-reveal-mask { clip-path: var(--dn-reveal-clip, inset(100% 0 0)); }
+  [data-home-reveal='pending'], [data-home-reveal='pending'] .dn-reveal-part { transition: none; }
+
+  .dn-fly-glyph { --dn-flight-x: -52px; --dn-flight-y: 70px; --dn-flight-turn: -18deg; }
+  .dn-fly-glyph[data-flight='1'] { --dn-flight-x: 64px; --dn-flight-y: -58px; --dn-flight-turn: 20deg; }
+  .dn-fly-glyph[data-flight='2'] { --dn-flight-x: 42px; --dn-flight-y: 66px; --dn-flight-turn: 14deg; }
+  .dn-fly-glyph[data-flight='3'] { --dn-flight-x: -62px; --dn-flight-y: -44px; --dn-flight-turn: -16deg; }
+  [data-home-reveal='pending'] .dn-fly-glyph { visibility: hidden; }
+  [data-home-reveal='visible'] .dn-fly-glyph {
+    animation: vie-glyph-in 540ms cubic-bezier(.18, .7, .27, 1) backwards;
+    animation-delay: calc(var(--dn-reveal-delay, 0ms) + var(--dn-glyph-delay));
+  }
+  :is([data-home-reveal='above'], [data-home-reveal='below']) .dn-fly-glyph {
+    animation: vie-glyph-out 260ms ease-in both;
+    animation-delay: calc(var(--dn-glyph-delay) * .3);
+  }
+
+  [data-home-reveal]:focus-within,
+  [data-home-reveal]:focus-within .dn-reveal-part,
+  [data-home-reveal]:focus-within .dn-fly-glyph {
+    pointer-events: auto;
+    visibility: visible;
+    transform: none;
+    clip-path: none;
+    transition: none;
+    animation: none;
+  }
+}
+@keyframes vie-glyph-in {
+  from {
+    visibility: hidden;
+    transform: translate(var(--dn-flight-x), var(--dn-flight-y)) rotate(var(--dn-flight-turn)) scale(.72);
+  }
+  78% { visibility: visible; transform: translateY(-3px) scale(1.04); }
+  to { visibility: visible; transform: none; }
+}
+@keyframes vie-glyph-out {
+  from { visibility: visible; transform: none; }
+  to {
+    visibility: hidden;
+    transform: translate(calc(var(--dn-flight-x) * .5), calc(var(--dn-reveal-direction, 1) * 52px)) rotate(var(--dn-flight-turn)) scale(.8);
+  }
 }

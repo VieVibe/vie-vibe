@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowDown, ArrowLeft, ArrowRight } from '@lucide/vue'
+import { ArrowDown, ArrowLeft, ArrowRight, Maximize2, X } from '@lucide/vue'
 import { computed, ref } from 'vue'
 import type { Project } from '../../../../projects.source'
 
@@ -12,6 +12,8 @@ const photos = [
 ]
 const active = ref(1)
 const photo = computed(() => photos[active.value])
+const photoTrigger = ref<HTMLButtonElement>()
+const photoDialog = ref<HTMLDialogElement>()
 function stepPhoto(step: number) {
   active.value = (active.value + step + photos.length) % photos.length
 }
@@ -43,7 +45,17 @@ function stepPhoto(step: number) {
         @keydown.left.prevent="stepPhoto(-1)"
         @keydown.right.prevent="stepPhoto(1)"
       >
-        <img :key="photo.src" :src="'/images/projects/' + photo.src" :alt="photo.alt" width="1280" height="720" loading="lazy" decoding="async" />
+        <button
+          ref="photoTrigger"
+          type="button"
+          class="gallery-exhibit__zoom"
+          :aria-label="`放大照片：${photo.title}`"
+          aria-haspopup="dialog"
+          @click="photoDialog?.showModal()"
+        >
+          <img :key="photo.src" :src="'/images/projects/' + photo.src" :alt="photo.alt" width="1280" height="720" loading="lazy" decoding="async" />
+          <span class="gallery-exhibit__zoom-icon" aria-hidden="true"><Maximize2 :size="19" /></span>
+        </button>
         <figcaption>
           <p aria-live="polite"><span>{{ active + 1 }} / {{ photos.length }}</span><strong>{{ photo.title }}</strong></p>
           <div class="gallery-exhibit__controls">
@@ -53,6 +65,25 @@ function stepPhoto(step: number) {
         </figcaption>
       </figure>
     </div>
+    <dialog
+      ref="photoDialog"
+      class="gallery-photo-dialog"
+      aria-label="《山海之间》照片预览"
+      @click.self="photoDialog?.close()"
+      @close="photoTrigger?.focus({ preventScroll: true })"
+      @keydown.left.prevent="stepPhoto(-1)"
+      @keydown.right.prevent="stepPhoto(1)"
+    >
+      <img class="gallery-photo-dialog__image" :src="'/images/projects/' + photo.src" :alt="photo.alt" width="1280" height="720" loading="lazy" decoding="async" />
+      <div class="gallery-photo-dialog__bar">
+        <p aria-live="polite"><span>{{ active + 1 }} / {{ photos.length }}</span><strong>{{ photo.title }}</strong></p>
+        <div class="gallery-exhibit__controls">
+          <button type="button" aria-label="上一幅作品" @click="stepPhoto(-1)"><ArrowLeft :size="20" aria-hidden="true" /></button>
+          <button type="button" aria-label="下一幅作品" @click="stepPhoto(1)"><ArrowRight :size="20" aria-hidden="true" /></button>
+          <button type="button" aria-label="关闭照片预览" autofocus @click="photoDialog?.close()"><X :size="20" aria-hidden="true" /></button>
+        </div>
+      </div>
+    </dialog>
   </section>
 
   <section id="capabilities" class="product-section gallery-style">
