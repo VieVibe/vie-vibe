@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { data as posts } from '../../../articles.data'
 import VieShell from './VieShell.vue'
 
@@ -32,6 +32,8 @@ const groups = computed(() => {
 const active = ref('')
 const query = ref('')
 const resultsHeading = ref<HTMLHeadingElement>()
+const initialResults = ref(true)
+watch([active, query], () => { initialResults.value = false }, { once: true })
 
 const filtered = computed(() => {
   const terms = query.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
@@ -138,7 +140,7 @@ onBeforeUnmount(() => {
           <p class="hub-cathead__sub" role="status" aria-live="polite">{{ filtered.length }} 篇{{ query.trim() ? '匹配文章' : '文章' }} · 按最新发布排序</p>
         </header>
 
-        <div v-if="filtered.length" class="hub-grid">
+        <div v-if="filtered.length" class="hub-grid" :class="{ 'hub-grid--opening': initialResults }">
           <article
             v-for="(post, i) in filtered"
             :key="post.url"

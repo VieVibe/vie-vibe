@@ -372,19 +372,6 @@
   .dn-hero:focus-within :is(h1 > span, .dn-hero-intro, .dn-hero-actions, .dn-hero-media) { animation-delay: -1200ms; }
 
   :is(.vie-work, .dn-work-links a)::after { transition: mask-size 220ms ease-out, opacity 160ms ease-out; }
-  .vie-project-index__heading, .vie-work--featured {
-    animation: vie-hub-enter 550ms cubic-bezier(.2, .75, .25, 1) both;
-  }
-  .vie-work--featured { animation-delay: 70ms; }
-  .vie-work--featured .vie-work__visual img { animation: vie-hub-media-settle 700ms cubic-bezier(.2, .75, .25, 1) both; }
-  .vie-work--featured .vie-work__body > :is(h2, .vie-cta) { animation: vie-hub-enter 550ms 110ms ease both; }
-  @supports (animation-timeline: view()) {
-    .vie-work:not(.vie-work--featured) {
-      animation: vie-hub-enter 450ms ease both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-  }
   .dn-preview-switch button { transition: background-color 140ms ease, color 140ms ease; }
   .dn-preview-panel { opacity: 0; transition: opacity 200ms ease, visibility 0s linear 200ms; }
   .dn-preview-panel[aria-hidden='false'] { opacity: 1; transition-delay: 0s; }
@@ -403,14 +390,6 @@
 @keyframes vie-hero-panel-in {
   from { transform: perspective(1100px) translate3d(clamp(18px, 5vw, 60px), 44px, 0) rotateY(-58deg) rotateX(8deg) scale(.56); }
   to { transform: perspective(1100px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1); }
-}
-@keyframes vie-hub-enter {
-  from { transform: translateY(10px); }
-  to { transform: translateY(0); }
-}
-@keyframes vie-hub-media-settle {
-  from { transform: scale(.965); }
-  to { transform: scale(1); }
 }
 .dn-fly-source {
   position: absolute;

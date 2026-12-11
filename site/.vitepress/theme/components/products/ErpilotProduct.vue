@@ -77,13 +77,13 @@ const orderTotal = '¥3,355.00'
         <p>在订单示例中，政策答复附原文，补货建议附计算依据。</p>
       </div>
       <div class="erp-evidence__grid">
-        <figure>
+        <figure data-motion-media>
           <a class="product-image-link" href="/images/projects/generated/erpilot-evidence.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看政策证据示意图">
             <img src="/images/projects/generated/erpilot-evidence.webp" width="1672" height="941" alt="政策证据卡的 AI 生成示意图，展示来源和高亮原文" loading="lazy" decoding="async" />
           </a>
           <figcaption><h3>政策原文</h3><p>查看适用条款、来源和版本。证据不足时，页面会指出缺口。</p><small>AI 生成示意</small></figcaption>
         </figure>
-        <figure>
+        <figure data-motion-media>
           <a class="product-image-link" href="/images/projects/generated/erpilot-inventory.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看补货建议示意图">
             <img src="/images/projects/generated/erpilot-inventory.webp" width="1568" height="1003" alt="库存与补货建议的 AI 生成示意图" loading="lazy" decoding="async" />
           </a>

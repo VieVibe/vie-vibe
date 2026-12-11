@@ -11,6 +11,7 @@ import './visual-polish.css'
 import './content-polish.css'
 import './nav-search.css'
 import './product-pages.css'
+import './page-motion.css'
 
 export default {
   extends: DefaultTheme,

@@ -1,0 +1,125 @@
+@media (prefers-reduced-motion: no-preference) {
+  :is(.vie-project-index__heading, .tool-index-head > div, :is(.vie-page--articles, .vie-page--series) > .vie-page-header) > :is(h1, p:not(.tool-eyebrow)) {
+    animation: vie-page-heading-open 580ms var(--page-heading-delay, 0ms) cubic-bezier(.2, .74, .25, 1) backwards;
+  }
+  :is(.vie-project-index__heading, .tool-index-head > div, .vie-page-header) > p { --page-heading-delay: 95ms; }
+
+  .vie-work--featured .vie-work__visual img {
+    animation: vie-project-media-open 790ms 85ms cubic-bezier(.18, .74, .25, 1) backwards;
+  }
+  .vie-work--featured .vie-work__body {
+    animation: vie-project-copy-open 620ms 165ms cubic-bezier(.2, .74, .25, 1) backwards;
+  }
+  .vie-work--featured:focus-within :is(.vie-work__visual img, .vie-work__body) { animation-delay: -900ms; }
+
+  :is(.gallery-hero, .erp-hero) { overflow: hidden; }
+  .gallery-hero__photo { animation: vie-gallery-photo-open 1120ms cubic-bezier(.2, .68, .25, 1) backwards; }
+  .glint-hero__window { animation: vie-launcher-open 825ms 95ms cubic-bezier(.2, .72, .23, 1) backwards; }
+  .erp-hero__figure { animation: vie-evidence-open 760ms 105ms cubic-bezier(.19, .72, .25, 1) backwards; }
+  .erp-hero__receipt { animation: vie-receipt-open 550ms 275ms cubic-bezier(.2, .75, .25, 1) backwards; }
+  :is(.gallery-hero__content, .glint-hero__copy, .erp-hero__copy) > :is(h1, p:not(.gallery-hero__caption), .product-actions) {
+    animation: vie-product-copy-open 660ms var(--product-copy-delay, 70ms) cubic-bezier(.18, .74, .25, 1) backwards;
+  }
+  :is(.gallery-hero__content, .glint-hero__copy, .erp-hero__copy) > p { --product-copy-delay: 165ms; }
+  :is(.gallery-hero__content, .glint-hero__copy, .erp-hero__copy) > .product-actions { --product-copy-delay: 250ms; }
+  .product-site #overview:focus-within :is(h1, p, .product-actions, .gallery-hero__photo, .glint-hero__window, .erp-hero__figure, .erp-hero__receipt) {
+    animation-delay: -1200ms;
+  }
+
+  .hub-grid--opening > .hub-card:nth-child(-n + 4),
+  :is(.series-collections, .series-chapters) > li:nth-child(-n + 4) > a {
+    animation: vie-index-item-open 430ms var(--index-item-delay, 0ms) cubic-bezier(.2, .72, .23, 1) backwards;
+  }
+  .tool-index-card {
+    animation: vie-tool-card-open 440ms var(--index-item-delay, 0ms) cubic-bezier(.2, .75, .25, 1) backwards;
+  }
+  .tool-index-icon {
+    animation: vie-tool-icon-open 490ms calc(var(--index-item-delay, 0ms) + 55ms) cubic-bezier(.2, .75, .25, 1) backwards;
+  }
+  :is(.hub-grid--opening, .series-collections, .series-chapters, .tool-index-grid) > :nth-child(2) { --index-item-delay: 65ms; }
+  :is(.hub-grid--opening, .series-collections, .series-chapters, .tool-index-grid) > :nth-child(3) { --index-item-delay: 130ms; }
+  :is(.hub-grid--opening, .series-collections, .series-chapters, .tool-index-grid) > :nth-child(n + 4) { --index-item-delay: 175ms; }
+  .hub-grid--opening > .hub-card:focus-within,
+  :is(.series-collections, .series-chapters) > li > a:focus,
+  .tool-index-card:focus,
+  .tool-index-card:focus .tool-index-icon { animation-delay: -800ms; }
+
+  @supports (animation-timeline: view()) {
+    .vie-work:not(.vie-work--featured) { view-timeline-name: --vie-project-card; }
+    .vie-work:not(.vie-work--featured) .vie-work__visual img {
+      animation: vie-project-media-open auto ease-out both;
+      animation-timeline: --vie-project-card;
+      animation-range: entry 0% cover 38%;
+    }
+    .vie-work:not(.vie-work--featured) .vie-work__body {
+      animation: vie-project-copy-open auto ease-out both;
+      animation-timeline: --vie-project-card;
+      animation-range: entry 8% cover 41%;
+    }
+    [data-motion-media] { view-timeline-name: --vie-product-media; }
+    [data-motion-media] img {
+      animation: vie-project-media-open auto ease-out both;
+      animation-timeline: --vie-product-media;
+      animation-range: entry 4% cover 36%;
+    }
+    .vie-timeline-item { view-timeline-name: --vie-log-entry; }
+    .vie-timeline-card {
+      animation: vie-log-card-open auto ease-out both;
+      animation-timeline: --vie-log-entry;
+      animation-range: entry 0% cover 35%;
+    }
+    .vie-work:not(.vie-work--featured):focus-within :is(.vie-work__visual img, .vie-work__body),
+    [data-motion-media]:focus-within img,
+    .product-section:target [data-motion-media] img,
+    .vie-timeline-item:is(:target, :focus-within) .vie-timeline-card { animation: none; }
+  }
+}
+
+@keyframes vie-page-heading-open {
+  from { clip-path: inset(0 100% 0 -4px); transform: translateX(-36px); }
+  to { clip-path: inset(-4px); transform: none; }
+}
+@keyframes vie-project-media-open {
+  from { transform: translateY(36px) scale(.84); }
+  to { transform: none; }
+}
+@keyframes vie-project-copy-open {
+  from { clip-path: inset(0 100% 0 -6px); transform: translateX(24px); }
+  to { clip-path: inset(-6px); transform: none; }
+}
+@keyframes vie-gallery-photo-open {
+  from { transform: scale(1.16); }
+  to { transform: none; }
+}
+@keyframes vie-launcher-open {
+  from { transform: perspective(1100px) translateY(74px) rotateX(20deg) scale(.83); }
+  to { transform: none; }
+}
+@keyframes vie-evidence-open {
+  from { transform: translateX(64px) scale(.93); }
+  to { transform: none; }
+}
+@keyframes vie-receipt-open {
+  from { transform: translateY(38px) scale(.85); }
+  to { transform: none; }
+}
+@keyframes vie-product-copy-open {
+  from { clip-path: inset(100% -8px -8px); transform: translateY(52px); }
+  to { clip-path: inset(-8px); transform: none; }
+}
+@keyframes vie-index-item-open {
+  from { clip-path: inset(0 0 100%); transform: translateY(30px); }
+  to { clip-path: inset(0); transform: none; }
+}
+@keyframes vie-tool-card-open {
+  from { opacity: .58; transform: translateY(28px) scale(.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes vie-tool-icon-open {
+  from { transform: rotate(-16deg) scale(.64); }
+  to { transform: none; }
+}
+@keyframes vie-log-card-open {
+  from { clip-path: inset(-4px 100% -4px -4px); transform: translateX(-22px); }
+  to { clip-path: inset(-4px); transform: none; }
+}

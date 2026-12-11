@@ -92,7 +92,7 @@ function stepPhoto(step: number) {
         <h2>同一张照片，<br />不同的展览气氛</h2>
         <p>从琥珀胶片到月光银盐，16 种画面风格都可以调节强度。原片独立保存，随时可以换一种表达。</p>
       </div>
-      <figure>
+      <figure data-motion-media>
         <a class="product-image-link" href="/images/projects/generated/gallery-styles.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看照片风格示意图">
           <img src="/images/projects/generated/gallery-styles.webp" alt="四种海岸照片风格的 AI 生成示意图" width="1536" height="1024" loading="lazy" decoding="async" />
         </a>
@@ -107,7 +107,7 @@ function stepPhoto(step: number) {
         <h2>整理相册，预览后再发布</h2>
         <p>在工作区批量上传原片、选择封面和调整顺序，需要时再布置空间展览。发布后可分享受控链接，或制作带访问二维码的海报。</p>
       </div>
-      <figure>
+      <figure data-motion-media>
         <a class="product-image-link" href="/images/projects/generated/gallery-workspace.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看创作工作区示意图">
           <img src="/images/projects/generated/gallery-workspace.webp" alt="相册创作工作区的 AI 生成示意图，展示照片整理与分享面板" width="1672" height="940" loading="lazy" decoding="async" />
         </a>
