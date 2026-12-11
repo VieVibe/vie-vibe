@@ -147,7 +147,7 @@ defineExpose({ openSearch })
 <template>
   <div ref="root" class="vie-nav-search" :class="{ 'is-open': open }" @focusout="onFocusOut">
     <div class="vie-nav-search__field">
-      <button v-if="!open" ref="trigger" class="vie-nav-search__trigger" type="button" aria-label="搜索文章" aria-keyshortcuts="Control+K Meta+K /" :aria-expanded="false" :aria-controls="listId" @click="openSearch">
+      <button v-if="!open" ref="trigger" class="vie-nav-search__trigger" data-glass-rim type="button" aria-label="搜索文章" aria-keyshortcuts="Control+K Meta+K /" :aria-expanded="false" :aria-controls="listId" @click="openSearch">
         <Search :size="17" aria-hidden="true" /><span>搜索</span><kbd aria-hidden="true">Ctrl K</kbd>
       </button>
       <template v-else>

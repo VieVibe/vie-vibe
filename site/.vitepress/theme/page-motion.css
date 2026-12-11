@@ -1,5 +1,5 @@
 @media (prefers-reduced-motion: no-preference) {
-  :is(.vie-project-index__heading, .tool-index-head > div, :is(.vie-page--articles, .vie-page--series) > .vie-page-header) > :is(h1, p:not(.tool-eyebrow)) {
+  :is(.vie-project-index__heading, .tool-index-head > div, :is(.vie-page--articles, .vie-page--series) > .vie-page-header) > p:not(.tool-eyebrow) {
     animation: vie-page-heading-open 580ms var(--page-heading-delay, 0ms) cubic-bezier(.2, .74, .25, 1) backwards;
   }
   :is(.vie-project-index__heading, .tool-index-head > div, .vie-page-header) > p { --page-heading-delay: 95ms; }
@@ -7,10 +7,7 @@
   .vie-work--featured .vie-work__visual img {
     animation: vie-project-media-open 790ms 85ms cubic-bezier(.18, .74, .25, 1) backwards;
   }
-  .vie-work--featured .vie-work__body {
-    animation: vie-project-copy-open 620ms 165ms cubic-bezier(.2, .74, .25, 1) backwards;
-  }
-  .vie-work--featured:focus-within :is(.vie-work__visual img, .vie-work__body) { animation-delay: -900ms; }
+  .vie-work--featured:focus-within .vie-work__visual img { animation-delay: -900ms; }
 
   :is(.gallery-hero, .erp-hero) { overflow: hidden; }
   .gallery-hero__photo { animation: vie-gallery-photo-open 1120ms cubic-bezier(.2, .68, .25, 1) backwards; }
@@ -45,17 +42,6 @@
   .tool-index-card:focus .tool-index-icon { animation-delay: -800ms; }
 
   @supports (animation-timeline: view()) {
-    .vie-work:not(.vie-work--featured) { view-timeline-name: --vie-project-card; }
-    .vie-work:not(.vie-work--featured) .vie-work__visual img {
-      animation: vie-project-media-open auto ease-out both;
-      animation-timeline: --vie-project-card;
-      animation-range: entry 0% cover 38%;
-    }
-    .vie-work:not(.vie-work--featured) .vie-work__body {
-      animation: vie-project-copy-open auto ease-out both;
-      animation-timeline: --vie-project-card;
-      animation-range: entry 8% cover 41%;
-    }
     [data-motion-media] { view-timeline-name: --vie-product-media; }
     [data-motion-media] img {
       animation: vie-project-media-open auto ease-out both;
@@ -68,7 +54,6 @@
       animation-timeline: --vie-log-entry;
       animation-range: entry 0% cover 35%;
     }
-    .vie-work:not(.vie-work--featured):focus-within :is(.vie-work__visual img, .vie-work__body),
     [data-motion-media]:focus-within img,
     .product-section:target [data-motion-media] img,
     .vie-timeline-item:is(:target, :focus-within) .vie-timeline-card { animation: none; }
@@ -82,10 +67,6 @@
 @keyframes vie-project-media-open {
   from { transform: translateY(36px) scale(.84); }
   to { transform: none; }
-}
-@keyframes vie-project-copy-open {
-  from { clip-path: inset(0 100% 0 -6px); transform: translateX(24px); }
-  to { clip-path: inset(-6px); transform: none; }
 }
 @keyframes vie-gallery-photo-open {
   from { transform: scale(1.16); }

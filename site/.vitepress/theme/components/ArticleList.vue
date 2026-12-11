@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { data as posts } from '../../../articles.data'
+import HomeFlyText from './HomeFlyText.vue'
 import VieShell from './VieShell.vue'
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -152,7 +153,7 @@ onBeforeUnmount(() => {
                 <span class="hub-card__cat">{{ isFeatured(i) ? '最新 · ' : '' }}{{ labelOf(post.category) }}</span>
                 <time class="hub-card__date vie-mono" :datetime="post.date.slice(0, 10)">{{ shortDate(post.date) }}</time>
               </div>
-              <h3 class="hub-card__title">{{ post.title }}</h3>
+              <h3 class="hub-card__title"><HomeFlyText :text="post.title" :reveal-key="post.url" /></h3>
               <p v-if="post.description" class="hub-card__desc">{{ post.description }}</p>
               <p class="hub-card__meta vie-mono">
                 <span v-for="tag in post.tags.slice(0, 2)" :key="tag" class="hub-card__tag">{{ tag }}</span>

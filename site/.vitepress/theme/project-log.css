@@ -288,10 +288,10 @@
   display: flex;
   flex-direction: column;
   align-items: start;
-  gap: 10px;
-  padding-top: 5px;
+  gap: 8px;
+  padding-top: 4px;
   color: var(--vie-ink-soft);
-  font-size: 13px;
+  font-size: var(--vie-type-meta);
   font-variant-numeric: tabular-nums;
   line-height: 1.7;
 }
@@ -299,7 +299,7 @@
 .vie-timeline-type {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   color: var(--vie-green-action);
 }
 
@@ -338,17 +338,17 @@
   margin: 0;
   padding: 0;
   border: 0;
-  font-size: 19px;
-  line-height: 1.65;
+  font-size: var(--vie-type-title);
+  line-height: 1.5;
   letter-spacing: -0.025em;
   color: var(--vie-ink);
   overflow-wrap: anywhere;
 }
 
 .vie-vibe .vp-doc .vie-project-page .vie-timeline-desc {
-  margin: 12px 0 0;
+  margin: 8px 0 0;
   color: var(--vie-ink);
-  font-size: 16px;
+  font-size: var(--vie-type-body);
   line-height: 1.95;
   overflow-wrap: anywhere;
 }
@@ -363,7 +363,7 @@
 }
 
 .vie-timeline-card .vie-chip-row {
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .vie-vibe .vp-doc .vie-timeline-links {

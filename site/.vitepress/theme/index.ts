@@ -12,6 +12,7 @@ import './content-polish.css'
 import './nav-search.css'
 import './product-pages.css'
 import './page-motion.css'
+import './liquid-glass.css'
 
 export default {
   extends: DefaultTheme,

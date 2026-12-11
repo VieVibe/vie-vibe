@@ -29,8 +29,8 @@
 /* ------------------------------------------------------------------ */
 
 .post-head {
-  margin-bottom: 26px;
-  padding: 0 0 22px;
+  margin-bottom: 24px;
+  padding: 0 0 24px;
   border-bottom: 1px solid var(--vie-line);
 }
 
@@ -72,9 +72,9 @@
 }
 
 .post-title {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-family: var(--vie-font-display);
-  font-size: clamp(1.65rem, 3.4vw, 2.25rem);
+  font-size: var(--vie-type-heading);
   line-height: 1.4;
   letter-spacing: -0.015em;
   color: var(--vie-ink);
@@ -83,7 +83,7 @@
 }
 
 .post-lede {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   color: var(--vie-ink-soft);
   font-size: 1.02rem;
   line-height: 1.75;
@@ -95,10 +95,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
+  gap: 4px 12px;
   margin: 0;
   color: var(--vie-ink-soft);
-  font-size: 0.82rem;
+  font-size: var(--vie-type-meta);
+  font-variant-numeric: tabular-nums;
 }
 
 .post-meta__dot {

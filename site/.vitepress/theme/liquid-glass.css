@@ -1,0 +1,181 @@
+/* The reading surfaces stay solid. The narrow rim and moving light belong to controls. */
+.vie-app :is(
+  .vie-global-nav__links a, .vie-global-nav__mobile :is(a, button),
+  .vie-global-nav__github, .vie-global-nav__menu, .vie-nav-search__trigger,
+  .vp-doc .dn-page .dn-primary-btn, .dn-preview-switch button,
+  .vp-doc .hub-chip, .vp-doc .hub-empty button, .vie-log-controls button,
+  .vp-doc .vie-media-navigation__arrows button, .vp-doc .vie-media-select button,
+  .tool-primary-button, .tool-secondary-button, .tool-text-button, .tool-icon-button,
+  .tool-switcher a, .tool-tabs button, .tool-segmented button,
+  .vie-back-top, .product-site .product-button, .product-nav__links a
+) {
+  border: 1px solid var(--glass-edge, transparent);
+  border-radius: 999px;
+  color: var(--glass-ink, var(--vie-ink-soft));
+  background: radial-gradient(ellipse at 18% 0%, var(--glass-light, transparent), transparent 69%) var(--glass-fill, transparent);
+  background-size: 175% 125%;
+  background-position: 88% 50%;
+  box-shadow: var(--glass-shadow, none);
+  transform: none;
+  transition: background-color 160ms ease, background-position 230ms cubic-bezier(.2, .75, .25, 1),
+    box-shadow 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms ease;
+
+  &:where(:not(:disabled, [aria-disabled='true'])):is(:hover, :focus-visible, :active) {
+    --glass-light: rgb(139 204 228 / .55);
+    --glass-fill: var(--glass-selected);
+    --glass-edge: rgb(77 155 189 / .46);
+    --glass-shadow: var(--glass-bevel), 0 3px 12px rgb(65 158 183 / .18);
+    --glass-ink: var(--glass-hover-ink, var(--vie-green));
+    background-position: 20% 50%;
+  }
+
+  &:where(:not(:disabled, [aria-disabled='true'])):active {
+    --glass-light: rgb(147 215 218 / .65);
+    background-position: 0 50%;
+    transform: scale(.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:active { transform: none; }
+  }
+}
+
+:root {
+  --glass-clear: rgb(255 255 255 / .39);
+  --glass-selected: rgb(255 255 255 / .79);
+  --glass-rim: rgb(117 151 177 / .24);
+  --glass-bevel: inset 0 1px 0 rgb(255 255 255 / .95), inset -1px 0 0 rgb(255 255 255 / .42), 0 2px 5px rgb(45 79 107 / .10);
+}
+
+.vie-app :is(
+  .vp-doc .dn-page .dn-primary-btn, .vp-doc .hub-empty button,
+  .tool-primary-button, .product-site .product-button,
+  .vie-global-nav__links a[aria-current], .vie-global-nav__mobile a[aria-current],
+  .vie-global-nav__menu[aria-expanded='true'], .dn-preview-switch button[aria-selected='true'],
+  .hub-chip[aria-pressed='true'], .vie-log-controls button[aria-pressed='true'],
+  .vie-media-select button[aria-pressed='true'], .tool-switcher a.is-active,
+  .tool-tabs button[aria-selected='true'], .tool-segmented button[aria-pressed='true']
+) {
+  --glass-fill: var(--glass-selected);
+  --glass-edge: var(--glass-rim);
+  --glass-shadow: var(--glass-bevel);
+  --glass-ink: var(--vie-green-action);
+}
+
+.vie-app :is(
+  .vie-global-nav__menu[aria-expanded='false'], .vie-nav-search__trigger,
+  .tool-secondary-button, .tool-text-button, .vie-back-top, .vie-media-navigation__arrows button
+) {
+  --glass-fill: var(--glass-clear);
+  --glass-edge: var(--glass-rim);
+  --glass-shadow: var(--glass-bevel);
+  --glass-ink: var(--vie-ink);
+}
+
+.vie-app .tool-copy-error { --glass-ink: var(--tool-error); --glass-hover-ink: var(--tool-error); }
+
+.vie-app .vie-page-home :is([data-glass-rim], .vp-doc .dn-page [data-glass-rim]) {
+  position: relative;
+  background: var(--glass-fill, transparent);
+  transform: none;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease,
+    color 140ms ease, transform 280ms cubic-bezier(.24, 1.45, .48, 1);
+
+  &:is(.dn-primary-btn, [aria-current], [aria-expanded]) {
+    --glass-fill: rgb(255 255 255 / .48);
+    --glass-edge: rgb(100 141 170 / .23);
+    --glass-shadow: inset 0 1px 0 rgb(255 255 255 / .82), 0 2px 5px rgb(45 79 107 / .08);
+  }
+
+  &:is(:hover, :focus-visible, :active) {
+    --glass-fill: rgb(255 255 255 / .58);
+    --glass-edge: rgb(100 141 170 / .30);
+    --glass-shadow: inset 0 1px 0 rgb(255 255 255 / .84), 0 2px 6px rgb(45 79 107 / .12);
+  }
+
+  @supports (mask-composite: exclude) {
+    &::before {
+      position: absolute;
+      inset: -1px;
+      padding: 1px;
+      border-radius: inherit;
+      background: radial-gradient(ellipse 60px 37px at var(--glass-pointer, 50% 0%),
+        #fff 2%, rgb(103 187 230 / .93) 30%, rgb(70 167 161 / .52) 62%, transparent 100%);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease;
+      content: '';
+    }
+
+    &:is(:focus-visible, :active)::before { opacity: 1; }
+    &:focus-visible:not(:hover)::before { --glass-pointer: 50% 0%; }
+
+    @media (any-hover: hover) {
+      &:hover::before { opacity: 1; }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      transform: scale(.98, .945);
+      transition: transform 85ms ease-out;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before { --glass-pointer: 50% 0%; }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    &:is(.dn-primary-btn, [aria-current], [aria-expanded], :hover, :focus-visible, :active) {
+      --glass-fill: var(--vie-panel);
+    }
+  }
+}
+
+.vp-doc .hub-controls {
+  padding: 8px;
+  border: 1px solid rgb(255 255 255 / .84);
+  border-radius: 16px;
+  background: var(--vie-frost);
+  backdrop-filter: var(--vie-frost-filter);
+}
+
+.vie-vibe.vie-page-post .VPDoc .content-container {
+  box-shadow: 0 8px 24px rgb(48 84 112 / .05);
+}
+
+.product-site,
+.product-site :is(.glint-hero, .erp-hero, .product-close, .product-footer) {
+  background: transparent;
+  color: var(--vie-ink);
+}
+
+.product-site .product-nav {
+  background: var(--vie-frost);
+  color: var(--vie-ink);
+  border-bottom: 1px solid rgb(122 155 180 / .22);
+  backdrop-filter: var(--vie-frost-filter);
+}
+
+.product-nav__links { gap: clamp(8px, 2vw, 24px); }
+.product-nav__links a { padding-inline: 12px; }
+.product-site .product-button:focus-visible { outline-color: var(--vie-focus); }
+.product-site :is(.product-close, .product-footer) { background: rgb(242 248 251 / .82); }
+.glint-hero__stage::after { background: linear-gradient(180deg, transparent, rgb(225 239 246 / .78)); }
+.product-site :is(.glint-hero__copy p, .glint-hero__window figcaption) { color: var(--vie-ink-soft); }
+.glint-hero__keys kbd { background: var(--vie-panel); border-color: var(--vie-line-strong); }
+.vie-app .gallery-hero .product-button { --glass-ink: #17364a; --glass-fill: #eef5fa; }
+.gallery-hero .product-button:focus-visible { outline-color: #97d4ec; }
+
+@media (max-width: 720px) {
+  .vp-doc .hub-controls { padding: 8px 0; border: 0; background: transparent; backdrop-filter: none; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --vie-frost: var(--vie-panel); --vie-frost-filter: none; --glass-clear: var(--vie-panel); --glass-selected: var(--vie-panel); }
+}

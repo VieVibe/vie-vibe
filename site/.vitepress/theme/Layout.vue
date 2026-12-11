@@ -21,6 +21,17 @@ const isHub = computed(() => route.path === '/articles/' || route.path === '/pro
 const isTools = computed(() => route.path === '/tools' || route.path.startsWith('/tools/'))
 const isPost = computed(() => Boolean(frontmatter.value.date))
 
+function trackHomeGlassRim(event: PointerEvent) {
+  if (!isHome.value || event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
+  const control = event.target.closest<HTMLElement>('[data-glass-rim]')
+  if (!control) return
+
+  const { left, top, width, height } = control.getBoundingClientRect()
+  const x = Math.round((event.clientX - left) / width * 100)
+  const y = Math.round((event.clientY - top) / height * 100)
+  control.style.setProperty('--glass-pointer', `${x}% ${y}%`)
+}
+
 const CATEGORY_LABELS: Record<string, string> = {
   backend: '后端开发',
   frontend: '前端',
@@ -64,7 +75,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="vie-app">
+  <div class="vie-app" @pointermove.passive="trackHomeGlassRim">
     <Content v-if="isStandaloneProject" />
     <Layout v-else
       :class="['vie-vibe', isHome && 'vie-page-home', isHub && 'vie-page-hub', isTools && 'vie-page-tools', isPost && 'vie-page-post']"

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { data as groups } from '../../../series.data'
+import HomeFlyText from './HomeFlyText.vue'
 import VieShell from './VieShell.vue'
 
 function totalMinutes(posts: typeof groups[number]['posts']) {
@@ -16,7 +17,7 @@ function latestDate(posts: typeof groups[number]['posts']) {
     <p v-if="groups.length === 0" class="vie-empty">还没有系列文章，先到 <a href="/articles/">文章列表</a> 看看。</p>
     <section v-else class="series-index" aria-labelledby="series-index-title">
       <header class="series-index__header">
-        <h2 id="series-index-title">按专题，连续阅读</h2>
+        <h2 id="series-index-title"><HomeFlyText text="按专题，连续阅读" /></h2>
         <p>{{ groups.length }} 个系列，从问题出发，走到实现。</p>
       </header>
       <ul class="series-collections">
@@ -26,7 +27,7 @@ function latestDate(posts: typeof groups[number]['posts']) {
               <span>{{ g.posts.length }} 篇文章 · 约 {{ totalMinutes(g.posts) }} 分钟</span>
               <span aria-hidden="true">↗</span>
             </div>
-            <h3>{{ g.name }}</h3>
+            <h3><HomeFlyText :text="g.name" /></h3>
             <p class="series-collection__desc">{{ g.posts[0]?.description || '沿着每一篇的实现顺序，了解这个主题的完整上下文。' }}</p>
             <div class="series-collection__footer">
               <span>更新于 <time :datetime="latestDate(g.posts)">{{ latestDate(g.posts) }}</time></span>

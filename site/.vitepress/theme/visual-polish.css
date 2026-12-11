@@ -1,22 +1,34 @@
 /* Shared presentation tokens; component workbenches keep their own semantics. */
 :root {
   color-scheme: light;
-  --vie-ink: #203c32;
-  --vie-ink-soft: #536c60;
-  --vie-paper: #f8faf7;
+  --vie-ink: #162d40;
+  --vie-ink-soft: #465f70;
+  --vie-paper: #f6f6f3;
   --vie-paper-2: #ffffff;
   --vie-panel: #ffffff;
-  --vie-panel-soft: #f2f7f1;
-  --vie-line: #e0e9e1;
-  --vie-line-strong: #bed1c3;
+  --vie-panel-soft: #edf3f7;
+  --vie-line: #dce6ec;
+  --vie-line-strong: #c0d1dd;
   --vie-shadow: none;
   --vie-shadow-soft: none;
-  --vie-green: #1a6147;
-  --vie-green-soft: #e9f5ee;
-  --vie-green-action: #237556;
-  --vie-focus: #237556;
+  --vie-green: #145270;
+  --vie-green-soft: #e4eff5;
+  --vie-green-action: #1b5f80;
+  --vie-focus: #146994;
+  --vie-daylight:
+    radial-gradient(ellipse 86% 88vh at 2% 3%, #cadef1, transparent 74%),
+    radial-gradient(ellipse 72% 76vh at 95% 5%, #f7eadd, transparent 76%),
+    radial-gradient(ellipse 70% 67vh at 79% 100%, #d8ebee, transparent 80%),
+    linear-gradient(151deg, #edf4fa, #faf7f1 61%, #edf5f5);
+  --vie-frost: rgb(246 250 253 / .85);
+  --vie-frost-filter: blur(18px) saturate(1.12);
+  --vie-floating-shadow: 0 12px 32px rgb(53 86 109 / .14);
   --vie-font-display: 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --vie-font-sans: var(--vie-font-body);
+  --vie-type-heading: clamp(1.75rem, 3.4vw, 2.5rem);
+  --vie-type-title: 1.25rem;
+  --vie-type-body: 1rem;
+  --vie-type-meta: .8125rem;
   --vp-c-bg: var(--vie-paper);
   --vp-c-bg-alt: var(--vie-panel-soft);
   --vp-c-bg-soft: var(--vie-panel);
@@ -27,25 +39,39 @@
   --vp-button-brand-hover-bg: var(--vie-green);
   --vp-button-brand-active-bg: var(--vie-green);
 }
-body { background: var(--vie-paper); text-rendering: optimizeLegibility; }
+body {
+  background-color: var(--vie-paper);
+  background-image: var(--vie-daylight);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  text-rendering: optimizeLegibility;
+}
 .vie-mono { font-family: var(--vie-font-body); font-variant-numeric: tabular-nums; }
-.vie-global-nav { background: var(--vie-paper); border: 0; border-bottom: 1px solid var(--vie-line); box-shadow: none; backdrop-filter: none; } /* taste-skill-ignore: removes inherited shadow and glass */
-.vie-global-nav__inner { width: min(1240px, calc(100% - 64px)); grid-template-columns: auto minmax(0, 1fr) auto; gap: 32px; }
-.vie-global-nav__links { align-items: center; gap: 10px; }
-.vie-global-nav__links a { min-height: 42px; padding: 9px 17px; border-radius: 999px; font-size: 15px; color: var(--vie-ink-soft); }
-.vie-global-nav__links a:hover, .vie-global-nav__links a.is-active { background: var(--vie-green-soft); color: var(--vie-green-action); }
+.vie-global-nav { background: transparent; border-bottom: 1px solid rgb(122 155 180 / .22); box-shadow: none; backdrop-filter: none; }
+.vie-global-nav::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--vie-frost);
+  backdrop-filter: var(--vie-frost-filter);
+  pointer-events: none;
+  content: '';
+}
+.vie-global-nav__inner { width: min(1240px, calc(100% - 64px)); grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 24px; }
+.vie-global-nav__inner > .vie-wordmark { justify-self: start; }
+.vie-global-nav__links { align-items: center; gap: 4px; height: auto; padding: 4px; border: 1px solid rgb(128 162 188 / .16); border-radius: 999px; background: rgb(112 153 181 / .08); }
+.vie-global-nav__links a { min-height: 42px; padding: 8px 18px; font-size: 15px; color: var(--vie-ink-soft); }
 .vie-global-nav__links a.is-active { font-weight: 600; }
 .vie-global-nav__links a.is-active::after { display: none; }
 .vie-global-nav__actions { gap: 16px; }
-.vie-global-nav__github { width: auto; height: 44px; min-width: 44px; color: var(--vie-ink); background: transparent; border: 0; border-radius: 4px; font: 600 14px/1 var(--vie-font-body); }
+.vie-global-nav__github { width: auto; height: 44px; min-width: 44px; padding-inline: 12px; color: var(--vie-ink); font: 600 14px/1 var(--vie-font-body); }
 .vie-global-nav__github svg { display: block; }
-.vie-global-nav__github:hover { color: var(--vie-green-action); background: var(--vie-green-soft); transform: none; }
 .vie-wordmark { gap: 7px; }
 .vie-wordmark-mark { background: var(--vie-green-soft); color: var(--vie-green-action); border: 0; box-shadow: none; border-radius: 10px; font-family: var(--vie-font-body); } /* taste-skill-ignore: removes inherited shadow */
 .vie-wordmark-name { letter-spacing: -0.06em; }
-.vie-page-header { gap: 12px; margin-bottom: 28px; }
-.vie-page-header h1 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.4; }
-.vie-page-header p { max-width: 65ch; font-size: 16px; line-height: 1.8; }
+.vie-page-header { gap: 8px; margin-bottom: 32px; }
+.vie-page-header h1 { font-size: var(--vie-type-heading); line-height: 1.35; }
+.vie-page-header p { max-width: 65ch; font-size: var(--vie-type-body); line-height: 1.8; }
 .vie-page-crumb { gap: 16px; flex-wrap: wrap; font-size: 13px; line-height: 1.7; }
 .vie-page-body { min-width: 0; }
 .vie-page-body > *, .VPDoc .content, .VPDoc .content-container { min-width: 0; }
@@ -59,7 +85,7 @@ body { background: var(--vie-paper); text-rendering: optimizeLegibility; }
 .vp-doc .header-anchor:focus-visible { opacity: 1; }
 .vp-doc .vie-mermaid { max-width: 100%; overflow: auto; }
 .VPSkipLink a { z-index: 100; }
-.vie-fresh-footer { background: var(--vie-green-soft); color: var(--vie-ink); }
+.vie-fresh-footer { border-top: 1px solid var(--vie-line); background: rgb(242 248 251 / .76); color: var(--vie-ink); }
 .vie-fresh-footer__inner { display: grid; grid-template-columns: 1fr auto; gap: 48px; width: min(1240px, calc(100% - 64px)); margin-inline: auto; padding-block: 52px 24px; }
 .vie-fresh-footer__intro > p { margin: 24px 0 10px; font: 500 clamp(25px, 3vw, 38px)/1.5 var(--vie-font-body); letter-spacing: -.035em; }
 .vie-fresh-footer__intro > span { color: var(--vie-ink-soft); font-size: 14px; line-height: 1.8; }
@@ -68,46 +94,47 @@ body { background: var(--vie-paper); text-rendering: optimizeLegibility; }
 .vie-fresh-footer a { text-decoration: none; }
 .vie-fresh-footer__links > a { display: inline-flex; align-items: center; min-height: 44px; color: var(--vie-ink); font-size: 15px; }
 .vie-fresh-footer a:hover { color: var(--vie-green-action); }
-.vie-fresh-footer__bottom { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 18px; border-top: 1px solid #ccded1; color: var(--vie-ink-soft); }
+.vie-fresh-footer__bottom { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 18px; border-top: 1px solid var(--vie-line); color: var(--vie-ink-soft); }
 .vie-fresh-footer__bottom small { font-size: 13px; }
 .vie-fresh-footer__bottom > div { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .vie-fresh-footer__bottom a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: var(--vie-ink-soft); font-size: 13px; }
 /* Content stays readable when a browser throttles animation frames. */
 @keyframes vie-rise { from { transform: translateY(10px); } to { transform: none; } }
 @media (max-width: 1000px) {
-  .vie-global-nav__inner { gap: 22px; }
-  .vie-global-nav__links { gap: 2px; }
+  .vie-global-nav__inner { grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px; }
+  .vie-global-nav__links { justify-self: center; gap: 2px; }
   .vie-global-nav__links a { padding-inline: 13px; }
   .vie-global-nav__actions { gap: 10px; }
 }
 @media (max-width: 760px) {
+  body { background-attachment: scroll; background-size: 100% max(100svh, 720px); }
   .vie-global-nav__inner { width: calc(100% - 40px); grid-template-columns: 1fr auto; min-height: 64px; gap: 16px; }
   .vie-global-nav__links { display: none; }
   .vie-global-nav__github { display: none; }
-  .vie-global-nav__menu { display: inline-flex; width: 44px; height: 44px; justify-content: center; align-items: center; border-radius: 8px; cursor: pointer; }
-  .vie-global-nav__menu[aria-expanded='true'] { background: var(--vie-green-soft); color: var(--vie-green-action); }
+  .vie-global-nav__menu { display: inline-flex; width: 44px; height: 44px; justify-content: center; align-items: center; cursor: pointer; }
   .vie-global-nav__mobile {
     position: absolute;
-    top: 100%;
-    left: 0;
+    top: calc(100% + 8px);
+    inset-inline: 20px;
     display: grid;
     gap: 4px;
-    width: 100%;
-    max-height: calc(100dvh - 64px);
+    width: auto;
+    max-height: calc(100dvh - 84px);
     overflow-y: auto;
     overscroll-behavior: contain;
     visibility: hidden;
     pointer-events: none;
-    padding: 12px 20px 20px;
+    padding: 8px;
     margin: 0;
-    background: var(--vie-panel);
-    box-shadow: 0 16px 24px rgb(21 43 30 / 10%); /* taste-skill-ignore: real floating navigation overlay */
-    border: 0;
+    background: var(--vie-frost);
+    border: 1px solid rgb(255 255 255 / .86);
+    border-radius: 20px;
+    box-shadow: var(--vie-floating-shadow);
+    backdrop-filter: var(--vie-frost-filter);
   }
   .vie-global-nav__mobile[aria-hidden='false'] { visibility: visible; pointer-events: auto; }
-  .vie-global-nav__mobile a, .vie-global-nav__mobile button { display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 10px 14px; border: 0; border-radius: 4px; background: #fff; color: var(--vie-ink); text-align: left; font: 500 16px/1.5 var(--vie-font-body); text-decoration: none; }
-  .vie-global-nav__mobile a.is-active, .vie-global-nav__mobile a:hover { background: var(--vie-green-soft); color: var(--vie-green-action); }
-  .vie-page-header { margin-bottom: 22px; }
+  .vie-global-nav__mobile a, .vie-global-nav__mobile button { display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 10px 14px; color: var(--vie-ink); text-align: left; font: 500 16px/1.5 var(--vie-font-body); text-decoration: none; }
+  .vie-page-header { margin-bottom: 24px; }
   .vie-page-crumb { font-size: 12px; }
   .vie-page-header p { font-size: 15px; }
   .vie-fresh-footer__inner { width: calc(100% - 40px); grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }

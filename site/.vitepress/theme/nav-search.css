@@ -2,10 +2,9 @@
 .vie-global-nav__links { transition: opacity 180ms ease, transform 220ms ease, visibility 180ms; }
 .vie-global-nav.is-searching .vie-global-nav__links { opacity: 0; transform: translateX(-10px); visibility: hidden; pointer-events: none; }
 .vie-nav-search { position: relative; z-index: 2; width: 146px; height: 44px; flex: 0 0 auto; }
-.vie-nav-search__field { position: absolute; top: 0; right: 0; display: flex; align-items: center; width: 100%; height: 44px; border-radius: 999px; background: var(--vie-panel-soft); transition: width 260ms cubic-bezier(.2, .8, .2, 1), background-color 180ms ease; }
+.vie-nav-search__field { position: absolute; top: 0; right: 0; display: flex; align-items: center; width: 100%; height: 44px; border-radius: 999px; transition: width 220ms cubic-bezier(.2, .8, .2, 1), background-color 180ms ease; }
 .vie-nav-search.is-open .vie-nav-search__field { width: min(460px, calc(100vw - 240px)); background: #fff; outline: 2px solid var(--vie-green-action); outline-offset: 0; }
 .vie-nav-search__trigger { display: flex; align-items: center; gap: 9px; width: 100%; height: 44px; padding: 0 12px; border: 0; color: var(--vie-ink-soft); background: transparent; border-radius: inherit; cursor: pointer; font: 400 14px/1 var(--vie-font-body); text-align: left; }
-.vie-nav-search__trigger:hover { color: var(--vie-green-action); background: var(--vie-green-soft); }
 .vie-nav-search__trigger svg, .vie-nav-search__icon { flex-shrink: 0; }
 .vie-nav-search__trigger kbd { margin-left: auto; color: var(--vie-ink-soft); font: 12px/1 var(--vie-font-body); white-space: nowrap; }
 .vie-nav-search__icon { margin-left: 13px; color: var(--vie-green-action); }
@@ -14,7 +13,7 @@
 .vie-nav-search__field input::placeholder { color: var(--vie-ink-soft); opacity: 1; }
 .vie-nav-search__close { display: grid; flex: 0 0 42px; height: 40px; margin-right: 2px; place-items: center; padding: 0; border: 0; border-radius: 4px; color: var(--vie-ink-soft); background: transparent; cursor: pointer; }
 .vie-nav-search__close:hover { color: var(--vie-green-action); background: var(--vie-green-soft); }
-.vie-nav-search__panel { position: absolute; top: 56px; right: 0; display: flex; flex-direction: column; width: min(460px, calc(100vw - 240px)); max-height: min(620px, calc(100dvh - 112px)); border-radius: 7px; background: #fff; color: var(--vie-ink); box-shadow: 0 16px 40px rgb(20 46 30 / 14%); overflow: hidden; } /* taste-skill-ignore: floating search suggestions */
+.vie-nav-search__panel { position: absolute; top: 56px; right: 0; display: flex; flex-direction: column; width: min(460px, calc(100vw - 240px)); max-height: min(620px, calc(100dvh - 112px)); border: 1px solid rgb(255 255 255 / .86); border-radius: 18px; background: var(--vie-frost); color: var(--vie-ink); box-shadow: var(--vie-floating-shadow); backdrop-filter: var(--vie-frost-filter); overflow: hidden; }
 .vie-nav-search:not(.is-open) .vie-nav-search__panel { pointer-events: none; }
 .vie-nav-search__head { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 0 17px; color: var(--vie-ink-soft); font-size: 13px; }
 .vie-nav-search__results { flex: 1 1 auto; min-height: 0; margin: 0; padding: 0 6px 6px; overflow-y: auto; overscroll-behavior: contain; list-style: none; }

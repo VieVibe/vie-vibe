@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import HomeFlyText from './HomeFlyText.vue'
 
 const props = defineProps<{
   path: string
@@ -32,7 +33,7 @@ const subtitle = computed(() => {
       <span aria-hidden="true">/</span>
       <span aria-current="page">{{ title }}</span>
     </nav>
-    <h1>{{ title }}</h1>
+    <h1><HomeFlyText v-if="path === 'articles/' || path === 'series/'" :text="title" /><template v-else>{{ title }}</template></h1>
     <p>{{ subtitle }}</p>
   </header>
 </template>

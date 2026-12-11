@@ -1,5 +1,4 @@
-/* Content pages share the fresh site palette while keeping a quiet reading
-   hierarchy, clear browsing controls, and shrinkable grids. */
+/* Shared type hierarchy and spacing for article, series, and project indexes. */
 .vp-doc .vie-page-crumb {
   justify-content: flex-start;
   gap: 10px;
@@ -188,7 +187,7 @@
 
 .vp-doc .hub-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
 .vp-doc .hub-card {
@@ -208,20 +207,20 @@
 }
 
 .vp-doc .hub-card__link {
-  padding: 26px;
+  padding: 24px;
   overflow-wrap: anywhere;
 }
 
 .vp-doc .hub-card__top {
   flex-wrap: wrap;
-  gap: 8px 14px;
+  gap: 8px 16px;
 }
 
 .vp-doc .hub-card__cat {
   padding: 0;
   background: transparent;
   color: var(--vie-ink-soft);
-  font-size: 0.8rem;
+  font-size: var(--vie-type-meta);
   font-weight: 500;
   line-height: 1.5;
 }
@@ -236,22 +235,22 @@
 .vp-doc .hub-card__tag {
   color: var(--vie-ink-soft);
   font-family: var(--vie-font-body);
-  font-size: 0.8rem;
+  font-size: var(--vie-type-meta);
   font-variant-numeric: tabular-nums;
 }
 
 .vp-doc .hub-card__title {
-  margin-top: 18px;
-  font-size: 1.2rem;
+  margin-top: 16px;
+  font-size: var(--vie-type-title);
   line-height: 1.5;
   font-weight: 650;
   text-wrap: pretty;
 }
 
 .vp-doc .hub-card__desc {
-  margin-top: 10px;
+  margin-top: 8px;
   color: var(--vie-ink-soft);
-  font-size: 1rem;
+  font-size: var(--vie-type-body);
   line-height: 1.8;
 }
 
@@ -285,7 +284,7 @@
 }
 
 .vp-doc .hub-card--featured .hub-card__link {
-  padding: 30px 32px;
+  padding: 32px;
 }
 
 .vp-doc .hub-card--featured .hub-card__title {
@@ -351,12 +350,12 @@
 
 .vp-doc .series-index__header,
 .vp-doc .series-detail__header {
-  margin: 12px 0 28px;
+  margin: 12px 0 24px;
 }
 
 .vp-doc .series-index__header h2,
 .vp-doc .series-detail__header h2 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   padding: 0;
   border: 0;
   font-size: clamp(1.3rem, 2.5vw, 1.8rem);
@@ -375,7 +374,7 @@
 .vp-doc .series-collections {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -391,7 +390,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 28px;
+  padding: 24px;
   border: 1px solid var(--vie-line);
   border-radius: var(--vie-radius);
   background: var(--vie-panel);
@@ -411,16 +410,17 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px 18px;
+  gap: 8px 16px;
   color: var(--vie-ink-soft);
-  font-size: 0.84rem;
+  font-size: var(--vie-type-meta);
+  font-variant-numeric: tabular-nums;
   line-height: 1.7;
 }
 
 .vp-doc .series-collection h3 {
-  margin: 22px 0 10px;
+  margin: 20px 0 8px;
   color: var(--vie-ink);
-  font-size: 1.25rem;
+  font-size: var(--vie-type-title);
   line-height: 1.5;
 }
 
@@ -429,7 +429,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   overflow: hidden;
-  margin: 0 0 28px;
+  margin: 0 0 24px;
   color: var(--vie-ink-soft);
   font-size: 1rem;
   line-height: 1.8;
@@ -460,30 +460,37 @@
 }
 
 .vp-doc .series-chapters {
-  display: grid;
-  gap: 12px;
+  --series-number-column: 32px;
+  --series-column-gap: 16px;
   margin: 0;
-  padding: 0;
+  padding: 0 24px;
+  border-radius: var(--vie-radius);
+  background: var(--vie-panel);
   list-style: none;
 }
 
 .vp-doc a.series-chapter {
+  position: relative;
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) 24px;
+  grid-template-columns: var(--series-number-column) minmax(0, 1fr) 24px;
   align-items: baseline;
-  gap: 20px;
-  padding: 26px 28px;
-  border: 1px solid var(--vie-line);
-  border-radius: var(--vie-radius);
-  background: var(--vie-panel);
+  gap: var(--series-column-gap);
+  padding-block: 24px;
   color: var(--vie-ink);
   text-decoration: none;
-  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-.vp-doc a.series-chapter:hover {
-  background: var(--vie-green-soft);
-  border-color: var(--vie-line-strong);
+.vp-doc .series-chapters li + li .series-chapter::before {
+  position: absolute;
+  inset: 0 0 auto calc(var(--series-number-column) + var(--series-column-gap));
+  border-top: 1px solid var(--vie-line);
+  content: '';
+}
+
+.vp-doc a.series-chapter:is(:hover, :focus-visible) h3 {
+  color: var(--vie-green-action);
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 .vp-doc .series-chapter__number {
@@ -496,15 +503,15 @@
 .vp-doc .series-chapter h3 {
   margin: 0;
   color: var(--vie-ink);
-  font-size: 1.13rem;
-  line-height: 1.6;
+  font-size: var(--vie-type-title);
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .vp-doc .series-chapter__desc {
-  margin: 10px 0 16px;
+  margin: 4px 0 12px;
   color: var(--vie-ink-soft);
-  font-size: 1rem;
+  font-size: var(--vie-type-body);
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
@@ -512,18 +519,18 @@
 .vp-doc .series-chapter__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
-  margin: 14px 0 0;
+  gap: 4px 16px;
+  margin: 8px 0 0;
   color: var(--vie-ink-soft);
-  font-size: 0.84rem;
+  font-size: var(--vie-type-meta);
+  font-variant-numeric: tabular-nums;
 }
 
 .vp-doc .series-chapter__arrow {
   color: var(--vie-green-action);
 }
 
-/* Project evidence uses the same white panels and soft mint surfaces as
-   writing, without changing gallery, TOC, or journal behavior. */
+/* Project evidence shares the palette of the reading surfaces. */
 .vp-doc :is(.vie-projects, .vie-project-page) {
   --project-surface: var(--vie-green-soft);
   --project-muted: var(--vie-ink-soft);
@@ -628,7 +635,7 @@
 
   .vp-doc .hub-card__link,
   .vp-doc .hub-card--featured .hub-card__link {
-    padding: 22px 20px;
+    padding: 20px;
   }
 
   .vp-doc .hub-card__title {
@@ -656,10 +663,15 @@
     padding: 24px 20px;
   }
 
+  .vp-doc .series-chapters {
+    --series-number-column: 24px;
+    --series-column-gap: 12px;
+    padding-inline: 16px;
+  }
+
   .vp-doc a.series-chapter {
-    grid-template-columns: 24px minmax(0, 1fr);
-    gap: 12px;
-    padding: 22px 18px;
+    grid-template-columns: var(--series-number-column) minmax(0, 1fr);
+    padding-block: 20px;
   }
 
   .vp-doc .series-chapter__arrow {

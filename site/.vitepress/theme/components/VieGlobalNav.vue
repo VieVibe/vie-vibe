@@ -89,6 +89,7 @@ onUnmounted(() => {
         <a
           v-for="item in navItems"
           :key="item.label"
+          data-glass-rim
           :href="item.href"
           :class="{ 'is-active': isActive(item.label) }"
           :aria-current="isActive(item.label) ? 'page' : undefined"
@@ -97,11 +98,12 @@ onUnmounted(() => {
 
       <div class="vie-global-nav__actions">
         <VieNavSearch ref="navSearch" v-model:open="searchOpen" />
-        <a class="vie-global-nav__github" href="https://github.com/VieVibe" target="_blank" rel="noopener" aria-label="GitHub 主页">
+        <a class="vie-global-nav__github" data-glass-rim href="https://github.com/VieVibe" target="_blank" rel="noopener" aria-label="GitHub 主页">
           <span>GitHub</span><ArrowUpRight :size="16" aria-hidden="true" />
         </a>
         <button
           class="vie-global-nav__menu"
+          data-glass-rim
           ref="menuButton"
           type="button"
           :aria-expanded="menuOpen"
@@ -119,12 +121,13 @@ onUnmounted(() => {
       <a
         v-for="item in navItems"
         :key="item.label"
+        data-glass-rim
         :href="item.href"
         :class="{ 'is-active': isActive(item.label) }"
         :aria-current="isActive(item.label) ? 'page' : undefined"
         @click="closeMenu"
       >{{ item.label }}</a>
-      <button type="button" @click="openSearch"><Search :size="16" aria-hidden="true" /> 搜索文章</button>
+      <button type="button" data-glass-rim @click="openSearch"><Search :size="16" aria-hidden="true" /> 搜索文章</button>
     </nav>
   </header>
 </template>

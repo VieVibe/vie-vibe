@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowRight } from '@lucide/vue'
 import type { Project } from '../../../projects.source'
+import HomeFlyText from './HomeFlyText.vue'
 import ProjectStatus from './ProjectStatus.vue'
 
 defineProps<{ project: Project; featured?: boolean }>()
@@ -20,7 +21,7 @@ defineProps<{ project: Project; featured?: boolean }>()
       />
     </div>
     <div class="vie-work__body">
-      <h2>{{ project.name }}</h2>
+      <h2><HomeFlyText :text="project.name" :reveal-key="project.slug" /></h2>
       <div class="vie-work__meta">
         <span v-if="project.cover">{{ project.cover.caption }}</span>
         <ProjectStatus :status="project.status" />

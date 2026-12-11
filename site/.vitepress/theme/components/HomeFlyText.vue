@@ -1,7 +1,35 @@
-<script setup lang="ts">
-import { computed } from 'vue'
+<script lang="ts">
+const revealedHeadings = new Set<string>()
+</script>
 
-const props = defineProps<{ text: string }>()
+<script setup lang="ts">
+import { useRoute } from 'vitepress'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+
+const props = defineProps<{ text: string; revealKey?: string }>()
+const route = useRoute()
+const element = ref<HTMLElement>()
+const state = ref<'pending' | 'played'>()
+let observer: IntersectionObserver | undefined
+
+onMounted(() => {
+  const target = element.value
+  const key = `${route.path}\n${props.revealKey ?? props.text}`
+  if (!target || revealedHeadings.has(key) || typeof IntersectionObserver === 'undefined'
+    || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  state.value = 'pending'
+  observer = new IntersectionObserver(([entry], activeObserver) => {
+    if (!entry?.isIntersecting) return
+    revealedHeadings.add(key)
+    state.value = 'played'
+    activeObserver.disconnect()
+  }, { rootMargin: '-76px 0px -12px 0px' })
+  observer.observe(target)
+})
+
+onBeforeUnmount(() => observer?.disconnect())
+
 const wordSegmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('zh-CN', { granularity: 'word' }) : undefined
 const glyphSegmenter = wordSegmenter && new Intl.Segmenter('zh-CN')
 
@@ -29,7 +57,7 @@ const groups = computed(() => {
 </script>
 
 <template>
-  <span class="dn-fly-text">
+  <span ref="element" class="dn-fly-text" :data-fly-state="state">
     <span class="dn-fly-source">{{ text }}</span>
     <span aria-hidden="true">
       <template v-for="(group, index) in groups" :key="index">

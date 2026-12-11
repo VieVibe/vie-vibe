@@ -130,7 +130,7 @@
   border: 0;
   border-radius: 4px;
   /* taste-skill-ignore: resets inherited article image shadows */ box-shadow: none;
-  animation: vie-project-image-in 240ms ease both;
+  animation: vie-preview-focus 200ms ease-out;
 }
 
 .vie-media figcaption {
@@ -140,7 +140,7 @@
   align-items: baseline;
   padding: 0 16px 16px;
   color: var(--project-muted, var(--vie-ink-soft));
-  font-size: 14px;
+  font-size: var(--vie-type-meta);
   line-height: 1.7;
 }
 
@@ -246,15 +246,9 @@
   overflow-wrap: anywhere;
 }
 
-@keyframes vie-project-image-in {
-  from {
-    opacity: 0.4;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes vie-preview-focus {
+  from { opacity: .76; filter: blur(3px); }
+  to { opacity: 1; filter: none; }
 }
 
 @media (max-width: 800px) {
