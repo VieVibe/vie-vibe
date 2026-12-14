@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { CheckCircle2, Clock3, RotateCcw, Search } from '@lucide/vue'
 import { onMounted, ref } from 'vue'
+import { revealResult } from './revealResult'
 import CopyButton from './CopyButton.vue'
 import { formatTimestamp, parseTimestamp, supportedTimeZones, type TimestampMode, type TimeOutput } from '../../tools/timestamp'
 
+const resultPanel = ref<HTMLElement | null>(null)
 const input = ref('')
 const mode = ref<TimestampMode>('auto')
 const timeZone = ref('Asia/Shanghai')
@@ -27,13 +29,14 @@ function setMode(nextMode: TimestampMode) {
   mode.value = nextMode
 }
 
-function convert() {
+function convert(reveal = true) {
   error.value = ''
   result.value = []
   try {
     const parsed = parseTimestamp(input.value, mode.value)
     sourceKind.value = parsed.sourceKind
     result.value = formatTimestamp(parsed.date, timeZone.value)
+    if (reveal) revealResult(resultPanel.value)
   } catch (reason) {
     sourceKind.value = ''
     error.value = reason instanceof Error ? reason.message : '无法识别这个时间'
@@ -49,7 +52,7 @@ function useNow() {
 
 <template>
   <section class="tool-workbench tool-time-workbench" aria-label="时间戳转换器">
-    <form class="tool-panel tool-time-input-panel" @submit.prevent="convert">
+    <form class="tool-panel tool-time-input-panel" @submit.prevent="convert()">
       <header class="tool-panel-head"><div><span class="tool-panel-label">INPUT</span><strong>输入时间</strong></div><button type="button" class="tool-text-button" @click="useNow"><Clock3 :size="15" /> 使用当前时间</button></header>
       <label class="tool-field-label" for="timestamp-input">时间戳或 ISO 8601</label>
       <input id="timestamp-input" v-model="input" class="tool-text-input" spellcheck="false" autocapitalize="off" autocomplete="off" :aria-invalid="!!error" :aria-describedby="error ? 'timestamp-note timestamp-error' : 'timestamp-note'" placeholder="例如 1725004800 或 ISO 8601" @input="clearResult">
@@ -57,13 +60,13 @@ function useNow() {
         <button v-for="item in [['auto', '自动识别'], ['seconds', 'Unix 秒'], ['milliseconds', 'Unix 毫秒']] as const" :key="item[0]" type="button" :class="{ 'is-active': mode === item[0] }" :aria-pressed="mode === item[0]" @click="setMode(item[0])">{{ item[1] }}</button>
       </div>
       <label class="tool-field-label" for="timezone-select">显示时区</label>
-      <div class="tool-select-wrap"><Search :size="15" /><select id="timezone-select" v-model="timeZone" @change="result.length && convert()"><option v-for="zone in timeZones" :key="zone" :value="zone">{{ zone }}</option></select></div>
+      <div class="tool-select-wrap"><Search :size="15" /><select id="timezone-select" v-model="timeZone" @change="result.length && convert(false)"><option v-for="zone in timeZones" :key="zone" :value="zone">{{ zone }}</option></select></div>
       <p id="timestamp-note" class="tool-field-note">自动识别仅接受 10 位秒或 13 位毫秒。ISO 8601 示例：2026-08-30T12:00:00+08:00。</p>
       <button type="submit" class="tool-primary-button tool-wide-button"><RotateCcw :size="16" /> 转换时间</button>
       <p v-if="error" id="timestamp-error" class="tool-diagnostic" role="alert">{{ error }}</p>
     </form>
 
-    <article class="tool-panel tool-result-panel">
+    <article ref="resultPanel" tabindex="-1" class="tool-panel tool-result-panel">
       <header class="tool-panel-head"><div><span class="tool-panel-label">OUTPUT</span><strong>转换结果</strong></div><span v-if="sourceKind" class="tool-valid"><CheckCircle2 :size="14" /> {{ sourceKind }}</span></header>
       <span class="tool-sr-only" role="status">{{ result.length ? `已生成 ${result.length} 项转换结果` : '' }}</span>
       <div v-if="result.length" class="tool-result-list">

@@ -1,19 +1,22 @@
 <script setup lang="ts">
 import { ArrowRight } from '@lucide/vue'
-import DefaultTheme from 'vitepress/theme'
+import DefaultTheme from 'vitepress/theme-without-fonts'
 import { useData, useRoute } from 'vitepress'
-import { computed, onMounted, watch, nextTick } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import ReadingNav from './components/ReadingNav.vue'
 import SeriesNav from './components/SeriesNav.vue'
 import VieWordmark from './components/VieWordmark.vue'
 import VieGlobalNav from './components/VieGlobalNav.vue'
 import VieFooter from './components/VieFooter.vue'
-import { renderMermaidBlocks } from './mermaid'
 import { sendTrack } from './track'
 import { data as posts } from '../../articles.data'
 
 const { Layout } = DefaultTheme
 const { frontmatter, page } = useData()
 const route = useRoute()
+// Scoped to one app instance so SSR requests and browser tabs stay independent.
+const visited = new Set([route.path])
+const firstVisit = ref(true)
 
 const isStandaloneProject = computed(() => frontmatter.value.standaloneProject === true)
 const isHome = computed(() => route.path === '/' || route.path === '/index.html')
@@ -21,8 +24,8 @@ const isHub = computed(() => route.path === '/articles/' || route.path === '/pro
 const isTools = computed(() => route.path === '/tools' || route.path.startsWith('/tools/'))
 const isPost = computed(() => Boolean(frontmatter.value.date))
 
-function trackHomeGlassRim(event: PointerEvent) {
-  if (!isHome.value || event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
+function trackGlassRim(event: PointerEvent) {
+  if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
   const control = event.target.closest<HTMLElement>('[data-glass-rim]')
   if (!control) return
 
@@ -66,22 +69,24 @@ const postDate = computed(() => {
 
 onMounted(() => {
   sendTrack()
-  renderMermaidBlocks()
-  watch(() => route.path, () => {
+  watch(() => route.path, (path) => {
+    firstVisit.value = !visited.has(path)
+    visited.add(path)
     sendTrack()
-    nextTick(renderMermaidBlocks)
   })
 })
 </script>
 
 <template>
-  <div class="vie-app" @pointermove.passive="trackHomeGlassRim">
+  <div class="vie-app" :class="{ 'vie-first-visit': firstVisit }" @pointermove.passive="trackGlassRim">
     <Content v-if="isStandaloneProject" />
     <Layout v-else
       :class="['vie-vibe', isHome && 'vie-page-home', isHub && 'vie-page-hub', isTools && 'vie-page-tools', isPost && 'vie-page-post']"
     >
     <template #layout-top>
-      <VieGlobalNav />
+      <VieGlobalNav>
+        <ReadingNav v-if="isPost" :key="route.path" />
+      </VieGlobalNav>
     </template>
     <template #nav-bar-title-before>
       <!-- span variant: the default theme already wraps this slot in its own
@@ -90,7 +95,7 @@ onMounted(() => {
     </template>
 
     <template #doc-before>
-      <div v-if="frontmatter.date" class="post-head">
+      <div v-if="frontmatter.date" :key="route.path" class="post-head">
         <p class="post-kicker">
           <span v-if="postCategory" class="post-kicker__cat">{{ postCategory }}</span>
           <a v-if="frontmatter.series" class="post-kicker__series" :href="'/series/' + encodeURIComponent(frontmatter.series)">{{ frontmatter.series }}</a>

@@ -1,24 +1,14 @@
-@media (prefers-reduced-motion: no-preference) {
-  :is(.vie-project-index__heading, .tool-index-head > div, :is(.vie-page--articles, .vie-page--series) > .vie-page-header) > p:not(.tool-eyebrow) {
-    animation: vie-page-heading-open 580ms var(--page-heading-delay, 0ms) cubic-bezier(.2, .74, .25, 1) backwards;
-  }
-  :is(.vie-project-index__heading, .tool-index-head > div, .vie-page-header) > p { --page-heading-delay: 95ms; }
-
+@media (prefers-reduced-motion: no-preference) and (min-width: 801px) {
   .vie-work--featured .vie-work__visual img {
     animation: vie-project-media-open 790ms 85ms cubic-bezier(.18, .74, .25, 1) backwards;
   }
   .vie-work--featured:focus-within .vie-work__visual img { animation-delay: -900ms; }
 
   :is(.gallery-hero, .erp-hero) { overflow: hidden; }
-  .gallery-hero__photo { animation: vie-gallery-photo-open 1120ms cubic-bezier(.2, .68, .25, 1) backwards; }
-  .glint-hero__window { animation: vie-launcher-open 825ms 95ms cubic-bezier(.2, .72, .23, 1) backwards; }
-  .erp-hero__figure { animation: vie-evidence-open 760ms 105ms cubic-bezier(.19, .72, .25, 1) backwards; }
-  .erp-hero__receipt { animation: vie-receipt-open 550ms 275ms cubic-bezier(.2, .75, .25, 1) backwards; }
-  :is(.gallery-hero__content, .glint-hero__copy, .erp-hero__copy) > :is(h1, p:not(.gallery-hero__caption), .product-actions) {
-    animation: vie-product-copy-open 660ms var(--product-copy-delay, 70ms) cubic-bezier(.18, .74, .25, 1) backwards;
-  }
-  :is(.gallery-hero__content, .glint-hero__copy, .erp-hero__copy) > p { --product-copy-delay: 165ms; }
-  :is(.gallery-hero__content, .glint-hero__copy, .erp-hero__copy) > .product-actions { --product-copy-delay: 250ms; }
+  .vie-first-visit .gallery-hero__photo { animation: vie-gallery-photo-open 1120ms cubic-bezier(.2, .68, .25, 1) backwards; }
+  .vie-first-visit .glint-hero__window { animation: vie-launcher-open 825ms 95ms cubic-bezier(.2, .72, .23, 1) backwards; }
+  .vie-first-visit .erp-hero__figure { animation: vie-evidence-open 760ms 105ms cubic-bezier(.19, .72, .25, 1) backwards; }
+  .vie-first-visit .erp-hero__receipt { animation: vie-receipt-open 550ms 275ms cubic-bezier(.2, .75, .25, 1) backwards; }
   .product-site #overview:focus-within :is(h1, p, .product-actions, .gallery-hero__photo, .glint-hero__window, .erp-hero__figure, .erp-hero__receipt) {
     animation-delay: -1200ms;
   }
@@ -60,10 +50,6 @@
   }
 }
 
-@keyframes vie-page-heading-open {
-  from { clip-path: inset(0 100% 0 -4px); transform: translateX(-36px); }
-  to { clip-path: inset(-4px); transform: none; }
-}
 @keyframes vie-project-media-open {
   from { transform: translateY(36px) scale(.84); }
   to { transform: none; }
@@ -84,10 +70,6 @@
   from { transform: translateY(38px) scale(.85); }
   to { transform: none; }
 }
-@keyframes vie-product-copy-open {
-  from { clip-path: inset(100% -8px -8px); transform: translateY(52px); }
-  to { clip-path: inset(-8px); transform: none; }
-}
 @keyframes vie-index-item-open {
   from { clip-path: inset(0 0 100%); transform: translateY(30px); }
   to { clip-path: inset(0); transform: none; }
@@ -103,4 +85,83 @@
 @keyframes vie-log-card-open {
   from { clip-path: inset(-4px 100% -4px -4px); transform: translateX(-22px); }
   to { clip-path: inset(-4px); transform: none; }
+}
+
+/* One timing family, distinct first-visit movement for each page type. */
+@media (prefers-reduced-motion: no-preference) {
+  .vie-first-visit {
+    --vie-title-ease: cubic-bezier(.19,.74,.24,1);
+    --vie-title-shift: .34em;
+    --vie-title-time: 560ms;
+  }
+
+  .vie-first-visit :is(.vie-page-header, .vie-project-index__heading) h1 {
+    animation: vie-index-heading-reveal var(--vie-title-time) var(--vie-title-ease) backwards;
+  }
+  .vie-first-visit :is(.post-title, .series-detail__header h1) {
+    animation: vie-reading-title-reveal var(--vie-title-time) var(--vie-title-ease) backwards;
+  }
+  .vie-first-visit .post-lede {
+    animation: vie-lead-settle 400ms var(--vie-title-ease) backwards;
+  }
+  /* Do not animate input controls. */
+  .vie-first-visit :is(.tool-heading, .tool-index-head) h1 {
+    animation: vie-tool-heading-land 390ms var(--vie-title-ease) backwards;
+  }
+  .vie-first-visit .gallery-hero__content h1 {
+    animation: vie-gallery-title-reveal 670ms var(--vie-title-ease) backwards;
+  }
+  .vie-first-visit .glint-hero__copy h1 {
+    animation: vie-glint-title-lift 580ms var(--vie-title-ease) backwards;
+  }
+  .vie-first-visit :is(.erp-hero__copy h1, .vie-detail-title) {
+    animation: vie-evidence-title-reveal 590ms var(--vie-title-ease) backwards;
+  }
+  .vie-first-visit :is(.gallery-hero__content, .glint-hero__copy, .erp-hero__copy) > p:not(.gallery-hero__caption) {
+    animation: vie-lead-settle 425ms 120ms var(--vie-title-ease) backwards;
+  }
+
+  /* Keep keyboard and deep-link destinations immediately visible. */
+  .vie-first-visit :is(.post-head, .tool-heading, .vie-page-header, .product-site #overview):is(:focus-within, :target) :is(h1, .post-lede, .gallery-hero__photo, .glint-hero__window, .erp-hero__figure, .erp-hero__receipt),
+  .vie-first-visit :is(h1, .post-lede):is(:focus-visible, :target) { animation: none; }
+
+  @media (max-width: 800px) {
+    .vie-first-visit {
+      --vie-title-time: 460ms;
+      --vie-title-shift: .23em;
+    }
+    .vie-first-visit :is(.gallery-hero__content, .erp-hero__copy, .glint-hero__copy) h1 {
+      animation-duration: 475ms;
+    }
+  }
+}
+
+@keyframes vie-index-heading-reveal {
+  from { clip-path: inset(-.3em 100% -.4em -.2em); transform: translateX(calc(-1 * var(--vie-title-shift))); }
+  to { clip-path: inset(-.3em -.2em -.4em); transform: none; }
+}
+@keyframes vie-reading-title-reveal {
+  from { clip-path: inset(95% -.3em -.35em); transform: translateY(var(--vie-title-shift)); }
+  to { clip-path: inset(-.22em -.3em -.35em); transform: none; }
+}
+@keyframes vie-tool-heading-land {
+  0% { transform: translateY(var(--vie-title-shift)) scale(.97); }
+  76% { transform: translateY(-.035em) scale(1); }
+  100% { transform: none; }
+}
+@keyframes vie-gallery-title-reveal {
+  from { clip-path: inset(70% -.35em -.4em); transform: translateY(var(--vie-title-shift)); }
+  to { clip-path: inset(-.3em -.35em -.4em); transform: none; }
+}
+@keyframes vie-glint-title-lift {
+  from { clip-path: inset(94% -.4em -.45em); transform: perspective(18em) translateY(var(--vie-title-shift)) rotateX(21deg); }
+  to { clip-path: inset(-.3em -.4em -.45em); transform: none; }
+}
+@keyframes vie-evidence-title-reveal {
+  from { clip-path: inset(-.35em 91% -.4em -.2em); transform: translateX(calc(-1 * var(--vie-title-shift))); }
+  to { clip-path: inset(-.35em -.2em -.4em); transform: none; }
+}
+@keyframes vie-lead-settle {
+  from { transform: translateY(.35em); }
+  to { transform: none; }
 }

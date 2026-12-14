@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { CheckCircle2, Clipboard, Download, Minimize2, Trash2, WandSparkles } from '@lucide/vue'
 import { computed, ref } from 'vue'
+import { revealResult } from './revealResult'
 import CopyButton from './CopyButton.vue'
 import { formatJson, jsonStats, minifyJson, validateJson, type JsonDiagnostic } from '../../tools/json'
 
+const resultPanel = ref<HTMLElement | null>(null)
 const source = ref('')
 const output = ref('')
 const diagnostic = ref<JsonDiagnostic | null>(null)
@@ -24,11 +26,17 @@ function run(nextMode: 'format' | 'minify' = mode.value) {
   }
   try {
     output.value = nextMode === 'format' ? formatJson(source.value).output : minifyJson(source.value).output
+    revealResult(resultPanel.value)
     notice.value = nextMode === 'format' ? 'JSON 已格式化' : 'JSON 已压缩'
   } catch (error) {
     diagnostic.value = { message: error instanceof Error ? error.message : '处理失败', line: 1, column: 1 }
     output.value = ''
   }
+}
+
+function loadExample() {
+  source.value = JSON.stringify({ name: 'Vie', tools: ['JSON', 'JWT'], local: true })
+  run('format')
 }
 
 function clear() {
@@ -58,7 +66,7 @@ function download() {
   const url = URL.createObjectURL(new Blob([output.value], { type: 'application/json' }))
   const link = document.createElement('a')
   link.href = url
-  link.download = 'formatted.json'
+  link.download = mode.value === 'minify' ? 'minified.json' : 'formatted.json'
   link.click()
   URL.revokeObjectURL(url)
 }
@@ -66,11 +74,6 @@ function download() {
 
 <template>
   <section class="tool-workbench" aria-label="JSON 工作台">
-    <div class="tool-action-row tool-json-actions">
-      <button type="button" class="tool-primary-button" @click="run('format')"><WandSparkles :size="16" /> 格式化</button>
-      <button type="button" class="tool-secondary-button" @click="run('minify')"><Minimize2 :size="16" /> 压缩</button>
-      <span id="json-shortcut" class="tool-action-hint">严格 JSON · 最大 1 MB · Ctrl / ⌘ + Enter 处理</span>
-    </div>
     <div class="tool-panels tool-panels-json">
       <article class="tool-panel">
         <header class="tool-panel-head">
@@ -79,10 +82,16 @@ function download() {
         </header>
         <textarea v-model="source" class="tool-code-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="JSON 输入" :aria-invalid="!!diagnostic" :aria-describedby="diagnostic ? 'json-diagnostic json-shortcut' : 'json-shortcut'" placeholder="在这里粘贴 JSON..." @input="onInput" @keydown.ctrl.enter.prevent="run()" @keydown.meta.enter.prevent="run()"></textarea>
         <footer class="tool-panel-foot"><span>{{ inputStats.characters }} 字符 · {{ inputStats.bytes }} B · {{ inputStats.lines }} 行</span><span v-if="diagnostic" class="tool-error"><span class="tool-status-dot is-error"></span> 第 {{ diagnostic.line }} 行，第 {{ diagnostic.column }} 列</span><span v-else-if="inputIsValid" class="tool-valid"><CheckCircle2 :size="14" /> JSON 有效</span></footer>
+        <div class="tool-action-row tool-json-actions">
+          <button type="button" class="tool-primary-button" @click="run('format')"><WandSparkles :size="16" /> 格式化</button>
+          <button type="button" class="tool-secondary-button" @click="run('minify')"><Minimize2 :size="16" /> 压缩</button>
+          <button v-if="!source" type="button" class="tool-text-button" @click="loadExample">填入示例</button>
+          <span id="json-shortcut" class="tool-action-hint">严格 JSON · 最大 1 MB · Ctrl / ⌘ + Enter 处理</span>
+        </div>
         <p v-if="diagnostic" id="json-diagnostic" class="tool-diagnostic" role="alert">{{ diagnostic.message }}。修改后重新处理。</p>
       </article>
 
-      <article class="tool-panel">
+      <article ref="resultPanel" tabindex="-1" class="tool-panel">
         <header class="tool-panel-head">
           <div><span class="tool-panel-label">OUTPUT</span><strong>{{ mode === 'format' ? '格式化结果' : '压缩结果' }}</strong></div>
           <div class="tool-panel-actions"><CopyButton v-if="output" :value="output" label="复制结果" /><button type="button" class="tool-icon-button" title="下载 JSON" aria-label="下载 JSON" :disabled="!output" @click="download"><Download :size="16" /></button></div>

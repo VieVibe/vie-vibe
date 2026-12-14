@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { ArrowRight } from '@lucide/vue'
+import HomeFlyText from './HomeFlyText.vue'
+import { ArrowRight, BookOpen, ArrowUpRight } from '@lucide/vue'
 import { computed, nextTick, ref } from 'vue'
 import { data as posts } from '../../../articles.data'
 import { data as projects } from '../../../projects.data'
 import { tools } from '../../../tools.registry'
-import HomeFlyText from './HomeFlyText.vue'
 
 const categoryLabels: Record<string, string> = {
   backend: '后端开发', frontend: '前端', devops: '部署运维',
@@ -53,10 +53,10 @@ function onPreviewKeydown(event: KeyboardEvent) {
       <section id="selected-work" class="dn-hero" aria-labelledby="dn-title">
         <div class="dn-hero-copy">
           <h1 id="dn-title" aria-label="写清楚每一个技术决策"><HomeFlyText text="写清楚每一个" /><HomeFlyText text="技术决策" /></h1>
-          <p class="dn-hero-intro">我是 Vie，全栈开发者。我在这里展示自己做的产品，记录背后的实现与取舍。</p>
+          <p class="dn-hero-intro"><span>我是 Vie，一名全栈开发者。</span><span>分享我做的产品，记录实现过程与技术取舍。</span></p>
           <div class="dn-hero-actions">
             <a class="dn-primary-btn" data-glass-rim href="/projects">查看项目 <ArrowRight :size="19" aria-hidden="true" /></a>
-            <a class="dn-text-link" href="/articles/">阅读文章 <ArrowRight :size="18" aria-hidden="true" /></a>
+            <a class="dn-text-link" href="/articles/"><BookOpen :size="18" aria-hidden="true" /> 阅读文章</a>
           </div>
         </div>
         <div v-if="previews.length" class="dn-hero-media">
@@ -87,12 +87,12 @@ function onPreviewKeydown(event: KeyboardEvent) {
               <a class="dn-preview" :data-project="project.slug" :href="'/projects/' + project.slug" :aria-label="`项目介绍 ${project.name}`">
                 <span class="dn-preview__visual">
                   <img
+                    v-if="index === activePreview"
                     :src="cover.src"
                     :alt="cover.alt"
                     :width="cover.width"
                     :height="cover.height"
-                    :loading="index === 0 ? undefined : 'lazy'"
-                    :fetchpriority="index === 0 ? 'high' : undefined"
+                    fetchpriority="high"
                   />
                 </span>
                 <span class="dn-preview__caption">
@@ -105,21 +105,6 @@ function onPreviewKeydown(event: KeyboardEvent) {
         </div>
       </section>
 
-      <nav v-if="orderedProjects.length" class="dn-work-links" aria-label="项目介绍">
-        <a
-          v-for="project in orderedProjects"
-          :key="project.slug"
-          :href="'/projects/' + project.slug"
-          :data-project="project.slug"
-        >
-          <span v-if="project.cover" class="dn-work-links__visual">
-            <img :src="project.cover.src" alt="" :width="project.cover.width" :height="project.cover.height" loading="lazy" decoding="async" />
-          </span>
-          <span><HomeFlyText :text="project.name" :reveal-key="project.slug" /><small>{{ project.cover?.caption }}</small></span>
-          <ArrowRight :size="19" aria-hidden="true" />
-        </a>
-      </nav>
-
       <section class="dn-writing dn-section" aria-labelledby="latest-title">
         <div class="dn-section-head">
           <h2 id="latest-title"><HomeFlyText text="最近文章" /></h2>
@@ -127,12 +112,12 @@ function onPreviewKeydown(event: KeyboardEvent) {
         </div>
         <div v-if="latestPosts.length" class="dn-post-list">
           <a v-for="item in latestPosts" :key="item.url" :href="item.url" class="dn-post">
-            <div class="dn-post-meta"><time :datetime="item.date.slice(0, 10)">{{ item.date.slice(0, 10) }}</time><span>{{ categoryLabels[item.category] ?? item.category }} · {{ item.readingTime }} 分钟</span></div>
+            <div class="dn-post-meta"><time :datetime="item.date.slice(0, 10)">{{ item.date.slice(0, 10) }}</time><span>{{ categoryLabels[item.category] ?? item.category }}</span></div>
             <div class="dn-post-copy">
               <h3><HomeFlyText :text="item.title" :reveal-key="item.url" /></h3>
               <p>{{ item.description }}</p>
             </div>
-            <ArrowRight :size="20" aria-hidden="true" />
+            <div class="dn-post-foot">阅读约 {{ item.readingTime }} 分钟 <ArrowUpRight :size="19" aria-hidden="true" /></div>
           </a>
         </div>
         <p v-else class="vie-empty">暂无已发布文章。</p>

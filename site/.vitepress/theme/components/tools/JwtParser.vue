@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { AlertTriangle, CheckCircle2, Clipboard, Clock3, ShieldAlert } from '@lucide/vue'
 import { computed, ref } from 'vue'
+import { revealResult } from './revealResult'
 import CopyButton from './CopyButton.vue'
 import { parseJwt, type JwtResult } from '../../tools/jwt'
 
+const resultPanel = ref<HTMLElement | null>(null)
 const token = ref('')
 const result = ref<JwtResult | null>(null)
 const error = ref('')
@@ -15,6 +17,7 @@ function decode() {
   result.value = null
   try {
     result.value = parseJwt(token.value)
+    revealResult(resultPanel.value)
   } catch (reason) {
     error.value = reason instanceof Error ? reason.message : '无法解析这个 JWT'
   }
@@ -41,13 +44,13 @@ function onTabKeydown(event: KeyboardEvent) {
       <p id="jwt-note" class="tool-field-note">按 Ctrl / ⌘ + Enter 解析。解析只在本地进行，服务端仍需验证签名。</p>
     </article>
 
-    <article class="tool-panel tool-jwt-result-panel">
+    <article ref="resultPanel" tabindex="-1" class="tool-panel tool-jwt-result-panel">
       <header class="tool-panel-head"><div><span class="tool-panel-label">DECODED</span><strong>解析结果</strong></div><span v-if="result" :class="['tool-state-badge', `is-${result.algorithmState}`]">{{ result.algorithm || '未知算法' }}</span></header>
       <span class="tool-sr-only" role="status">{{ result ? 'JWT 已解析，可查看 Header、Payload 和时间 Claims' : '' }}</span>
       <template v-if="result">
         <div :class="['tool-security-note', `is-${result.algorithmState}`]"><AlertTriangle v-if="result.algorithmState !== 'ok'" :size="16" /><CheckCircle2 v-else :size="16" /><span>{{ result.algorithmMessage }}</span></div>
         <div class="tool-tabs" role="tablist" aria-label="JWT 片段"><button v-for="part in ['header', 'payload'] as const" :id="`jwt-tab-${part}`" :key="part" type="button" role="tab" :aria-selected="activePart === part" aria-controls="jwt-json-panel" :tabindex="activePart === part ? 0 : -1" :class="{ 'is-active': activePart === part }" @click="activePart = part" @keydown="onTabKeydown">{{ part === 'header' ? 'Header' : 'Payload' }}</button></div>
-        <div id="jwt-json-panel" class="tool-json-block" role="tabpanel" :aria-labelledby="`jwt-tab-${activePart}`"><div class="tool-json-block-head"><span>{{ activePart }}.json</span><CopyButton :value="currentJson" label="复制 JSON" /></div><pre tabindex="0" :aria-label="`${activePart} JSON`"><code>{{ currentJson }}</code></pre></div>
+        <div :key="activePart" id="jwt-json-panel" class="tool-json-block" role="tabpanel" :aria-labelledby="`jwt-tab-${activePart}`"><div class="tool-json-block-head"><span>{{ activePart }}.json</span><CopyButton :value="currentJson" label="复制 JSON" /></div><pre tabindex="0" :aria-label="`${activePart} JSON`"><code>{{ currentJson }}</code></pre></div>
         <section v-if="result.timeStatuses.length" class="tool-claims" aria-labelledby="claims-title"><h2 id="claims-title"><Clock3 :size="15" /> 标准 Claims</h2><div v-for="status in result.timeStatuses" :key="status.claim" class="tool-claim-row"><span>{{ status.label }} <small>{{ status.claim }}</small></span><span><code>{{ status.formatted }}</code><b :class="`is-${status.state}`">{{ status.message }}</b></span></div></section>
         <p class="tool-signature-note">Signature 片段：{{ result.signatureLength }} 个字符，仅作结构展示。</p>
       </template>

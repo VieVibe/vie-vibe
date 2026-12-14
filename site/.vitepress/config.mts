@@ -1,3 +1,4 @@
+import { caddy, diagram } from './markdown'
 import { defineConfig } from 'vitepress'
 import { generateFeed, headTagsForPage, pageUrl } from './seo'
 
@@ -19,42 +20,22 @@ export default defineConfig({
   },
   head: [
     ['link', { rel: 'icon', href: '/favicon.svg?v=daylight', type: 'image/svg+xml' }],
-    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-    [
-      'link',
-      { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-    ],
-    [
-      'link',
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap',
-      },
-    ],
   ],
   markdown: {
+    async shikiSetup(highlighter) {
+      await highlighter.loadLanguage(caddy)
+    },
     config(md) {
-      // Mermaid fences render as an empty placeholder in the static build; the
-      // client (theme/mermaid.ts) hydrates them on pages that actually contain
-      // one, so project pages never load the diagram runtime.
       const fence = md.renderer.rules.fence
       md.renderer.rules.fence = (tokens, idx, options, env, self) => {
         const token = tokens[idx]
         if (token && token.info.trim() === 'mermaid') {
-          const code = Buffer.from(token.content, 'utf8').toString('base64')
-          return `<div class="vie-mermaid" data-code="${code}" role="img" aria-label="图表"></div>`
+          return diagram(token.content, md.utils.escapeHtml)
         }
         return fence
           ? fence(tokens, idx, options, env, self)
           : self.renderToken(tokens, idx, options)
       }
-    },
-  },
-  vite: {
-    resolve: {
-      alias: {
-        dayjs: 'dayjs/',
-      },
     },
   },
   themeConfig: {

@@ -62,7 +62,7 @@ const orderTotal = '¥3,355.00'
             <div><dt>订单金额</dt><dd><strong>{{ orderTotal }}</strong></dd></div>
           </dl>
         </div>
-        <div class="erp-order__note">
+        <div :key="step.state" class="erp-order__note">
           <p>{{ step.description }}</p>
           <p><strong>{{ step.inventory }}</strong></p>
         </div>

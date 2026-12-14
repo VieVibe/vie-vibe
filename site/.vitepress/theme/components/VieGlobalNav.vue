@@ -97,6 +97,7 @@ onUnmounted(() => {
       </nav>
 
       <div class="vie-global-nav__actions">
+        <div v-if="$slots.default" class="vie-nav-extra" @click="closeMenu"><slot /></div>
         <VieNavSearch ref="navSearch" v-model:open="searchOpen" />
         <a class="vie-global-nav__github" data-glass-rim href="https://github.com/VieVibe" target="_blank" rel="noopener" aria-label="GitHub 主页">
           <span>GitHub</span><ArrowUpRight :size="16" aria-hidden="true" />

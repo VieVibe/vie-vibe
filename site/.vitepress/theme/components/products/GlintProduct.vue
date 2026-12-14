@@ -63,7 +63,7 @@ function handleSearchKey(event: KeyboardEvent) {
         <h1>应用随键而来</h1>
         <p>按 Alt+Space，用中文、拼音或别名找应用。在资源管理器选中文件，按空格快速预览。</p>
         <div class="product-actions">
-          <a class="product-button" :href="project.download" download>官网下载 Windows x64 版</a>
+          <a class="product-button" :href="project.download" download>下载 v0.3.4（Windows x64）</a>
           <a class="product-text-link vp-raw" href="#experience">试一次搜索 <ArrowDown :size="16" aria-hidden="true" /></a>
         </div>
       </div>
@@ -125,7 +125,7 @@ function handleSearchKey(event: KeyboardEvent) {
     <div class="product-wrap glint-preview__grid">
       <div class="product-section-intro">
         <h2>选中文件，<br />按空格就能看</h2>
-        <p>支持图片、视频、PDF、Markdown 和源码预览。v0.3.3 可只读查看 Excel 单元格并切换工作表，Word 和 PowerPoint 可预览文字。</p>
+        <p>支持图片、视频、PDF、Markdown 和源码预览。Excel 可只读查看单元格并切换工作表，Word 和 PowerPoint 可预览文字。</p>
         <p>直接滚动浏览，按住 <kbd>Shift</kbd> 滚动缩放。再按 <kbd>Space</kbd> 收起，按 <kbd>Enter</kbd> 用默认应用查看完整文件。</p>
       </div>
       <figure class="glint-preview__window" data-ui>
@@ -153,11 +153,11 @@ function handleSearchKey(event: KeyboardEvent) {
     <div class="product-wrap product-close__inner">
       <div class="product-section-intro">
         <h2>解压，即可使用</h2>
-        <p>适用于 Windows 10 版本 2004 及以上。完整解压后运行 <code>Glint.exe</code>，便携包自带 .NET 运行时。</p>
+        <p>适用于 Windows 10（2004 及以上）和 Windows 11，需 x64 系统。完整解压后运行 <code>Glint.exe</code>，便携包自带 .NET 运行时。</p>
       </div>
       <div class="product-actions">
-        <a class="product-button" :href="project.download" download>官网下载便携版</a>
-        <a class="product-text-link" :href="project.github + '/releases/tag/v0.3.3'" target="_blank" rel="noopener noreferrer">查看 v0.3.3 发布说明 <ArrowUpRight :size="15" aria-hidden="true" /></a>
+        <a class="product-button" :href="project.download" download>下载 v0.3.4 便携版</a>
+        <a class="product-text-link" :href="project.github + '/releases/tag/v0.3.4'" target="_blank" rel="noopener noreferrer">查看 v0.3.4 发布说明 <ArrowUpRight :size="15" aria-hidden="true" /></a>
       </div>
     </div>
   </section>

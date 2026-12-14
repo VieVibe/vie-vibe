@@ -87,9 +87,9 @@ export const projectsSource: Project[] = [
     slug: 'glint',
     status: 'building',
     description:
-      'Windows 应用启动器与文件预览工具。按 Alt+Space 用中文、拼音或别名找应用，按 Space 预览文件。v0.3.3 支持 Excel 只读表格预览和工作表切换。',
+      'Windows 应用启动器与文件预览工具。按 Alt+Space 用中文、拼音或别名找应用，按 Space 预览文件。v0.3.4 为搜索和预览窗口加入可调的液态玻璃外观。',
     proposition: '用键盘打开应用，按空格预览文件。',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-14',
     tags: ['C#', '.NET 10', 'WPF', 'TinyPinyin', 'Windows'],
     featured: false,
     cover: {
@@ -132,6 +132,7 @@ export const projectsSource: Project[] = [
       { title: '键盘启动与常用排序', description: '方向键、回车与数字快捷键完成启动，固定应用在相关性相同时优先，使用频率参与排序。支持全局快捷键唤出、托盘常驻与重复运行唤出已有实例。' },
       { title: '自动更新应用索引', description: '从开始菜单和 Windows 应用列表建立索引，支持手动补充便携应用。开始菜单变化后合并刷新请求，每十分钟补充刷新；刷新保留搜索词与仍在结果中的选中项。' },
       { title: '本地设置与系统集成', description: '设置、使用次数、固定应用和别名保存在本机，兼容旧版设置。提供两种唤出快捷键和开机启动开关，快捷键注册失败时明确提示，窗口按屏幕缩放和可用区域限制大小。' },
+      { title: '可调的窗口外观', description: '可调整液态玻璃的透明度和磨砂强度，设置同步应用到搜索和文件预览窗口。' },
       { title: 'Space 快速预览', description: '在资源管理器或桌面选中文件后按空格。支持 Markdown 排版与源码切换、Excel 只读单元格与工作表切换，以及图片、视频、PDF 和源码预览。直接滚动浏览，按住 Shift 滚动缩放。' },
     ],
     architecture:
@@ -145,6 +146,12 @@ export const projectsSource: Project[] = [
       '仍待验证：别名编辑完整保存与取消流程、不同中文输入法、多屏混合 DPI 真实设备、商店应用与特殊快捷方式、开机登录、快捷键冲突和长期常驻资源占用。',
     ],
     log: [
+      {
+        date: '2026-12-14', title: '发布 v0.3.4，加入液态玻璃外观',
+        detail: '搜索和文件预览窗口支持调整透明度和磨砂强度。搜索窗加入唤出和收起动效，顶部胶囊跟随选中的应用，点击胶囊或按回车即可启动。应用图标更新为薄荷色。',
+        type: 'milestone', tech: ['WPF', 'Windows'],
+        link: 'https://github.com/VieVibe/Glint/releases/tag/v0.3.4',
+      },
       {
         date: '2026-11-24', title: '发布 v0.3.3，加入 Excel 表格预览',
         detail: 'Excel 工作簿可只读查看单元格并切换工作表，样式、图表和嵌入图片可用默认应用查看。预览时直接滚动浏览，按住 Shift 滚动缩放。',

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ArrowRight, Braces, KeyRound, Timer } from '@lucide/vue'
 import { tools } from '../../../../tools.registry'
-import HomeFlyText from '../HomeFlyText.vue'
 </script>
 
 <template>
@@ -9,7 +8,7 @@ import HomeFlyText from '../HomeFlyText.vue'
     <header class="tool-index-head">
       <div>
         <p class="tool-eyebrow">Vie / tools</p>
-        <h1><HomeFlyText text="开发工具" /></h1>
+        <h1>开发工具</h1>
         <p>把重复的检查和转换留在浏览器里完成。</p>
       </div>
       <span class="tool-local"><span class="tool-status-dot"></span> 本地处理 · 不上传内容</span>
@@ -23,7 +22,7 @@ import HomeFlyText from '../HomeFlyText.vue'
           <KeyRound v-else :size="27" />
         </span>
         <span class="tool-index-copy">
-          <strong><HomeFlyText :text="tool.name" :reveal-key="tool.href" /></strong>
+          <strong>{{ tool.name }}</strong>
           <span>{{ tool.description }}</span>
           <small>{{ tool.category }} <ArrowRight :size="14" /></small>
         </span>

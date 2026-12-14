@@ -32,4 +32,18 @@ const glintButtons = [...glintHtml.matchAll(/<a\b[^>]*>/g)]
 assert.equal(glintButtons.length, 2, 'Both Glint download buttons must download from the site')
 assert.ok(glintHtml.includes(`"downloadUrl":"${origin}${glintDownload}"`), 'Glint structured data must use the site download')
 
+const diagramPage = await readFile(path.join(dist, 'articles/meta/how-this-site-works.html'), 'utf8')
+const diagrams = [...diagramPage.matchAll(/data:image\/svg\+xml;base64,([\w+/=]+)/g)]
+assert.ok(diagrams.length >= 2, 'Expected static desktop and mobile diagrams')
+for (const [, data] of diagrams) {
+  const svg = Buffer.from(data, 'base64').toString()
+  for (const label of ['访客', '静态文件', '/api', 'SpringBoot', 'MySQL']) {
+    assert.ok(svg.includes(label), `Missing architecture diagram label: ${label}`)
+  }
+  assert.ok(!svg.includes('@import'), 'Diagrams must not request remote fonts')
+}
+const caddyPage = await readFile(path.join(dist, 'articles/devops/caddy-reverse-proxy.html'), 'utf8')
+assert.match(caddyPage, /<span style="[^"]*--shiki-light:[^"]*">\s*reverse_proxy<\/span>/,
+  'Caddy directives should have their own syntax tokens')
+
 console.log(`check-build ok (${urls.length} indexable pages)`)

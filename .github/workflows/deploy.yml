@@ -84,8 +84,8 @@ jobs:
           file=site-dist/downloads/glint/Glint-win-x64.zip
           mkdir -p "$(dirname "$file")"
           curl --fail --silent --show-error --location --retry 3 --max-time 180 \
-            --output "$file" https://github.com/VieVibe/Glint/releases/download/v0.3.3/Glint-win-x64.zip
-          printf '%s  %s\n' 42ab7920c8f68a139a04611b086177ae3e586d1abb0d8b8599982e13e8259b0a "$file" | sha256sum --check
+            --output "$file" https://github.com/VieVibe/Glint/releases/download/v0.3.4/Glint-win-x64.zip
+          printf '%s  %s\n' d2c129819bcc18849f3fac6b99f8bf139c6fbdb2d8b8f42deb11b25dcd992452 "$file" | sha256sum --check
 
       - name: 生成 IndexNow 验证文件
         working-directory: site-dist

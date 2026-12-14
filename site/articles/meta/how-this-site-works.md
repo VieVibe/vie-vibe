@@ -18,8 +18,8 @@ description: 为什么用 VitePress 静态站加同域 SpringBoot，而不是做
 
 ```mermaid
 flowchart LR
-  访客 --> Caddy
-  Caddy --> 静态文件
+  visitor[访客] --> Caddy
+  Caddy --> files[静态文件]
   Caddy -->|/api| SpringBoot --> MySQL
 ```
 

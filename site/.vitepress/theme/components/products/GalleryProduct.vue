@@ -14,6 +14,16 @@ const active = ref(1)
 const photo = computed(() => photos[active.value])
 const photoTrigger = ref<HTMLButtonElement>()
 const photoDialog = ref<HTMLDialogElement>()
+let swipeStart: Touch | undefined
+function finishSwipe(event: TouchEvent) {
+  const start = swipeStart
+  swipeStart = undefined
+  if (!start || event.touches.length) return
+  const end = event.changedTouches[0]
+  const dx = end.clientX - start.clientX
+  const dy = end.clientY - start.clientY
+  if (Math.abs(dx) > Math.max(48, 1.5 * Math.abs(dy))) stepPhoto(dx < 0 ? 1 : -1)
+}
 function stepPhoto(step: number) {
   active.value = (active.value + step + photos.length) % photos.length
 }
@@ -74,7 +84,9 @@ function stepPhoto(step: number) {
       @keydown.left.prevent="stepPhoto(-1)"
       @keydown.right.prevent="stepPhoto(1)"
     >
-      <img class="gallery-photo-dialog__image" :src="'/images/projects/' + photo.src" :alt="photo.alt" width="1280" height="720" loading="lazy" decoding="async" />
+      <img :key="photo.src" class="gallery-photo-dialog__image"
+        @touchstart.passive="swipeStart = $event.touches.length === 1 ? $event.touches[0] : undefined"
+        @touchend.passive="finishSwipe" @touchcancel="swipeStart = undefined" :src="'/images/projects/' + photo.src" :alt="photo.alt" width="1280" height="720" loading="lazy" decoding="async" />
       <div class="gallery-photo-dialog__bar">
         <p aria-live="polite"><span>{{ active + 1 }} / {{ photos.length }}</span><strong>{{ photo.title }}</strong></p>
         <div class="gallery-exhibit__controls">
