@@ -346,7 +346,8 @@ html:has(.gallery-photo-dialog[open]) { overflow: hidden; }
 .glint-launcher__input svg { flex: none; }
 .glint-launcher__input input { width: 100%; min-width: 0; min-height: 48px; color: var(--product-ink); font-size: 16px; }
 .glint-launcher__input input::placeholder { color: #526657; }
-.glint-launcher__input input:focus-visible { outline-offset: -3px; }
+.product-site .glint-launcher__input input:focus { outline: none; }
+.product-site .glint-launcher__input:focus-within { border-color: #25796c; }
 .glint-launcher__results { display: grid; gap: 3px; padding: 4px 0 0; list-style: none; }
 
 .glint-launcher__results button {
