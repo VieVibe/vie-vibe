@@ -11,7 +11,8 @@ const query = ref('jsb')
 const selected = ref(0)
 const launched = ref('')
 const showSource = ref(false)
-const previewImage = '/images/projects/generated/glint-preview.webp'
+const transparency = ref(35)
+const blur = ref(55)
 const readme = {
   title: '轻启 Glint',
   intro: 'Windows 应用启动器与文件快速预览。',
@@ -60,57 +61,65 @@ function handleSearchKey(event: KeyboardEvent) {
   <header id="overview" class="glint-hero" tabindex="-1">
     <div class="product-wrap glint-hero__stage">
       <div class="glint-hero__copy">
-        <h1>应用随键而来</h1>
-        <p>按 Alt+Space，用中文、拼音或别名找应用。在资源管理器选中文件，按空格快速预览。</p>
+        <h1>轻启 Glint</h1>
+        <p>按 Alt+Space，用中文、拼音或别名打开应用。选中文件，按空格预览。</p>
         <div class="product-actions">
           <a class="product-button" :href="project.download" download>下载 v0.3.4（Windows x64）</a>
           <a class="product-text-link vp-raw" href="#experience">试一次搜索 <ArrowDown :size="16" aria-hidden="true" /></a>
         </div>
       </div>
-      <figure class="glint-hero__window">
-        <img src="/images/projects/generated/glint-launcher.webp" alt="Glint 搜索启动器的 AI 生成示意图，输入 jsb 后显示记事本" width="1672" height="941" fetchpriority="high" />
-        <figcaption><span>启动器 · AI 生成示意</span><span class="glint-hero__keys"><kbd>Alt</kbd> + <kbd>Space</kbd></span></figcaption>
-      </figure>
+      <div id="experience" class="mint-stage" tabindex="-1">
+        <div class="glint-launcher" data-ui>
+          <div class="mint-bar">
+            <img src="/images/projects/glint-mint.png" width="34" height="34" alt="" />
+            <label for="glint-search-input">轻启 Glint</label>
+            <button v-if="results[selected]" type="button" @click="launch()">
+              {{ results[selected].name }} ↵
+            </button>
+          </div>
+          <div class="glint-launcher__input">
+            <Search :size="21" aria-hidden="true" />
+            <input
+              id="glint-search-input"
+              v-model="query"
+              type="search"
+              placeholder="输入应用名、拼音或首字母"
+              autocomplete="off"
+              spellcheck="false"
+              @keydown="handleSearchKey"
+            />
+          </div>
+          <ul v-if="results.length" class="glint-launcher__results">
+            <li v-for="(app, index) in results" :key="app.name">
+              <button type="button" :class="{ 'is-selected': index === selected }" :aria-label="'模拟打开' + app.name" @click="launch(index)">
+                <span class="glint-app-icon"><component :is="icons[app.name as keyof typeof icons]" :size="18" aria-hidden="true" /></span>
+                <strong>{{ app.name }}</strong>
+                <kbd v-if="index === selected" aria-hidden="true">Enter</kbd>
+              </button>
+            </li>
+          </ul>
+          <p v-else class="glint-launcher__empty">没有找到示例应用。</p>
+          <div class="glint-launcher__footer" role="status">
+            <template v-if="launched">模拟启动：{{ launched }}</template>
+            <template v-else>网页演示 · ↑ ↓ 选择，回车或点击顶部胶囊模拟启动<span v-if="results[selected]" class="glint-announcement">。当前选中{{ results[selected].name }}。</span></template>
+          </div>
+          <div class="glint-launcher__examples" role="group" aria-label="示例搜索词">
+            <button v-for="example in ['微信', 'weixin', 'wx', 'calc']" :key="example" type="button" :aria-pressed="query === example" @click="query = example">{{ example }}</button>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
-  <section id="experience" class="product-section glint-search" tabindex="-1">
+  <section aria-label="窗口外观与快捷键" class="product-section glint-search" tabindex="-1">
     <div class="product-wrap glint-search__grid">
       <div class="product-section-intro">
-        <h2>用习惯的方式搜索</h2>
-        <p>试试输入「记事本」或「jsb」。用方向键选择结果，按 Enter 模拟打开。</p>
+        <h2>调整窗口的玻璃效果</h2>
+        <p>v0.3.4 的搜索和文件预览窗口共用一套外观设置。拖动滑块，在本页预览效果。</p>
       </div>
-      <div class="glint-launcher" data-ui>
-        <label for="glint-search-input">搜索示例应用</label>
-        <div class="glint-launcher__input">
-          <Search :size="21" aria-hidden="true" />
-          <input
-            id="glint-search-input"
-            v-model="query"
-            type="search"
-            placeholder="输入应用名、拼音或首字母"
-            autocomplete="off"
-            spellcheck="false"
-            @keydown="handleSearchKey"
-          />
-        </div>
-        <ul v-if="results.length" class="glint-launcher__results">
-          <li v-for="(app, index) in results" :key="app.name">
-            <button type="button" :class="{ 'is-selected': index === selected }" :aria-label="'模拟打开' + app.name" @click="launch(index)">
-              <span class="glint-app-icon"><component :is="icons[app.name as keyof typeof icons]" :size="18" aria-hidden="true" /></span>
-              <strong>{{ app.name }}</strong>
-              <kbd v-if="index === selected" aria-hidden="true">Enter</kbd>
-            </button>
-          </li>
-        </ul>
-        <p v-else class="glint-launcher__empty">没有找到示例应用。</p>
-        <div class="glint-launcher__footer" role="status">
-          <template v-if="launched">模拟启动：{{ launched }}</template>
-          <template v-else>网页演示使用预置应用<span v-if="results[selected]" class="glint-announcement">。当前选中{{ results[selected].name }}。</span></template>
-        </div>
-        <div class="glint-launcher__examples" role="group" aria-label="示例搜索词">
-          <button v-for="example in ['微信', 'weixin', 'wx', 'calc']" :key="example" type="button" :aria-pressed="query === example" @click="query = example">{{ example }}</button>
-        </div>
+      <div class="mint-settings">
+        <label>透明度 <input type="range" v-model.number="transparency" max="80" />{{ transparency }}%</label>
+        <label>磨砂强度 <input type="range" v-model.number="blur" />{{ blur }}%</label>
       </div>
       <dl id="architecture" class="glint-keymap" aria-label="Glint 快捷键">
         <div><dt><kbd>Alt</kbd> + <kbd>Space</kbd></dt><dd>唤出启动器</dd></div>
@@ -138,12 +147,13 @@ function handleSearchKey(event: KeyboardEvent) {
         </figcaption>
         <div id="glint-preview-body" class="glint-preview__paper" aria-live="polite">
           <pre v-if="showSource"><code>{{ readmeSource }}</code></pre>
-          <template v-else>
-            <a class="product-image-link" :href="previewImage" target="_blank" rel="noopener noreferrer" aria-label="放大查看 Markdown 预览示意图">
-              <img :src="previewImage" alt="Markdown 文件预览的 AI 生成示意图" width="1672" height="941" loading="lazy" decoding="async" />
-            </a>
-            <p class="product-illustration-caption">Markdown 预览 · AI 生成示意</p>
-          </template>
+          <article v-else class="mint-document">
+            <h3>{{ readme.title }}</h3>
+            <p>{{ readme.intro }}</p>
+            <strong>键盘操作</strong>
+            <ul><li v-for="key in readme.shortcuts" :key="key">{{ key }}</li></ul>
+            <p>{{ readme.note }}</p>
+          </article>
         </div>
       </figure>
     </div>
@@ -162,3 +172,49 @@ function handleSearchKey(event: KeyboardEvent) {
     </div>
   </section>
 </template>
+
+<style scoped>
+.mint-stage, .glint-preview__paper {
+  background: radial-gradient(ellipse at 15% 0%, #effff7, transparent 58%),
+    linear-gradient(135deg, #83d4bb, #b6ece6 48%, #59ab9f 49%, #195950);
+  border-radius: 24px;
+  padding: clamp(12px, 4vw, 48px);
+}
+.mint-stage {
+  max-width: 860px;
+  margin: 28px auto 0;
+  scroll-margin-top: 100px;
+}
+.mint-stage .glint-launcher, .mint-document, .glint-preview__paper pre {
+  margin: auto;
+  background: rgb(255 255 255 / v-bind('1 - transparency / 100'));
+  backdrop-filter: blur(v-bind("blur * 0.35 + 'px'"));
+  color: #103d38;
+  border: 1px solid #ffffffb3;
+  border-radius: 20px;
+  box-shadow: 0 16px 36px #124c4626;
+}
+.mint-bar, .mint-settings label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+.mint-bar button {
+  margin-left: auto;
+  border-radius: 30px;
+  padding: 7px 14px;
+  background: #145950;
+  color: white;
+  cursor: pointer;
+}
+.mint-settings label {
+  display: grid;
+  grid-template-columns: 5em 1fr 3em;
+}
+.mint-settings input { width: 100%; min-width: 0; accent-color: #17685c; }
+.glint-preview__paper { aspect-ratio: auto; padding: 16px; }
+.mint-document { padding: 22px; line-height: 1.8; }
+.mint-document p { margin: 10px 0; }
+</style>

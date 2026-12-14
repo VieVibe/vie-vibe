@@ -85,7 +85,7 @@ export const projectsSource: Project[] = [
   {
     name: '轻启 Glint',
     slug: 'glint',
-    status: 'building',
+    status: 'live',
     description:
       'Windows 应用启动器与文件预览工具。按 Alt+Space 用中文、拼音或别名找应用，按 Space 预览文件。v0.3.4 为搜索和预览窗口加入可调的液态玻璃外观。',
     proposition: '用键盘打开应用，按空格预览文件。',
@@ -93,11 +93,11 @@ export const projectsSource: Project[] = [
     tags: ['C#', '.NET 10', 'WPF', 'TinyPinyin', 'Windows'],
     featured: false,
     cover: {
-      src: '/images/projects/generated/glint-launcher.webp',
-      alt: 'Glint 搜索启动器的 AI 生成示意图，输入 jsb 后显示记事本',
-      caption: 'Windows 应用启动器与文件预览 · AI 生成示意',
-      width: 1672,
-      height: 941,
+      src: '/images/projects/glint-mint.png',
+      alt: '轻启 Glint 薄荷色应用图标',
+      caption: 'Glint v0.3.4 · Windows x64 便携版',
+      width: 512,
+      height: 512,
     },
     github: 'https://github.com/VieVibe/Glint',
     download: '/downloads/glint/Glint-win-x64.zip',

@@ -45,7 +45,7 @@ onUnmounted(() => {
     <nav ref="nav" class="product-nav" @keydown.esc="menuOpen = false; toggle?.focus()" :aria-label="project.name + '导航'">
       <div class="product-wrap product-nav__inner">
         <a class="product-nav__brand vp-raw" @click="menuOpen = false" href="#overview">
-          <img v-if="slug === 'glint'" src="/images/projects/glint-icon.webp" alt="" width="34" height="34" />
+          <img v-if="slug === 'glint'" src="/images/projects/glint-mint.png" alt="" width="34" height="34" />
           <img v-else-if="slug === 'vie-gallery'" src="/images/projects/gallery-icon.svg" alt="" width="34" height="34" />
           <span v-else class="product-nav__erp" aria-hidden="true">e</span>
           {{ project.name }}
