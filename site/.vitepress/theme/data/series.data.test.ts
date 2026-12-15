@@ -1,4 +1,5 @@
 import type { ContentData } from 'vitepress'
+import matter from 'gray-matter'
 import { describe, expect, it } from 'vitest'
 import { groupBySeries, toPost, type Post } from '../../posts'
 import seriesPaths from '../../../series/[name].paths'
@@ -24,6 +25,21 @@ describe('series reading order', () => {
     const page = pages.find((p) => p.params.name === 'Erpilot 开发实录')
     expect(page?.params.posts.map((p) => p.seriesOrder)).toEqual([1, 2, 3, 4, 5, 6, 7])
     expect(page?.params.posts.every((p) => typeof p.date === 'string')).toBe(true)
+  })
+
+  it('generates distinct series introductions and keeps the website walkthrough in reading order', async () => {
+    const pages = await seriesPaths.paths()
+    for (const { params, content } of pages) {
+      const { title, description } = matter(content).data
+      expect(title).toBe(params.name)
+      expect(description?.trim()).toBeTruthy()
+    }
+    const site = pages.find((p) => p.params.name === '个人网站开发实录')
+    expect(site?.params.posts.map((post) => post.url.split('/').at(-1))).toEqual([
+      'how-this-site-works', 'vitepress-theme', 'reading-time-wordcount',
+      'springboot-stats-api', 'dto-vs-entity', 'redis-cache-pattern',
+      'caddy-reverse-proxy', 'github-actions-deploy',
+    ])
   })
 
   it('keeps same-day releases in part order even when filenames sort differently', () => {

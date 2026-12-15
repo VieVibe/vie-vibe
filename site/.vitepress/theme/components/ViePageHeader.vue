@@ -16,10 +16,10 @@ const title = computed(() => {
 })
 
 const subtitle = computed(() => {
-  if (props.path.startsWith('articles')) return '记录技术实践，解释实现与取舍。'
+  if (props.path.startsWith('articles')) return '从网站的构建与发布，到 Agent 的审批、恢复和评测。'
   if (props.path.startsWith('projects'))
     return '不追求数量，记录真正做完、跑通并持续迭代的产品。'
-  if (props.path.startsWith('series')) return '按主题串起完整的技术决策链'
+  if (props.path.startsWith('series')) return '沿着一个项目的开发过程，看看前一次选择怎样影响下一步。'
   if (props.path.startsWith('stats')) return '站点数据的私有观察台'
   return props.hint ?? 'Vie 技术笔记'
 })

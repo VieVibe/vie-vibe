@@ -25,8 +25,9 @@ watch(() => props.slug, () => { logFilter.value = 'all' })
 
       <header id="devlog" class="vie-detail-hero vie-detail-hero--log">
         <h1 class="vie-detail-title">{{ project.name }} 开发日志</h1>
+        <p>{{ project.logIntro }}</p>
         <div v-if="entries.length" class="vie-detail-meta">
-          <span>{{ entries.length }} 篇开发记录</span>
+          <span>{{ entries.length }} 条记录</span>
           <span>更新于 <time :datetime="entries[0].date">{{ entries[0].date }}</time></span>
         </div>
       </header>

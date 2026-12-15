@@ -43,6 +43,13 @@ export default {
     const posts = loadPosts()
     return groupBySeries(posts).map((g) => ({
       params: { name: g.name, posts: g.posts },
+      content: [
+        '---',
+        `title: ${JSON.stringify(g.name)}`,
+        `description: ${JSON.stringify(g.description)}`,
+        'aside: false',
+        '---',
+      ].join('\n'),
     }))
   },
 }

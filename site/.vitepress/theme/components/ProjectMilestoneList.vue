@@ -16,6 +16,12 @@ const filters = computed(() => [
 ])
 const visibleCount = computed(() => props.entries.filter((e) => filter.value === 'all' || e.type === filter.value).length)
 
+function sourceLabel(url: string) {
+  if (url.includes('/commit/')) return '查看代码变更'
+  if (url.includes('/releases/')) return '查看发布说明'
+  return '查看项目资料'
+}
+
 const typeIcon = {
   milestone: Flag,
   feature: Sparkles,
@@ -37,7 +43,7 @@ const typeIcon = {
         {{ item.label }}<span>{{ item.count }}</span>
       </button>
     </div>
-    <p class="vie-log-results" role="status" aria-live="polite">{{ filter === 'all' ? '全部' : typeLabel[filter] }} · {{ visibleCount }} 篇记录<span>由新到旧</span></p>
+    <p class="vie-log-results" role="status" aria-live="polite">{{ filter === 'all' ? '全部' : typeLabel[filter] }} · {{ visibleCount }} 条记录<span>由新到旧</span></p>
   </div>
   <ol class="vie-timeline-list" role="list">
     <li
@@ -73,8 +79,8 @@ const typeIcon = {
           <span v-for="t in e.tech" :key="t" class="vie-chip">{{ t }}</span>
         </div>
         <p v-if="e.article || e.link" class="vie-timeline-links">
-          <a v-if="e.article" :href="e.article">阅读深度文章 ↗</a>
-          <a v-if="e.link" :href="e.link" target="_blank" rel="noopener">查看来源 ↗</a>
+          <a v-if="e.article" :href="e.article">阅读相关文章</a>
+          <a v-if="e.link" :href="e.link" target="_blank" rel="noopener">{{ sourceLabel(e.link) }} ↗</a>
         </p>
       </div>
     </li>

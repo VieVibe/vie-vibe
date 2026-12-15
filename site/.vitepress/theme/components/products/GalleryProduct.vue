@@ -33,8 +33,8 @@ function stepPhoto(step: number) {
   <header id="overview" class="gallery-hero" tabindex="-1">
     <img class="gallery-hero__photo" src="/images/projects/gallery-coast.webp" alt="浪花拍打草坡下的海岸悬崖" width="1280" height="720" fetchpriority="high" />
     <div class="product-wrap gallery-hero__content">
-      <h1>把照片，<br />整理成一本相册</h1>
-      <p>选好封面和照片顺序，再分享给朋友。访客打开链接就能从封面开始浏览，也可以进入空间漫游。</p>
+      <h1>把一组照片<br />编成一本相册</h1>
+      <p>哪张做封面，下一张看什么，都由你来排。把相册链接发给朋友，他们打开就能按你的顺序翻看。</p>
       <div class="product-actions">
         <a class="product-button" :href="project.demo" target="_blank" rel="noopener noreferrer">进入阳光明媚</a>
         <a class="product-text-link vp-raw" href="#experience">先看一组作品 <ArrowDown :size="16" aria-hidden="true" /></a>
@@ -46,8 +46,8 @@ function stepPhoto(step: number) {
   <section id="experience" class="gallery-exhibit product-section" tabindex="-1">
     <div class="product-wrap gallery-exhibit__grid">
       <div class="product-section-intro gallery-exhibit__intro">
-        <h2>从封面读到最后一张</h2>
-        <p>沿相册顺序浏览，点击照片即可放大并继续翻看。访客也可进入空间漫游，欣赏创作者选用的潮汐、折廊、照片龙等编排。</p>
+        <h2>沿着海岸，走进山林</h2>
+        <p>试着放大《山海之间》里的任意一张照片，用方向键或左右滑动翻看。在完整相册里，你还可以从缩略图跳到某一张，或进入“影像世界”，在环幕中看图。</p>
       </div>
       <figure
         class="gallery-exhibit__frame"
@@ -101,8 +101,8 @@ function stepPhoto(step: number) {
   <section id="capabilities" class="product-section gallery-style">
     <div class="product-wrap gallery-style__grid">
       <div class="product-section-intro">
-        <h2>同一张照片，<br />不同的展览气氛</h2>
-        <p>从琥珀胶片到月光银盐，16 种画面风格都可以调节强度。原片独立保存，随时可以换一种表达。</p>
+        <h2>给海岸换一种色调</h2>
+        <p>试试琥珀胶片的暖色颗粒，或用月光银盐把海浪变成黑白。16 种风格都能调节强度，调回零就能看到原片。</p>
       </div>
       <figure data-motion-media>
         <a class="product-image-link" href="/images/projects/generated/gallery-styles.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看照片风格示意图">
@@ -116,8 +116,8 @@ function stepPhoto(step: number) {
   <section id="architecture" class="gallery-workspace product-section" tabindex="-1">
     <div class="product-wrap">
       <div class="product-section-intro">
-        <h2>整理相册，预览后再发布</h2>
-        <p>在工作区批量上传原片、选择封面和调整顺序，需要时再布置空间展览。发布后可分享受控链接，或制作带访问二维码的海报。</p>
+        <h2>并排选封面，预览后分享</h2>
+        <p>几张连拍难以取舍时，把它们并排放大，对比同一处细节，再选一张做封面。排好顺序后，先从访客视角预览。发布时可以给链接设密码和有效期、决定是否允许下载，也可以生成二维码海报。</p>
       </div>
       <figure data-motion-media>
         <a class="product-image-link" href="/images/projects/generated/gallery-workspace.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看创作工作区示意图">
@@ -130,7 +130,7 @@ function stepPhoto(step: number) {
 
   <section id="validation" class="product-close">
     <div class="product-wrap product-close__inner">
-      <h2>从第一张照片开始</h2>
+      <h2>创建你的第一本相册</h2>
       <a class="product-button" :href="project.demo" target="_blank" rel="noopener noreferrer">打开创作工作区</a>
     </div>
   </section>

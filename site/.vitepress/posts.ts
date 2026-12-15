@@ -15,7 +15,13 @@ export interface Post {
 
 export interface SeriesGroup {
   name: string
+  description: string
   posts: Post[]
+}
+
+const seriesDescriptions: Record<string, string> = {
+  '个人网站开发实录': '跟着一次文章访问，先看 VitePress 如何生成页面，再看 Spring Boot 怎样统计浏览，最后把两部分部署到同一个域名。',
+  'Erpilot 开发实录': '从一次订单查询写起，逐步接入 MCP 工具、人工审批和故障恢复，再用评测检查政策答复与多轮改单。',
 }
 
 export function groupBySeries(posts: Post[]): SeriesGroup[] {
@@ -26,6 +32,7 @@ export function groupBySeries(posts: Post[]): SeriesGroup[] {
   }
   return [...map.entries()].map(([name, posts]) => ({
     name,
+    description: seriesDescriptions[name] ?? posts[0].description,
     posts: posts.sort((a, b) =>
       (a.seriesOrder ?? Infinity) - (b.seriesOrder ?? Infinity) ||
       +new Date(a.date) - +new Date(b.date) ||

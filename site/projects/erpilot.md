@@ -2,7 +2,7 @@
 title: Erpilot
 layout: page
 standaloneProject: true
-description: 面向企业业务系统的可插拔 Agent 框架，统一处理查询、人工审批和执行恢复。提供 ERP 订单、HTTP 报销与 Roundup 工单示例。
+description: 把订单、报销或工单系统接入 Agent。模型提出操作，人核对后再提交。如果请求超时，框架通过业务模块查询原请求的结果，避免重复写入。
 image: /images/projects/generated/erpilot-approval.webp
 aside: false
 lastUpdated: false
@@ -13,7 +13,7 @@ jsonLd:
   applicationCategory: DeveloperApplication
   operatingSystem: Web
   url: https://vie-vibe.cn/projects/erpilot
-  description: 面向企业业务系统的可插拔 Agent 框架，统一处理查询、人工审批和执行恢复。提供 ERP 订单、HTTP 报销与 Roundup 工单示例。
+  description: 把订单、报销或工单系统接入 Agent。模型提出操作，人核对后再提交。如果请求超时，框架通过业务模块查询原请求的结果，避免重复写入。
 ---
 
 <script setup>

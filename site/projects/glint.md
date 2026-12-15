@@ -2,7 +2,7 @@
 title: 轻启 Glint
 layout: page
 standaloneProject: true
-description: Windows 应用启动器与文件预览工具。按 Alt+Space 搜索应用，按 Space 预览文件。v0.3.4 为搜索和预览窗口加入可调的液态玻璃外观。
+description: 在 Windows 上按 Alt+Space，输入 wx 就能找到微信。在桌面或资源管理器选中文件，按空格预览图片、PDF、Markdown 或 Excel 工作表。
 image: /images/projects/glint-mint.png
 aside: false
 lastUpdated: false
@@ -16,7 +16,7 @@ jsonLd:
   url: https://vie-vibe.cn/projects/glint
   image: https://vie-vibe.cn/images/projects/glint-mint.png
   downloadUrl: https://vie-vibe.cn/downloads/glint/Glint-win-x64.zip
-  description: Windows 应用启动器与文件预览工具。按 Alt+Space 搜索应用，按 Space 预览文件。v0.3.4 为搜索和预览窗口加入可调的液态玻璃外观。
+  description: 在 Windows 上按 Alt+Space，输入 wx 就能找到微信。在桌面或资源管理器选中文件，按空格预览图片、PDF、Markdown 或 Excel 工作表。
 ---
 
 <script setup>

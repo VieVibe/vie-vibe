@@ -96,7 +96,7 @@ onBeforeUnmount(() => {
     <p v-if="groups.length === 0" class="vie-empty">还没有发布文章，稍后再来看看。</p>
     <div v-else class="hub-index">
       <div class="hub-toolbar">
-        <p class="hub-toolbar__stats">{{ posts.length }} 篇技术笔记，持续记录实践与思考。</p>
+        <p class="hub-toolbar__stats">{{ posts.length }} 篇文章 · {{ groups.length }} 个分类</p>
         <a class="hub-toolbar__rss" href="/feed.xml">RSS 订阅 <span aria-hidden="true">↗</span></a>
       </div>
 

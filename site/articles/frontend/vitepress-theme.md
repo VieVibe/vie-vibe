@@ -1,26 +1,41 @@
 ---
-title: VitePress 主题定制与 vibe 布局
+title: 用一套 VitePress 主题承载文章、首页和产品页
 date: 2026-08-18
 tags: [vitepress, vue, css]
 series: 个人网站开发实录
-description: 用 Layout 插槽和 Bento 首页换掉默认 Hero，样式拆成 token 与磁贴两层。
+seriesOrder: 2
+description: 文章要有目录和系列导航，产品页要有自己的导航。Vie 用一个布局分支和三个插槽分配这些职责。
 ---
 
-## 决策
+给轻启 Glint 做介绍页时，最容易遇到的问题是两套导航同时出现。产品页已经能跳到应用搜索、文件预览和开发日志，顶部再留一条全站导航，手机上就要先越过两排菜单才能试用搜索。
 
-VitePress 默认 `layout: home` 的 Hero 适合文档产品，不适合「打开就能扫到定位和最新文章」。首页 Markdown 只挂 `<HomeBento />`，识别度来自磁贴、语法色和 Vie 字标，而不是再套一层终端皮肤。
+## 页面怎样选择外壳
 
-## 怎么挂进去
+`site/.vitepress/theme/index.ts` 继承默认主题，把布局交给 `Layout.vue`。判断从 Markdown 文件头开始。以 `projects/glint.md` 为例，下面两个字段配合使用。
 
-`site/.vitepress/theme/index.ts` 扩展默认主题，替换 `Layout`。`Layout.vue` 只做三件事：字标插到 `nav-bar-title-before`，文章页 `doc-before` 里写日期/字数/系列，以及挂 `SeriesNav`。列表页自己包 `VieShell`，不和首页抢结构。
+```yaml
+layout: page
+standaloneProject: true
+```
 
-## 样式分层
+`standaloneProject` 是本站自己定义的标记。布局读到它时直接渲染 `<Content />`，由 `ProjectDetail` 提供产品导航、正文区域和页脚。开发日志没有这个标记，所以从产品页进入日志，就会回到全站导航。
 
-- `custom.css`：颜色 token、导航、文章阅读面板、字数行。
-- `vie-bento.css`：首页 grid、磁贴、feed、成果卡、统计页。
+首页走的是另一条路径。`index.md` 挂载 `HomeBento`，组件读取项目和文章数据，左侧说明站点定位，右侧可以切换项目预览。它沿用全站导航和页脚，只负责首页内部排版。
 
-组件边界：`HomeBento.vue` 只组首页；`ArticleList` / `Projects` / `SeriesIndex` 共用 `VieShell`。新增列表页时先套壳，再加一种磁贴，避免第三份布局语言。
+## 一篇文章从哪里拿到标题
 
-## 边界
+文章文件从正文或二级标题开始。标题放在 frontmatter 里，布局通过插槽补上阅读所需的信息。
 
-不改 VitePress 的文章 HTML 管线。代码高亮、目录、上一篇下一篇走默认主题；我们只在外壳上表达 vibe-coding。阅读面板颜色和点阵底在 `DESIGN.md`，改视觉先改 token，再动组件。
+| 插槽 | 放入的内容 |
+| --- | --- |
+| `layout-top` | 全站导航，文章页再加阅读导航 |
+| `doc-before` | 标题、摘要、日期、字数、阅读时间与标签 |
+| `doc-after` | 系列上一篇、下一篇和分类入口 |
+
+这样处理后，正文不必再写一遍一级标题。但搜索索引读取的是 Markdown，默认看不到布局生成的标题。
+
+## 搜索结果也要能跳到标题
+
+本站在 `config.mts` 的本地搜索渲染函数里补入标题和摘要。标题命中指向 `#post-title`，这个 ID 与布局中实际的 `h1` 一致。只有标题、没有正文段落的索引区块可能被跳过，因此标题下还会保留摘要。
+
+检验这处改动时，我会选一句只出现在标题里的文字进行搜索，再打开结果。可以同时检查三件事，搜索能找到文章，落点是页首，阅读面板里只出现一个主标题。具体断言见 `search.data.test.ts`，页首数字的来源见[阅读时长的计算方法](/articles/meta/reading-time-wordcount)。

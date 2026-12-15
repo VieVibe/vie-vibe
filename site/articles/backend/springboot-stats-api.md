@@ -1,32 +1,41 @@
 ---
-title: SpringBoot 统计接口怎么设计
+title: Spring Boot 访问统计，为什么两次上报只算一次
 date: 2026-08-20
-tags: [springboot, api, mysql]
+tags: [springboot, api, mysql, PV, UV]
 series: 个人网站开发实录
-description: 同域上报 PV、日盐哈希 UV、内存缓存汇总，口令接口与页面写入分离。
+seriesOrder: 4
+description: 跟踪一次页面刷新，从返回 204 到写入 MySQL，解释 30 秒去重、每日访客标识和 30 天趋势分别统计了什么。
 ---
 
-## 需求边界
+打开文章，十秒后刷新。浏览器里能看到两次 `POST /api/track`，两次都返回 `204`，统计页却只多了一次浏览。这是接口有意保留的差异。
 
-前台只上报路径和 `referrer`，见 `site/.vitepress/theme/track.ts`。后台用口令拉汇总。不做实时大屏，前台也不渲染访问数字。
+## 一条记录怎样进入数据库
 
-## 接口与模型
+浏览器提交 `location.pathname` 和 `document.referrer`。`StatsController.track` 把请求交给 `StatsService.track`，后者按顺序做三次判断。
 
-`StatsController` 挂在 `/api`：
+1. 路径必须以 `/` 开头，长度不能超过 512。前端只取路径，因此链接里的查询参数和页内锚点不会拆出新页面。
+2. 按 IP 进入每分钟 60 次的限流窗口。限流在去重之前，短时间内反复刷新也会消耗额度。
+3. 计算当天的 IP 哈希，查找过去 30 秒内相同哈希、相同路径的记录。已有记录就跳过，没有才保存并清空汇总缓存。
 
-| 方法 | 路径 | 说明 |
-|------|------|------|
-| POST | `/api/track` | 上报一次浏览，成功 `204` |
-| GET | `/api/stats/summary` | 汇总、30 日趋势、Top 页。口令错误返回 `401`，连续失败封禁后返回 `429` |
+控制器没有把服务层返回的布尔值传给浏览器。只要这次调用正常返回，跳过和写入都会收到 `204`。这条规则适合尽量减少重复浏览的统计场景。查重与保存分两步执行，并发请求仍有可能同时通过检查。
 
-写入用 `TrackRequest(path, referrer)` 入参 DTO，持久化是 `PageView` 实体（`path`、`referrer`、`source`、`ip_hash`、`created_at`）。汇总形状是只读 `Summary`，不会把实体列表丢给浏览器。
+## 用四次访问核对 PV 和 UV
 
-## 隐私与限流
+假设下列请求发生在同一天，数据库起初为空，A 和 B 代表两个不同的出口 IP。
 
-原始 IP 不入库。`IpHasher` 用当天日期加 `IP_SECRET` 做 HMAC-SHA256，次日哈希换盐，避免长期追踪。同一 `ip_hash + path` 30 秒内去重；按 IP 每分钟最多 60 次写入（`RateLimiter`）。`summary()` 由数据库计算汇总、按日趋势和热门页面，结果在进程内缓存 60 秒，有新记录时失效。
+| 时间 | 请求 | 累计 PV | 当日 UV |
+| --- | --- | ---: | ---: |
+| 10:00:00 | A 打开文章 | 1 | 1 |
+| 10:00:10 | A 刷新同一篇文章 | 1 | 1 |
+| 10:00:15 | A 打开项目页 | 2 | 1 |
+| 10:00:20 | B 打开文章 | 3 | 2 |
 
-口令来自服务器的环境变量 `STATS_KEY`。统计页通过 HTTPS 和 `Authorization` 请求头发送口令，响应携带 `Cache-Control: no-store`。命令行可用 `curl --user vie` 交互输入口令。`KeyGuard` 对失败次数计数，服务端未配置口令时返回 `503`。
+PV 统计落库的行数。UV 统计不同的 `ip_hash`。`IpHasher` 把服务端日期与配置中的密钥拼在一起，作为 HMAC-SHA256 的密钥来计算 IP 摘要。`page_view` 表不保存原始 IP。
 
-## 为什么自建
+这个选择决定了数字的含义。共享出口的两个人可能被合并，同一个人第二天再来会得到新的标识。因此累计 UV 更接近按天累积的独立地址数，不能解释为历史上访问过本站的人数。
 
-第三方脚本会把阅读行为送出站点，也很难写进「我如何设计接口」这种面试叙事。自建的代价是要自己做校验、去重和口令，这些代价有对应代码：`StatsService.track` 与 `StatsController.summary`。
+## 汇总页的时间范围
+
+`GET /api/stats/summary` 返回累计数据、今日数据、最近 30 个自然日的趋势、访问最多的 10 个路径和来源分布。趋势从 29 天前的零点开始，没有记录的日期由服务层补零。热门页面、来源和累计数字覆盖全部记录。老文章即使最近一个月无人阅读，也可能出现在热门列表里。
+
+统计页用 `Authorization` 请求头发送凭据，成功响应带 `Cache-Control: no-store`。服务端仍可在进程内复用聚合结果，具体见[汇总缓存什么时候失效](/articles/notes/redis-cache-pattern)。要复核数字，可以从 `StatsServiceSummaryTest` 的 `aggregatesTotalsAndTrend` 和跨日期测试开始。

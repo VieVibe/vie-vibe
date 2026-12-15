@@ -1,11 +1,7 @@
----
-title: 系列
-aside: false
-titleTemplate: false
----
+<!-- @content -->
 
 <script setup>
 import SeriesPage from '../.vitepress/theme/components/SeriesPage.vue'
 </script>
 
-<SeriesPage :name="$params.name" :posts="$params.posts" />
+<SeriesPage :name="$params.name" :description="$frontmatter.description" :posts="$params.posts" />

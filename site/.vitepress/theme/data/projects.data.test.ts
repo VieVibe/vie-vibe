@@ -42,7 +42,12 @@ describe('projects data', () => {
     for (const p of projects) {
       if (!p.slug) continue
       const page = fs.readFileSync(path.join(siteRoot, 'projects', `${p.slug}.md`), 'utf8')
-      expect(matter(page).data, p.name).toMatchObject({ layout: 'page', standaloneProject: true })
+      expect(matter(page).data, p.name).toMatchObject({
+        layout: 'page',
+        standaloneProject: true,
+        description: p.description,
+        jsonLd: { description: p.description },
+      })
     }
   })
 
@@ -50,7 +55,12 @@ describe('projects data', () => {
     const routes = devlogRoutes.paths()
     expect(routes.map(({ params }) => params.slug)).toEqual(projects.map((p) => p.slug))
     for (const [i, route] of routes.entries()) {
-      expect(matter(route.content).data).toMatchObject({ title: `${projects[i].name} 开发日志` })
+      const project = projects[i]
+      expect(project.logIntro.trim()).not.toBe('')
+      expect(matter(route.content).data).toMatchObject({
+        title: `${project.name} 开发日志`,
+        description: project.logIntro,
+      })
       expect(projectLogPath(route.params.slug)).toBe(`/projects/${route.params.slug}/devlog`)
     }
   })
@@ -103,6 +113,8 @@ describe('projects data', () => {
       let prevDate: string | null = null
       for (const e of p.log ?? []) {
         expect(e.title.trim().length > 0, p.name).toBe(true)
+        expect(e.detail?.trim(), e.title).toBeTruthy()
+        expect(e.article || e.link, e.title).toBeTruthy()
         expect(e.tech.length > 0, e.title).toBe(true)
         expect(['feature', 'fix', 'milestone', 'decision'], e.title).toContain(e.type)
         expect(e.date, e.title).toMatch(/^\d{4}-\d{2}-\d{2}$/)

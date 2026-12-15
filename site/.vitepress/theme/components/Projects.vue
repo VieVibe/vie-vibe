@@ -10,8 +10,8 @@ const others = computed(() => projects.filter((project) => project !== featured.
 <template>
   <div class="vie-projects vie-project-index">
     <header class="vie-project-index__heading">
-      <h1>项目作品</h1>
-      <p>在线相册、Windows 应用启动与文件预览工具，以及可插拔的业务 Agent 框架。</p>
+      <h1>项目</h1>
+      <p>翻一组照片，试试拼音搜索，或走一遍订单审批。每个项目都附有源码和开发日志。</p>
     </header>
 
     <div v-if="featured" class="vie-project-index__grid">

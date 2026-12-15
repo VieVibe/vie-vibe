@@ -7,7 +7,7 @@ import { searchDemoApps } from './glintDemo'
 defineProps<{ project: Project }>()
 
 const icons = { 微信: MessageCircle, 计算器: Calculator, 记事本: FileText, 文件资源管理器: FolderOpen }
-const query = ref('jsb')
+const query = ref('wx')
 const selected = ref(0)
 const launched = ref('')
 const showSource = ref(false)
@@ -62,10 +62,10 @@ function handleSearchKey(event: KeyboardEvent) {
     <div class="product-wrap glint-hero__stage">
       <div class="glint-hero__copy">
         <h1>轻启 Glint</h1>
-        <p>按 Alt+Space，用中文、拼音或别名打开应用。选中文件，按空格预览。</p>
+        <p>按 Alt+Space，输入 wx 找到微信，回车启动。在桌面或资源管理器选中文件，按空格就能预览。</p>
         <div class="product-actions">
           <a class="product-button" :href="project.download" download>下载 v0.3.4（Windows x64）</a>
-          <a class="product-text-link vp-raw" href="#experience">试一次搜索 <ArrowDown :size="16" aria-hidden="true" /></a>
+          <a class="product-text-link vp-raw" href="#experience">试搜 wx <ArrowDown :size="16" aria-hidden="true" /></a>
         </div>
       </div>
       <div id="experience" class="mint-stage" tabindex="-1">
@@ -101,7 +101,7 @@ function handleSearchKey(event: KeyboardEvent) {
           <p v-else class="glint-launcher__empty">没有找到示例应用。</p>
           <div class="glint-launcher__footer" role="status">
             <template v-if="launched">模拟启动：{{ launched }}</template>
-            <template v-else>网页演示 · ↑ ↓ 选择，回车或点击顶部胶囊模拟启动<span v-if="results[selected]" class="glint-announcement">。当前选中{{ results[selected].name }}。</span></template>
+            <template v-else>网页演示 · ↑ ↓ 选择，回车模拟启动，不会打开本机应用<span v-if="results[selected]" class="glint-announcement">。当前选中{{ results[selected].name }}。</span></template>
           </div>
           <div class="glint-launcher__examples" role="group" aria-label="示例搜索词">
             <button v-for="example in ['微信', 'weixin', 'wx', 'calc']" :key="example" type="button" :aria-pressed="query === example" @click="query = example">{{ example }}</button>
@@ -114,17 +114,17 @@ function handleSearchKey(event: KeyboardEvent) {
   <section aria-label="窗口外观与快捷键" class="product-section glint-search" tabindex="-1">
     <div class="product-wrap glint-search__grid">
       <div class="product-section-intro">
-        <h2>调整窗口的玻璃效果</h2>
-        <p>v0.3.4 的搜索和文件预览窗口共用一套外观设置。拖动滑块，在本页预览效果。</p>
+        <h2>调整窗口的透明度和磨砂强度</h2>
+        <p>背景太亮时，可以调低透明度。这里的滑块只影响网页演示，桌面版的搜索和预览窗口共用同一套设置。</p>
       </div>
       <div class="mint-settings">
         <label>透明度 <input type="range" v-model.number="transparency" max="80" />{{ transparency }}%</label>
         <label>磨砂强度 <input type="range" v-model.number="blur" />{{ blur }}%</label>
       </div>
       <dl id="architecture" class="glint-keymap" aria-label="Glint 快捷键">
-        <div><dt><kbd>Alt</kbd> + <kbd>Space</kbd></dt><dd>唤出启动器</dd></div>
+        <div><dt><kbd>Alt</kbd> + <kbd>Space</kbd></dt><dd>打开搜索框，快捷键冲突时可在托盘中更改</dd></div>
         <div><dt><kbd>Ctrl</kbd> + <kbd>D</kbd></dt><dd>固定或取消固定应用</dd></div>
-        <div><dt><kbd>Ctrl</kbd> + <kbd>E</kbd></dt><dd>添加自己的搜索别名</dd></div>
+        <div><dt><kbd>Ctrl</kbd> + <kbd>E</kbd></dt><dd>给应用起个别名，补上习惯使用的拼音读法</dd></div>
         <div><dt><kbd>Alt</kbd> + <kbd>1–8</kbd></dt><dd>直接启动对应结果</dd></div>
       </dl>
     </div>
@@ -134,8 +134,8 @@ function handleSearchKey(event: KeyboardEvent) {
     <div class="product-wrap glint-preview__grid">
       <div class="product-section-intro">
         <h2>选中文件，<br />按空格就能看</h2>
-        <p>支持图片、视频、PDF、Markdown 和源码预览。Excel 可只读查看单元格并切换工作表，Word 和 PowerPoint 可预览文字。</p>
-        <p>直接滚动浏览，按住 <kbd>Shift</kbd> 滚动缩放。再按 <kbd>Space</kbd> 收起，按 <kbd>Enter</kbd> 用默认应用查看完整文件。</p>
+        <p>找表格时，可以先切换 Excel 工作表、查看单元格内容。预览为只读模式。Word 和 PowerPoint 支持查看文字。要核对图表和排版，按 <kbd>Enter</kbd> 用默认应用打开。</p>
+        <p>图片、视频、PDF 和源码也能预览。滚动浏览，按住 <kbd>Shift</kbd> 滚动缩放，再按空格收起。试试切换这份 README 的排版和源码。</p>
       </div>
       <figure class="glint-preview__window" data-ui>
         <figcaption class="glint-preview__bar">
@@ -162,8 +162,8 @@ function handleSearchKey(event: KeyboardEvent) {
   <section id="validation" class="product-close">
     <div class="product-wrap product-close__inner">
       <div class="product-section-intro">
-        <h2>解压，即可使用</h2>
-        <p>适用于 Windows 10（2004 及以上）和 Windows 11，需 x64 系统。完整解压后运行 <code>Glint.exe</code>，便携包自带 .NET 运行时。</p>
+        <h2>完整解压，运行 Glint.exe</h2>
+        <p>适用于 Windows 10（2004 及以上）和 Windows 11，需 x64 系统。便携包自带 .NET 运行时。更新前先从托盘退出旧版，再替换整个程序目录。</p>
       </div>
       <div class="product-actions">
         <a class="product-button" :href="project.download" download>下载 v0.3.4 便携版</a>

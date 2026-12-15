@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import type { Post } from '../../../.vitepress/posts'
 import VieShell from './VieShell.vue'
 
-const props = defineProps<{ name: string; posts: Post[] }>()
+const props = defineProps<{ name: string; description: string; posts: Post[] }>()
 const totalMinutes = computed(() => props.posts.reduce((total, post) => total + post.readingTime, 0))
 </script>
 
@@ -13,7 +13,8 @@ const totalMinutes = computed(() => props.posts.reduce((total, post) => total + 
       <a class="series-detail__back" href="/series/"><span aria-hidden="true">←</span> 所有系列</a>
       <header class="series-detail__header">
         <h2 id="series-detail-title">{{ name }}</h2>
-        <p>{{ posts.length }} 篇文章 · 约 {{ totalMinutes }} 分钟，按实现顺序串起完整上下文。</p>
+        <p>{{ description }}</p>
+        <p>{{ posts.length }} 篇文章 · 约 {{ totalMinutes }} 分钟</p>
       </header>
       <ol class="series-chapters" role="list" aria-label="按顺序阅读系列文章">
         <li v-for="(post, i) in posts" :key="post.url">
