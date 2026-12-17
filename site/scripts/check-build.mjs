@@ -32,6 +32,23 @@ const glintButtons = [...glintHtml.matchAll(/<a\b[^>]*>/g)]
 assert.equal(glintButtons.length, 2, 'Both Glint download buttons must download from the site')
 assert.ok(glintHtml.includes(`"downloadUrl":"${origin}${glintDownload}"`), 'Glint structured data must use the site download')
 
+const lightwingUrl = 'https://gallery.vie-vibe.cn/g/art/memory'
+const galleryHtml = await readFile(path.join(dist, 'projects/vie-gallery.html'), 'utf8')
+const galleryCtas = [...galleryHtml.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag)
+  .filter((tag) => tag.includes(`href="${lightwingUrl}"`))
+assert.equal(galleryCtas.length, 1, 'The artwork should have only one experience link')
+assert.match(galleryHtml, /体验《记忆的形状》/, 'Gallery should invite visitors to the current work')
+const galleryLogHtml = await readFile(path.join(dist, 'projects/vie-gallery/devlog.html'), 'utf8')
+assert.match(galleryLogHtml, /振翅、回旋，把流光送到翼尖/, 'The artwork development log should be kept')
+assert.match(galleryHtml, /VIE-W2:-15:126:28:32:110:75:1/, 'Gallery should expose a reproducible study example')
+assert.match(galleryHtml, /href="https:\/\/github\.com\/VieVibe\/vie-gallery\/blob\/[a-f0-9]{40}\/docs\/vie-wing-study\.md"/, 'The gallery should link to the exact published field notes')
+assert.ok(!/<(?:canvas|iframe)\b/i.test(galleryHtml), 'Gallery landing must not embed the WebGL work')
+for (const file of pages) {
+  const html = await readFile(path.join(dist, file), 'utf8')
+  assert.doesNotMatch(html, /<a\b[^>]*href="https:\/\/gallery\.vie-vibe\.cn\/app(?:[/"?#])/, `Retired Gallery link in ${file}`)
+  assert.doesNotMatch(html, /阳光明媚|《山海之间》|旧在线相册|打开创作工作区|查看旧版案例|\/images\/projects\/(?:gallery-(?:coast|forest|lake)\.webp|generated\/gallery-(?:workspace|styles)\.webp)/, `Retired Gallery material in ${file}`)
+}
+
 const diagramPage = await readFile(path.join(dist, 'articles/meta/how-this-site-works.html'), 'utf8')
 const diagrams = [...diagramPage.matchAll(/data:image\/svg\+xml;base64,([\w+/=]+)/g)]
 assert.ok(diagrams.length >= 2, 'Expected static desktop and mobile diagrams')

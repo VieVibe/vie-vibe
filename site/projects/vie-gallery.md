@@ -1,9 +1,9 @@
 ---
-title: 阳光明媚
+title: 记忆的形状
 layout: page
 standaloneProject: true
-description: 为一组照片选封面、排顺序，发布成在线相册。访客能逐张翻看，也能进入三维空间。分享时可设置密码、有效期和下载权限。
-image: /images/projects/generated/gallery-workspace.webp
+description: 七张照片织成一只光翼蝴蝶。进入作品，看光翼振翅，再把同一帧拆成翼膜、线框和数学曲线。
+image: /images/projects/vie-lightwing.jpg
 aside: false
 lastUpdated: false
 head:
@@ -12,13 +12,11 @@ head:
       href: https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap
 jsonLd:
   '@context': https://schema.org
-  '@type': SoftwareApplication
-  name: 阳光明媚
-  applicationCategory: MultimediaApplication
-  operatingSystem: Web
+  '@type': CreativeWork
+  name: 记忆的形状
   url: https://vie-vibe.cn/projects/vie-gallery
-  image: https://vie-vibe.cn/images/projects/generated/gallery-workspace.webp
-  description: 为一组照片选封面、排顺序，发布成在线相册。访客能逐张翻看，也能进入三维空间。分享时可设置密码、有效期和下载权限。
+  image: https://vie-vibe.cn/images/projects/vie-lightwing.jpg
+  description: 七张照片织成一只光翼蝴蝶。进入作品，看光翼振翅，再把同一帧拆成翼膜、线框和数学曲线。
 ---
 
 <script setup>
@@ -26,8 +24,7 @@ import ProjectDetail from '../.vitepress/theme/components/ProjectDetail.vue'
 import GalleryProduct from '../.vitepress/theme/components/products/GalleryProduct.vue'
 
 const sections = [
-  { href: '#experience', label: '阅读相册' },
-  { href: '#architecture', label: '创作与发布' },
+  { href: '#study', label: '技术解构' },
 ]
 </script>
 

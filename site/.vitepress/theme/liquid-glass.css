@@ -392,29 +392,28 @@ html:has(.reading-sheet[open]) { overflow: hidden; }
 .product-site .gallery-hero { padding-top: 0; }
 .product-site [id] { scroll-margin-top: calc(var(--product-nav-height) + 12px); }
 .product-toggle { display: none; }
-.product-site :is(.glint-keymap, .glint-launcher, .glint-preview__window, .erp-flow__preview, .glint-hero__window, .erp-hero__figure, .gallery-exhibit__frame) {
+.product-site :is(.glint-keymap, .glint-launcher, .glint-preview__window, .erp-flow__preview, .glint-hero__window, .erp-hero__figure) {
   border-radius: 22px;
   border: 1px solid #ffffffed;
   background: var(--vie-glass-panel);
   box-shadow: var(--vie-glass-depth);
 }
 .product-site .glint-launcher { padding: clamp(14px, 2vw, 26px); }
-.product-site :is(.glint-hero__window, .erp-hero__figure, .gallery-exhibit__frame) { padding: 10px; }
-.product-site :is(.product-image-link img, .gallery-exhibit__zoom img, .glint-hero__window img) { border-radius: 14px; }
-.product-site :is(.gallery-exhibit, .erp-flow, .glint-preview, .gallery-workspace) {
+.product-site :is(.glint-hero__window, .erp-hero__figure) { padding: 10px; }
+.product-site :is(.product-image-link img, .glint-hero__window img) { border-radius: 14px; }
+.product-site :is(.erp-flow, .glint-preview) {
   --product-muted: var(--vie-ink-soft);
   background: linear-gradient(115deg, #f8fbfcba, #e4eff5ad);
   color: var(--vie-ink);
 }
-.product-site .gallery-exhibit__intro .product-text-link { color: var(--vie-green-action); }
-.product-site :is(.erp-flow__steps, .glint-launcher__examples, .glint-preview__views, .gallery-exhibit__controls) button {
+.product-site :is(.erp-flow__steps, .glint-launcher__examples, .glint-preview__views) button {
   min-height: 44px;
   border-radius: 16px;
   color: var(--vie-green);
   border: 1px solid var(--vie-line-strong);
   background: #ffffffab;
 }
-.product-site :is(.erp-flow__steps, .glint-launcher__examples, .glint-preview__views, .gallery-exhibit__controls) button:is([aria-pressed=true], :hover) {
+.product-site :is(.erp-flow__steps, .glint-launcher__examples, .glint-preview__views) button:is([aria-pressed=true], :hover) {
   background: var(--vie-green-action);
   color: white;
 }
@@ -453,15 +452,6 @@ html:has(.reading-sheet[open]) { overflow: hidden; }
   .product-site .product-nav__links a { display: flex; min-height: 46px; align-items: center; }
 }
 
-.product-site .gallery-photo-dialog {
-  --product-muted: #d2edf2;
-  border-radius: 20px;
-  border-color: #ffffff70;
-  background: #143440ed;
-  color: white;
-}
-.product-site .gallery-photo-dialog::backdrop { background: #0e283ac7; }
-.gallery-photo-dialog__image { touch-action: pan-y pinch-zoom; }
 .product-site .glint-launcher__results button:is(:hover, .is-selected) { background: var(--vie-green-soft); }
 @media (min-width: 851px) {
   .erp-hero h1 { font-size: clamp(36px, 4.6vw, 75px); }
@@ -505,7 +495,7 @@ html:has(.reading-sheet[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .reading-sheet[open] { animation: toc-open 160ms ease-out; }
-  .product-nav__links.expanded, .tool-result-list, .tool-json-block, .erp-order__note, .gallery-photo-dialog__image {
+  .product-nav__links.expanded, .tool-result-list, .tool-json-block, .erp-order__note {
     animation: vie-surface-in 210ms cubic-bezier(.2,.8,.25,1);
   }
   .tool-panel, .reading-open, .product-site button {

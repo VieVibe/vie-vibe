@@ -46,7 +46,7 @@ onUnmounted(() => {
       <div class="product-wrap product-nav__inner">
         <a class="product-nav__brand vp-raw" @click="menuOpen = false" href="#overview">
           <img v-if="slug === 'glint'" src="/images/projects/glint-mint.png" alt="" width="34" height="34" />
-          <img v-else-if="slug === 'vie-gallery'" src="/images/projects/gallery-icon.svg" alt="" width="34" height="34" />
+          <img v-else-if="slug === 'vie-gallery'" src="/images/projects/vie-lightwing-mark.svg" alt="" width="34" height="34" />
           <span v-else class="product-nav__erp" aria-hidden="true">e</span>
           {{ project.name }}
         </a>
