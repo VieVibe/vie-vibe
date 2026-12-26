@@ -18,3 +18,9 @@ deploy/gh-deploy.pub
 
 # Local design review output
 .taste-skill/
+
+# Local agent settings and browser diagnostics
+/.codex/
+/.playwright-mcp/
+/.tmp-curl-*.txt
+/.zcodeignore
